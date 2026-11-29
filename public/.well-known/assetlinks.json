@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.nawaetu.app",
+      "sha256_cert_fingerprints": [
+        "71:09:90:A9:0C:6A:BA:44:90:66:45:82:8F:36:EE:FF:55:6B:A0:51:9E:41:DC:8C:68:19:33:80:56:E5:F4:D9"
+      ]
+    }
+  }
+]
