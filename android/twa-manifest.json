@@ -12,7 +12,7 @@
   "navigationDividerColorDark": "#2C3631",
   "backgroundColor": "#FAF8F3",
   "enableNotifications": true,
-  "startUrl": "/?v=1.15.6",
+  "startUrl": "/?v=1.16.0",
   "iconUrl": "https://nawaetu.com/icon-512x512.png",
   "maskableIconUrl": "https://nawaetu.com/icon-maskable-512.png",
   "splashScreenFadeOutDuration": 300,
@@ -21,7 +21,7 @@
     "alias": "android"
   },
   "appVersionName": "1.16.0",
-  "appVersionCode": 2,
+  "appVersionCode": 3,
   "shortcuts": [
     {
       "name": "Baca Al-Quran",
