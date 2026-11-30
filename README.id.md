@@ -9,6 +9,7 @@ Al-Qur'an, sholat, hadits, dan Sirah yang bisa dicek sumbernya, dalam kebiasaan 
 
 <p align="center">
   <a href="https://nawaetu.com"><b>Buka nawaetu.com</b></a> ·
+  <a href="https://chromewebstore.google.com/detail/elddliccajcidlimekafehldjjkdjima">Ekstensi Chrome</a> ·
   <a href="README.md">Read in English</a> ·
   <a href="#ringkasan-pitch">Ringkasan pitch</a>
 </p>
@@ -64,7 +65,7 @@ Angka per **27 November 2026**. Sholat, niat, dan jumlah orang yang beribadah mi
 | **Kualitas** | 168 file test (1.087 test), batas coverage baris 80% di CI, pemindaian CodeQL, dan uji browser dengan Anoa |
 | **Aksesibilitas** | Teks tombol, teks aksen, dan warna status memenuhi WCAG AA di kelima tema (diuji otomatis), dengan fokus keyboard yang terlihat |
 | **Bahasa** | Indonesia dan Inggris |
-| **Platform** | Aplikasi web (PWA yang bisa dipasang) dan Android wrapper di repositori ini |
+| **Platform** | Aplikasi web (PWA yang bisa dipasang), [ekstensi Chrome](https://chromewebstore.google.com/detail/elddliccajcidlimekafehldjjkdjima) di Chrome Web Store, dan Android wrapper di repositori ini |
 | **Harga** | Gratis, tanpa iklan |
 
 ---
@@ -139,6 +140,7 @@ Banyak aplikasi Islam berfokus pada utilitas seperti jadwal sholat dan penghitun
 | November 2026 | Sirah dalam tiga format, termasuk buku ringkas Syaikh Haytham Sarhan yang diterbitkan dengan izin tertulis beliau |
 | November 2026 | Penyegaran brand: logo dan set ikon vektor datar, tema terang sebagai bawaan, sistem dua font, dan kontras WCAG AA di setiap tema |
 | November 2026 | Mode udzur untuk haid dan nifas: sholat yang terhalang tetap menjaga streak, misi menyesuaikan, pengingat sholat dijeda, dan hadits tentang haid masuk ke perpustakaan |
+| November 2026 | Ekstensi browser terbit di [Chrome Web Store](https://chromewebstore.google.com/detail/elddliccajcidlimekafehldjjkdjima): panel samping berisi jadwal sholat, notifikasi adzan, Al-Qur'an dan dzikir |
 | November 2026 | Revamp statistik dan progres: tujuh tahap perjalanan tanpa gelar spiritual, perhitungan hari udzur yang adil, pesan personal di halaman statistik, dan kartu komunitas "Ibadah Bersama" |
 
 ## Roadmap

@@ -9,6 +9,7 @@ Quran, prayer, hadith and Sirah you can check, and a daily habit built around <i
 
 <p align="center">
   <a href="https://nawaetu.com"><b>Open nawaetu.com</b></a> ·
+  <a href="https://chromewebstore.google.com/detail/elddliccajcidlimekafehldjjkdjima">Chrome extension</a> ·
   <a href="README.id.md">Baca dalam Bahasa Indonesia</a> ·
   <a href="#pitch-summary">Pitch summary</a>
 </p>
@@ -64,7 +65,7 @@ Figures as of **27 November 2026**. Prayers, intentions and this week's worshipp
 | **Quality** | 168 test files (1,087 tests), an 80% line-coverage gate in CI, CodeQL scanning, and browser checks with Anoa |
 | **Accessibility** | Button text, accent text and status colours meet WCAG AA in all 5 themes (automated test), with visible keyboard focus |
 | **Languages** | English and Indonesian |
-| **Platforms** | Web app (installable PWA) and an Android app wrapper in this repository |
+| **Platforms** | Web app (installable PWA), a [Chrome extension](https://chromewebstore.google.com/detail/elddliccajcidlimekafehldjjkdjima) on the Chrome Web Store, and an Android app wrapper in this repository |
 | **Price** | Free, with no advertising |
 
 ---
@@ -139,6 +140,7 @@ Many Islamic apps centre on utilities such as prayer schedules and tasbih counte
 | November 2026 | Sirah in three formats, including Shaykh Haytham Sarhan's concise book published with his written permission |
 | November 2026 | Brand refresh: a flat vector logo and icon set, a light default theme, a two-font system, and WCAG AA contrast in every theme |
 | November 2026 | Udzur mode for haid and nifas: excused prayers keep the streak, missions adapt, prayer alerts pause, and hadith on menstruation join the library |
+| November 2026 | Browser extension published on the [Chrome Web Store](https://chromewebstore.google.com/detail/elddliccajcidlimekafehldjjkdjima): a side panel with prayer times, adzan notifications, Quran and dhikr |
 | November 2026 | Stats and progression revamp: seven journey stages without spiritual titles, fair counting of udzur days, a personal message on the stats page, and a "Worship Together" community card |
 
 ## Roadmap
