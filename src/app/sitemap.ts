@@ -21,6 +21,7 @@ import { MetadataRoute } from 'next'
 import { SIRAH_CHAPTERS, SIRAH_SECTIONS } from '@/data/sirah'
 import { HISTORY_CHAPTERS } from '@/data/history/chapters'
 import { getConcisePageRefs } from '@/data/sirah/concise'
+import { DUA_PAGES, HADITH_PAGES } from '@/data/answer-pages'
 
 // ISR: Sitemap is static \u2014 revalidate once per day so bots don't trigger
 // re-generation on every crawl
@@ -116,6 +117,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         })),
     ]
 
+    // One page per dua and hadith, so each can be found and quoted on its own.
+    const answerPages: MetadataRoute.Sitemap = [
+        ...DUA_PAGES.map(({ slug }) => ({ url: `${baseUrl}/dua/${slug}`, changeFrequency: 'monthly' as const, priority: 0.6 })),
+        ...HADITH_PAGES.map(({ slug }) => ({ url: `${baseUrl}/hadith/${slug}`, changeFrequency: 'monthly' as const, priority: 0.5 })),
+    ]
+
     // Personal progress and settings remain excluded from search discovery.
-    return [...staticPages, ...surahPages, ...sirahPages]
+    return [...staticPages, ...surahPages, ...sirahPages, ...answerPages]
 }

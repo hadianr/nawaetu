@@ -11,7 +11,7 @@ const body = `# Nawaetu
 - [Quran](https://nawaetu.com/quran): all 114 surahs with translation and tajweed
 - [Mentor AI](https://nawaetu.com/mentor-ai): AI mentor for Islamic habit guidance
 - [Dhikr](https://nawaetu.com/dhikr): dhikr counter with presets
-- [Hadith](https://nawaetu.com/hadith) and [Dua](https://nawaetu.com/dua): sourced collections
+- [Hadith](https://nawaetu.com/hadith) and [Dua](https://nawaetu.com/dua): sourced collections. Each dua and hadith also has its own page with the Arabic, transliteration, Indonesian and English translation and source, for example [Doa Sebelum Makan](https://nawaetu.com/dua/doa-sebelum-makan) and [Jangan Marah](https://nawaetu.com/hadith/jangan-marah)
 - [Sirah](https://nawaetu.com/sirah): the life of Prophet Muhammad SAW, three ways
 - [Concise Sirah](https://nawaetu.com/sirah/concise): Shaykh Haytham Sarhan's short book in English and Indonesian, unchanged, with the author's permission. Each page ends with a box labelled "Memahami Lebih Dalam" / "Understand More": that context and reflection question are written by Nawaetu and are not part of the book
 - [Complete Sirah](https://nawaetu.com/sirah/full): 50 chapters from Ar-Rahiq al-Makhtum (Indonesian)
