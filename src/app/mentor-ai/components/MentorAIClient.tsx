@@ -568,7 +568,7 @@ export default function MentorAIClient() {
                     <>
                         <div className="flex justify-center my-4 opacity-50">
                             <span className="text-xs bg-[rgb(var(--color-surface-subtle))] px-2 py-1 rounded-full text-[rgb(var(--color-text-muted))] border border-[rgb(var(--color-border))]">
-                                {messages.length > 0 && new Date(messages[0].timestamp).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}
+                                {messages.length > 0 && new Date(messages[0].timestamp).toLocaleDateString(locale === 'id' ? 'id-ID' : 'en-US', { weekday: 'long', day: 'numeric', month: 'long' })}
                             </span>
                         </div>
 
