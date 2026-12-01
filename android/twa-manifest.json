@@ -55,7 +55,16 @@
   "fullScopeUrl": "https://nawaetu.com/",
   "minSdkVersion": 24,
   "orientation": "default",
-  "fingerprints": [],
+  "fingerprints": [
+    {
+      "name": "upload",
+      "value": "71:09:90:A9:0C:6A:BA:44:90:66:45:82:8F:36:EE:FF:55:6B:A0:51:9E:41:DC:8C:68:19:33:80:56:E5:F4:D9"
+    },
+    {
+      "name": "play-app-signing",
+      "value": "34:CF:F6:67:4E:39:B8:20:8F:95:B3:14:82:F1:7F:AD:36:F2:F2:13:A5:92:D2:87:E1:4B:C6:2A:B9:2B:36:97"
+    }
+  ],
   "additionalTrustedOrigins": [],
   "retainedBundles": [],
   "protocolHandlers": [],

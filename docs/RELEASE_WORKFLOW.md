@@ -37,6 +37,26 @@ Execute the release script with your target version:
 
 ---
 
+## 🤖 Android App (Google Play)
+
+The Android app in [`android/`](../android/) is a Trusted Web Activity that opens nawaetu.com, so most changes ship through the web release above. Build a new bundle only when the Android wrapper itself changes: icons, colours, shortcuts or SDK levels.
+
+1. Raise `versionCode` (it must be higher than every bundle already uploaded) and `versionName` in `android/app/build.gradle`, and `appVersionCode` and `appVersion` in `android/twa-manifest.json`.
+2. Build a bundle signed with the upload key. The keystore and its password are kept outside the repository; set their paths in the environment:
+   ```bash
+   cd android
+   NAWAETU_KEYSTORE=/path/to/nawaetu-upload.jks \
+   NAWAETU_KEYSTORE_PASSWORD="$(cat /path/to/keystore-password.txt)" \
+   ./gradlew bundleRelease
+   ```
+   `NAWAETU_KEY_ALIAS` defaults to `nawaetu`, and `NAWAETU_KEY_PASSWORD` defaults to the keystore password. Without `NAWAETU_KEYSTORE` the bundle is built unsigned, and Play Console rejects it.
+3. Check the signature: `keytool -printcert -jarfile app/build/outputs/bundle/release/app-release.aab` must show the upload key SHA-256 `71:09:90:…:F4:D9`.
+4. Upload `app/build/outputs/bundle/release/app-release.aab` to a testing track in Play Console.
+
+Google re-signs installs with the Play App Signing key. Both fingerprints are listed in `public/.well-known/assetlinks.json`; without them the app shows a browser address bar instead of running full screen.
+
+---
+
 ## 📝 Recommended Commit Message Conventions
 
 For the best auto-generated changelog entries, format commit messages as:

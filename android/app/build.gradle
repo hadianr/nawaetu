@@ -150,9 +150,24 @@ android {
 
         
     }
+    // The upload key stays outside the repo; without NAWAETU_KEYSTORE the bundle is built unsigned.
+    def releaseKeystore = System.getenv("NAWAETU_KEYSTORE")
+    signingConfigs {
+        release {
+            if (releaseKeystore) {
+                storeFile file(releaseKeystore)
+                storePassword System.getenv("NAWAETU_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("NAWAETU_KEY_ALIAS") ?: "nawaetu"
+                keyPassword System.getenv("NAWAETU_KEY_PASSWORD") ?: System.getenv("NAWAETU_KEYSTORE_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
             minifyEnabled true
+            if (releaseKeystore) {
+                signingConfig signingConfigs.release
+            }
         }
     }
     compileOptions {

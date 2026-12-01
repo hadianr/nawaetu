@@ -129,8 +129,6 @@ is left alone, because it may be one being created.
 
 ## Known gaps
 
-- `public/.well-known/assetlinks.json` is missing; the Play Store app needs it, with the Android signing fingerprint ([#300](https://github.com/hadianr/nawaetu/issues/300)).
-
 The engine listens for `sync_login_settled` until it has started, not once: a failed login attempt announces it too.
 
 Guest push subscriptions store the language the device chose (`push_subscription.locale`, migration 0020); the prayer-alert job uses an account's own language first.
