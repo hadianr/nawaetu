@@ -131,7 +131,9 @@ const jsonLdSchemas = [
     "description": "Aplikasi Muslim untuk menghubungkan niat, panduan bersumber, dan amalan sehari-hari.",
     "sameAs": [
       "https://twitter.com/nawaetuapp",
-      "https://instagram.com/nawaetuapp"
+      "https://instagram.com/nawaetuapp",
+      "https://chromewebstore.google.com/detail/nawaetu/elddliccajcidlimekafehldjjkdjima",
+      "https://github.com/hadianr/nawaetu"
     ],
     "contactPoint": {
       "@type": "ContactPoint",
