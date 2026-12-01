@@ -21,6 +21,7 @@
     "lint": "eslint",
     "icons": "node scripts/generate-icons.mjs",
     "og-image": "node scripts/generate-og-image.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "prepare": "husky",
     "analyze": "ANALYZE=true next build --webpack && node scripts/analyze-bundle.mjs",
     "test": "VITE_CJS_IGNORE_WARNING=1 vitest",
