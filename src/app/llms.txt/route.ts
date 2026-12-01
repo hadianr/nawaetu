@@ -23,6 +23,7 @@ const body = `# Nawaetu
 - [About Nawaetu](https://nawaetu.com/about)
 - [Privacy](https://nawaetu.com/privacy)
 - [Terms](https://nawaetu.com/terms)
+- [Chrome extension](https://chromewebstore.google.com/detail/nawaetu/elddliccajcidlimekafehldjjkdjima): prayer times, adhan countdown, notifications and a daily Quran verse in the browser
 - Source: https://github.com/hadianr/nawaetu
 `
 
