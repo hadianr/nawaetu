@@ -21,6 +21,7 @@ import Link from "next/link";
 import DhikrCounter from "@/components/DhikrCounter";
 import { Loader2 } from "@/components/ui/icons";
 import { pageMetadata } from "@/lib/seo";
+import { FaqSection } from "@/components/seo/FaqSection";
 
 // ISR: Page shell is static, state is client-side — cache for 1 hour
 export const revalidate = 3600;
@@ -30,6 +31,21 @@ export const metadata = pageMetadata(
     "Gunakan penghitung dzikir online Nawaetu untuk menghitung bacaan, melihat target preset, serta memantau hitungan dan streak dzikir harian.",
     "/dhikr",
 );
+
+const DHIKR_FAQ = [
+    {
+        q: "Apakah tasbih online Nawaetu gratis?",
+        a: "Ya. Penghitung dzikir bisa dipakai gratis langsung dari browser, tanpa memasang aplikasi dan tanpa membuat akun.",
+    },
+    {
+        q: "Bacaan dzikir apa saja yang tersedia?",
+        a: "Tersedia preset Asmaul Husna, dzikir pagi dan petang, serta dzikir sesudah sholat, masing-masing dengan target hitungan.",
+    },
+    {
+        q: "Apakah hitungan dzikir tersimpan?",
+        a: "Hitungan, target, jumlah dzikir hari ini, dan streak disimpan di perangkat yang kamu pakai, sehingga tetap ada saat halaman dibuka lagi.",
+    },
+];
 
 export default function DhikrPage() {
     return (
@@ -62,6 +78,8 @@ export default function DhikrPage() {
                 <p>
                     Tasbih online ini membantu mencatat hitungan; untuk bacaan, tata cara, dan tuntunan ibadah, lihat juga <Link href="/dua" className="underline underline-offset-4">kumpulan doa dan dzikir beserta sumbernya</Link> di Nawaetu.
                 </p>
+
+                <FaqSection title="Pertanyaan seputar tasbih online" items={DHIKR_FAQ} />
             </article>
         </main>
     );
