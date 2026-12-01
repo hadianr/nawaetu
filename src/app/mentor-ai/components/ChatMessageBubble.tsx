@@ -20,6 +20,7 @@
 
 import { User, MessageCircle } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/context/LocaleContext";
 import { ChatMessage } from "@/lib/chat-storage";
 import { parseAIResponse, formatMarkdown } from "@/lib/message-parser";
 
@@ -28,6 +29,7 @@ interface ChatMessageBubbleProps {
 }
 
 export function ChatMessageBubble({ msg }: ChatMessageBubbleProps) {
+    const { locale } = useLocale();
     const isUser = msg.role === 'user';
     return (
         <div className={cn("flex w-full animate-in slide-in-from-bottom-2 duration-300", isUser ? "justify-end" : "justify-start")}>
@@ -71,7 +73,7 @@ export function ChatMessageBubble({ msg }: ChatMessageBubbleProps) {
                             ? "text-[rgb(var(--color-primary-foreground))]"
                             : "text-[rgb(var(--color-text-muted))]"
                     )}>
-                        {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                        {new Date(msg.timestamp).toLocaleTimeString(locale === 'id' ? 'id-ID' : 'en-US', { hour: '2-digit', minute: '2-digit' })}
                     </span>
                 </div>
             </div>
