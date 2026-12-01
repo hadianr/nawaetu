@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { motion, useReducedMotion, type PanInfo } from "framer-motion";
@@ -47,9 +47,11 @@ let hilalPlayed = false;
 
 interface HijriCalendarPageContentProps {
     initialView?: HijriCalendarViewMode;
+    /** Server-rendered text placed at the end of the page, readable without JavaScript. */
+    children?: ReactNode;
 }
 
-export default function HijriCalendarPageContent({ initialView = "month" }: HijriCalendarPageContentProps) {
+export default function HijriCalendarPageContent({ initialView = "month", children }: HijriCalendarPageContentProps) {
     const { locale, t } = useLocale();
     const { data: prayerData, refreshLocation } = usePrayerTimesContext();
     const reduced = useReducedMotion();
@@ -413,6 +415,7 @@ export default function HijriCalendarPageContent({ initialView = "month" }: Hijr
 
                 {tool === "lailatulQadrGuide" && <LailatulQadrGuideModal open onOpenChange={open => { if (!open) setTool(null); }} />}
                 {tool === "zakatCalculator" && <ZakatFitrahCalculatorModal open onOpenChange={open => { if (!open) setTool(null); }} />}
+                {children}
             </main>
         </div>
     );

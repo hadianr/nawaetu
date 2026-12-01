@@ -4,7 +4,7 @@ export const dynamic = 'force-static'
 
 const body = `# Nawaetu
 
-> Nawaetu is a free Islamic habit tracker (web, Android, iOS) that connects daily intentions (niat) with prayer tracking, Quran reading, dhikr, fasting and an AI mentor. Available in English and Indonesian.
+> Nawaetu is a free Islamic habit tracker (a web app you can install on Android and iOS) that connects daily intentions (niat) with prayer tracking, Quran reading, dhikr, fasting and an AI mentor. Available in English and Indonesian.
 
 ## Features
 - [Home](https://nawaetu.com/): daily intention, prayer times and streaks

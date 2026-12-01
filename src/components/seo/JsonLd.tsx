@@ -83,3 +83,21 @@ export function collectionPage(name: string, description: string, path: string, 
         hasPart: parts.map((p) => ({ "@type": "WebPage", name: p.name, description: p.description, url: `${SITE_URL}${p.path}` })),
     };
 }
+
+export interface FaqItem {
+    q: string;
+    a: string;
+}
+
+export function faqPage(items: FaqItem[], inLanguage = "id-ID") {
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        inLanguage,
+        mainEntity: items.map(({ q, a }) => ({
+            "@type": "Question",
+            name: q,
+            acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+    };
+}

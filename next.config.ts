@@ -181,6 +181,12 @@ const nextConfig: NextConfig = {
         source: '/sirah/quiz(.*)',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
+      // The root layout's <html lang> follows the visitor's UI locale and stays static,
+      // so the English pages declare their language to search engines here.
+      {
+        source: '/en/:path*',
+        headers: [{ key: 'Content-Language', value: 'en' }],
+      },
     ];
   },
 };

@@ -23,7 +23,7 @@ import { AboutContent } from "./AboutContent";
 export const revalidate = 604800;
 
 export const metadata = pageMetadata(
-    "Aplikasi Muslim untuk Ibadah Harian",
+    "Tentang Nawaetu, Aplikasi Muslim Gratis",
     "Aplikasi Muslim Nawaetu: Al-Qur'an dan tafsir, jadwal sholat, kiblat, dzikir, hadits dan doa bersumber, Sirah Nabawiyah, kalender Hijriah, Ramadhan, jurnal niat, misi, statistik, dan Asisten Muslim AI.",
     "/about",
     { locale: "id", languages: { id: "/about", en: "/en/about" } },
