@@ -16,7 +16,9 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { DhikrPreset } from "./types";
 import { dhikrSequences } from "@/data/dhikrLibrary";
 import type { TranslationTree } from "@/context/LocaleContext";
@@ -44,10 +46,26 @@ export function DhikrDisplay({
     hasHydrated,
     handleIncrement
 }: DhikrDisplayProps) {
+    const scrollRef = useRef<HTMLDivElement>(null);
+    const [isClipped, setIsClipped] = useState(false);
+    const [isReadOpen, setIsReadOpen] = useState(false);
+
+    // Long dhikr (e.g. Sayyidul Istighfar) cannot fit beside the counter on small phones; offer the full text instead.
+    useEffect(() => {
+        const el = scrollRef.current;
+        if (!el) { setIsClipped(false); return; }
+        const check = () => setIsClipped(el.scrollHeight > el.clientHeight + 1);
+        check();
+        const observer = new ResizeObserver(check);
+        observer.observe(el);
+        Array.from(el.children).forEach(child => observer.observe(child));
+        return () => observer.disconnect();
+    }, [activeDhikr?.id]);
+
     return (
         <>
             {/* Top: Branding + Zikir Text */}
-            <div className="w-full text-center z-10 pointer-events-none mt-1 xs:mt-6 shrink-0 relative">
+            <div className="w-full text-center z-10 pointer-events-none mt-1 xs:mt-6 min-h-0 flex flex-col relative">
                 {activeSequence && (
                     <div className={cn(
                         "inline-flex items-center justify-center px-3 py-1 mb-2 rounded-full border text-xs font-bold tracking-wider uppercase shadow-[var(--shadow-card)]",
@@ -56,7 +74,7 @@ export function DhikrDisplay({
                         {activeSequence.label} ({sequenceIndex + 1}/{activeSequence.items.length})
                     </div>
                 )}
-                <div className="mb-0.5 xs:mb-2">
+                <div className="mb-0.5 xs:mb-2 shrink-0">
                     <h2 className={cn(
                         "text-lg xs:text-xl font-bold tracking-tight leading-tight",
                         "text-[rgb(var(--color-text-strong))]"
@@ -68,10 +86,11 @@ export function DhikrDisplay({
                 </div>
 
                 {activeDhikr ? (
-                    <div className="flex flex-col items-center animate-in fade-in slide-in-from-top-2 duration-500 pb-0.5 xs:pb-2 mb-5 sm:mb-0 max-h-[27dvh] sm:max-h-[38dvh] overflow-y-auto overscroll-contain pointer-events-auto touch-pan-y">
-                        <div className="px-4 pt-4 xs:pt-10 sm:pt-20 pb-0.5 xs:pb-1 bg-transparent">
+                    <>
+                    <div ref={scrollRef} className="flex min-h-0 flex-col items-center animate-in fade-in slide-in-from-top-2 duration-500 pb-6 overflow-y-auto overscroll-contain pointer-events-auto touch-pan-y [mask-image:linear-gradient(to_bottom,black_calc(100%-1.5rem),transparent)]">
+                        <div className="px-4 pt-2 xs:pt-4 sm:pt-8 pb-0.5 xs:pb-1 bg-transparent">
                             <h2 className={cn(
-                                "text-[clamp(1.35rem,5vw,2.75rem)] font-bold font-serif leading-[1.2] transition-colors",
+                                "text-[clamp(1.35rem,5vw,2.75rem)] font-bold font-serif leading-[1.7] transition-colors",
                                 "text-[rgb(var(--color-text-strong))]"
                             )}>
                                 {activeDhikr.arab}
@@ -92,6 +111,26 @@ export function DhikrDisplay({
                             </p>
                         </div>
                     </div>
+                    {isClipped && (
+                        <button
+                            type="button"
+                            onClick={(e) => { e.stopPropagation(); setIsReadOpen(true); }}
+                            className="pointer-events-auto mx-auto -mt-1 mb-1 min-h-9 shrink-0 rounded-full border border-[rgb(var(--color-primary))]/25 bg-[rgb(var(--color-primary))]/10 px-3 text-xs font-semibold text-[rgb(var(--color-primary-strong))] outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--color-ring))]"
+                        >
+                            {t.tasbihReadFull}
+                        </button>
+                    )}
+                    <Dialog open={isReadOpen} onOpenChange={setIsReadOpen}>
+                        <DialogContent className="w-[92%] max-w-md max-h-[85dvh] overflow-y-auto rounded-2xl border border-[rgb(var(--color-border))] bg-[rgb(var(--color-surface))] text-center text-[rgb(var(--color-text-strong))]">
+                            <DialogHeader>
+                                <DialogTitle className="text-center text-sm font-bold text-[rgb(var(--color-text-muted))]">{activeDhikr.label}</DialogTitle>
+                            </DialogHeader>
+                            <p dir="rtl" lang="ar" className="font-serif text-2xl font-bold leading-[1.9]">{activeDhikr.arab}</p>
+                            <p className="text-sm font-semibold leading-relaxed text-[rgb(var(--color-primary-strong))]">{activeDhikr.latin}</p>
+                            <p className="text-sm italic leading-relaxed text-[rgb(var(--color-text-muted))]">{activeDhikr.tadabbur}</p>
+                        </DialogContent>
+                    </Dialog>
+                    </>
                 ) : (
                     <p className={cn(
                         "text-xs italic",
@@ -101,7 +140,7 @@ export function DhikrDisplay({
             </div>
 
             {/* Middle: Digital Counter - Responsive Size */}
-            <div className="flex-1 flex items-center justify-center w-full pointer-events-none min-h-0 py-0.5 xs:py-10 md:py-4">
+            <div className="flex-1 flex items-center justify-center w-full pointer-events-none min-h-[28dvh] py-0.5 xs:py-4">
                 <div className={cn(
                     "relative aspect-square h-44 xs:h-56 md:h-[min(28rem,55vw)] max-h-full [container-type:size] flex items-center justify-center pointer-events-auto rounded-full transition-all duration-300",
                     "shadow-[var(--shadow-floating)]"
