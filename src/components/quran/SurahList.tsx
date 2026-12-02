@@ -379,7 +379,7 @@ export default function SurahList({ chapters }: SurahListProps) {
                             )}
 
                             <div className="flex items-start justify-between w-full">
-                                <div className="flex items-center gap-2">
+                                <div className="flex min-w-0 items-center gap-2">
                                     {/* Surah Number Circle */}
                                     <div className={cn(
                                         "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ring-1 transition-all",
@@ -396,7 +396,7 @@ export default function SurahList({ chapters }: SurahListProps) {
                                             onFocus={() => prefetchSurah(chapter.id)}
                                             aria-label={String(t.a11yOpenSurah).replace("{name}", chapter.name_simple)}
                                             className={cn(
-                                                "font-bold text-sm truncate transition-colors outline-none",
+                                                "font-bold text-sm break-words transition-colors outline-none",
                                                 "after:absolute after:inset-0 after:rounded-xl after:content-['']",
                                                 "focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-[rgb(var(--color-ring))]",
                                                 isLastRead
@@ -407,7 +407,7 @@ export default function SurahList({ chapters }: SurahListProps) {
                                             {chapter.name_simple}
                                         </Link>
                                         <span className={cn(
-                                            "text-xs truncate transition-colors",
+                                            "text-xs transition-colors",
                                             isLastRead
                                                 ? "text-[rgb(var(--color-primary-strong))]"
                                                 : "text-[rgb(var(--color-text-muted))]"
@@ -418,14 +418,14 @@ export default function SurahList({ chapters }: SurahListProps) {
                                 </div>
                             </div>
 
-                            <div className="flex items-end justify-between w-full pointer-events-none">
+                            <div className="flex flex-wrap items-end justify-between gap-x-2 gap-y-1 w-full pointer-events-none">
                                 <p className={cn(
                                     "text-xs font-medium uppercase tracking-wider transition-colors",
                                     "text-[rgb(var(--color-text-muted))]"
                                 )}>
                                     {chapter.verses_count} {t.quranVerseCount}, {chapter.revelation_place === "Makkah" ? t.quranMakkah : t.quranMadinah}
                                 </p>
-                                <div className="flex items-center gap-3">
+                                <div className="ml-auto flex items-center gap-3">
                                     <span className={cn(
                                         "font-amiri text-lg transition-colors",
                                         "text-[rgb(var(--color-text-strong))]"

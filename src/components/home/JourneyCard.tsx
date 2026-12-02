@@ -158,11 +158,11 @@ export default function JourneyCard() {
                     </div>
 
                     <div className="min-w-0 flex-1">
-                        <h2 className="truncate text-xs font-semibold text-[rgb(var(--color-text))]">
+                        <h2 className="text-xs font-semibold text-[rgb(var(--color-text))]">
                             {String(t.journeyTitle)}
                         </h2>
                         {/* Plain text, not a pill: it names the phase; it is not a button. */}
-                        <p className="truncate text-sm font-medium text-[rgb(var(--color-text-strong))]">
+                        <p className="text-sm font-medium text-[rgb(var(--color-text-strong))]">
                             {String(t[PHASE_SHORT[journey.phase]])}
                         </p>
                     </div>
@@ -183,7 +183,7 @@ export default function JourneyCard() {
                 </div>
 
                 <div className="mt-2 flex items-center gap-3">
-                    <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug text-[rgb(var(--color-text))]">{String(t[copyKey])}</p>
+                    <p className="min-w-0 flex-1 text-sm leading-snug text-[rgb(var(--color-text))]">{String(t[copyKey])}</p>
                     {doneToday ? (
                         <motion.div
                             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}
