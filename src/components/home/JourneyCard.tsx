@@ -182,13 +182,13 @@ export default function JourneyCard() {
                     </button>
                 </div>
 
-                <div className="mt-2 flex flex-wrap items-center justify-end gap-x-3 gap-y-2">
-                    <p className="min-w-[12rem] flex-1 text-sm leading-snug text-[rgb(var(--color-text))]">{String(t[copyKey])}</p>
+                <div className="mt-2 flex items-center gap-3">
+                    <p className="min-w-0 flex-1 text-sm leading-snug text-[rgb(var(--color-text))]">{String(t[copyKey])}</p>
                     {doneToday ? (
                         <motion.div
                             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}
                             role="status"
-                            className="flex min-h-11 shrink-0 items-center gap-1 rounded-xl bg-[rgb(var(--color-primary))]/15 pl-1 pr-3 text-sm text-[rgb(var(--color-text))]"
+                            className="flex min-h-11 max-w-[9rem] shrink-0 items-center gap-1 rounded-xl bg-[rgb(var(--color-primary))]/15 pl-1 pr-3 text-sm leading-tight text-[rgb(var(--color-text))]"
                         >
                             <LottieMoment
                                 src="/lottie/flame.lottie"
@@ -198,11 +198,11 @@ export default function JourneyCard() {
                             {String(t.journeyDoneShort)}
                         </motion.div>
                     ) : auto ? (
-                        <Button asChild size="sm" className="min-h-11 shrink-0 rounded-xl">
+                        <Button asChild size="sm" className="h-auto min-h-11 max-w-[7rem] shrink-0 whitespace-normal rounded-xl py-1.5 text-center leading-tight">
                             <Link href={auto.href}>{String(auto.source === "quran" ? t.journeyOpenQuran : t.journeyOpenDhikr)}</Link>
                         </Button>
                     ) : (
-                        <Button size="sm" className="min-h-11 shrink-0 rounded-xl" onClick={markDone}>
+                        <Button size="sm" className="h-auto min-h-11 max-w-[7rem] shrink-0 whitespace-normal rounded-xl py-1.5 text-center leading-tight" onClick={markDone}>
                             {String(t.journeyMarkDone)}
                         </Button>
                     )}
