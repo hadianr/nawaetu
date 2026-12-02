@@ -24,6 +24,11 @@ requests. It is a signal, not a merge gate, until the suite is proven stable.
 Checks dependency changes in pull requests for known vulnerabilities and
 unsupported licenses.
 
+### `cla.yml`
+Asks first-time contributors to sign the [CLA](../../CLA.md) by commenting on
+their pull request. Signatures are stored in `signatures/version1/cla.json` on
+the `cla-signatures` branch, which must stay unprotected.
+
 ### Dependabot
 `.github/dependabot.yml` opens weekly update pull requests for npm packages and
 GitHub Actions.
