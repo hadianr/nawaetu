@@ -33,4 +33,6 @@ jobs:
           path-to-document: https://github.com/hadianr/nawaetu/blob/main/CLA.md
           # Signatures live on their own branch so they never trigger a deploy from main.
           branch: cla-signatures
-          allowlist: hadianr,dependabot[bot],google-labs-jules[bot],github-actions[bot]
+          allowlist: hadianr,*[bot]
+          # Your own merged PRs stay open for follow-up comments.
+          lock-pullrequest-aftermerge: false

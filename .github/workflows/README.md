@@ -27,7 +27,8 @@ unsupported licenses.
 ### `cla.yml`
 Asks first-time contributors to sign the [CLA](../../CLA.md) by commenting on
 their pull request. Signatures are stored in `signatures/version1/cla.json` on
-the `cla-signatures` branch, which must stay unprotected.
+the `cla-signatures` branch, which must stay unprotected. Pull requests from
+`hadianr` and any `[bot]` account pass without signing.
 
 ### Dependabot
 `.github/dependabot.yml` opens weekly update pull requests for npm packages and
