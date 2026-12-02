@@ -127,7 +127,7 @@ export default function JourneyCard() {
             <section
                 aria-label={String(t.journeyTitle)}
                 aria-describedby="journey-phase-desc"
-                className="w-full rounded-2xl border border-[rgb(var(--color-border))]/15 bg-[rgb(var(--color-surface))] p-3 shadow-[var(--shadow-card)]"
+                className="@container w-full rounded-2xl border border-[rgb(var(--color-border))]/15 bg-[rgb(var(--color-surface))] p-3 shadow-[var(--shadow-card)]"
             >
                 <p id="journey-phase-desc" className="sr-only">{String(t[PHASE_LONG[journey.phase]])}</p>
 
@@ -182,13 +182,14 @@ export default function JourneyCard() {
                     </button>
                 </div>
 
-                <div className="mt-2 flex items-center gap-3">
+                {/* Side by side when the card fits ~18rem of text; stacked full width on narrow or large-font screens. */}
+                <div className="mt-2 flex flex-col gap-2 @min-[18rem]:flex-row @min-[18rem]:items-center @min-[18rem]:gap-3">
                     <p className="min-w-0 flex-1 text-sm leading-snug text-[rgb(var(--color-text))]">{String(t[copyKey])}</p>
                     {doneToday ? (
                         <motion.div
                             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}
                             role="status"
-                            className="flex min-h-11 max-w-[9rem] shrink-0 items-center gap-1 rounded-xl bg-[rgb(var(--color-primary))]/15 pl-1 pr-3 text-sm leading-tight text-[rgb(var(--color-text))]"
+                            className="flex min-h-11 shrink-0 items-center gap-1 @min-[18rem]:max-w-[9rem] rounded-xl bg-[rgb(var(--color-primary))]/15 pl-1 pr-3 text-sm leading-tight text-[rgb(var(--color-text))]"
                         >
                             <LottieMoment
                                 src="/lottie/flame.lottie"
@@ -198,11 +199,11 @@ export default function JourneyCard() {
                             {String(t.journeyDoneShort)}
                         </motion.div>
                     ) : auto ? (
-                        <Button asChild size="sm" className="h-auto min-h-11 max-w-[7rem] shrink-0 whitespace-normal rounded-xl py-1.5 text-center leading-tight">
+                        <Button asChild size="sm" className="h-auto min-h-11 w-full shrink-0 whitespace-normal rounded-xl py-1.5 text-center leading-tight @min-[18rem]:w-auto @min-[18rem]:max-w-[7rem]">
                             <Link href={auto.href}>{String(auto.source === "quran" ? t.journeyOpenQuran : t.journeyOpenDhikr)}</Link>
                         </Button>
                     ) : (
-                        <Button size="sm" className="h-auto min-h-11 max-w-[7rem] shrink-0 whitespace-normal rounded-xl py-1.5 text-center leading-tight" onClick={markDone}>
+                        <Button size="sm" className="h-auto min-h-11 w-full shrink-0 whitespace-normal rounded-xl py-1.5 text-center leading-tight @min-[18rem]:w-auto @min-[18rem]:max-w-[7rem]" onClick={markDone}>
                             {String(t.journeyMarkDone)}
                         </Button>
                     )}
