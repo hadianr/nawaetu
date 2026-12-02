@@ -348,7 +348,8 @@ export default function SurahList({ chapters }: SurahListProps) {
             </div>
 
             {/* Surah Grid: one column below 400px, where two columns cut the play button off. */}
-            <div className="grid gap-3 grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-3">
+            {/* rem-based so larger system font sizes fall back to one column instead of breaking words. */}
+            <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] lg:grid-cols-3">
                 {filteredChapters.map((chapter) => {
                     const isBookmarked = bookmarkedSurahIds.has(chapter.id);
                     const isLastRead = lastRead?.surahId === chapter.id;
@@ -357,28 +358,13 @@ export default function SurahList({ chapters }: SurahListProps) {
                             key={chapter.id}
                             onMouseEnter={() => prefetchSurah(chapter.id)}
                             className={cn(
-                                "group relative flex flex-col justify-between overflow-hidden rounded-xl border p-3 transition-all duration-500 hover:-translate-y-1 gap-3 cursor-pointer",
+                                "group relative flex flex-col justify-between overflow-hidden rounded-xl border p-3 transition-all duration-500 hover:-translate-y-1 gap-2 cursor-pointer",
                                     isLastRead
                                     ? "border-[rgb(var(--color-primary))] bg-[rgb(var(--color-primary))]/15 shadow-[var(--shadow-card)] hover:bg-[rgb(var(--color-primary))]/25"
                                     : "border-[rgb(var(--color-border))] bg-[rgb(var(--color-surface))] hover:border-[rgb(var(--color-primary))]/40 hover:bg-[rgb(var(--color-primary))]/5 shadow-[var(--shadow-card)]"
                             )}
                         >
-                            {/* Bookmark Badge - Compact Icon Only */}
-                            {isBookmarked && (
-                                <div className="absolute top-0 right-0 z-10 pointer-events-none">
-                                    <div className={cn(
-                                        "flex h-6 w-6 items-center justify-center rounded-bl-xl border-b border-l",
-                                        "bg-[rgb(var(--color-primary))]/10 border-[rgb(var(--color-primary))]/25"
-                                    )}>
-                                        <Bookmark className={cn(
-                                            "h-3 w-3 fill-current",
-                                            "text-[rgb(var(--color-primary-strong))]"
-                                        )} />
-                                    </div>
-                                </div>
-                            )}
-
-                            <div className="flex items-start justify-between w-full">
+                            <div className="flex items-start justify-between gap-2 w-full">
                                 <div className="flex min-w-0 items-center gap-2">
                                     {/* Surah Number Circle */}
                                     <div className={cn(
@@ -405,6 +391,9 @@ export default function SurahList({ chapters }: SurahListProps) {
                                             )}
                                         >
                                             {chapter.name_simple}
+                                            {isBookmarked && (
+                                                <Bookmark className="ml-1 inline h-3 w-3 fill-current align-[-1px] text-[rgb(var(--color-primary-strong))]" aria-hidden="true" />
+                                            )}
                                         </Link>
                                         <span className={cn(
                                             "text-xs transition-colors",
@@ -416,39 +405,37 @@ export default function SurahList({ chapters }: SurahListProps) {
                                         </span>
                                     </div>
                                 </div>
+                                {/* Quick Play Button - High Z-Index to stay above stretched link */}
+                                <button
+                                    type="button"
+                                    aria-label={String(t.a11yPlaySurah).replace("{name}", chapter.name_simple)}
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        router.push(`/quran/${chapter.id}?autoplay=true`);
+                                    }}
+                                    className={cn(
+                                        "pointer-events-auto relative z-10 h-7 w-7 shrink-0 flex items-center justify-center rounded-full transition-all cursor-pointer border",
+                                        "bg-[rgb(var(--color-primary))]/10 border-[rgb(var(--color-primary))]/25 text-[rgb(var(--color-primary-strong))] hover:bg-[rgb(var(--color-primary))] hover:text-[rgb(var(--color-primary-foreground))] hover:border-[rgb(var(--color-primary))] shadow-[var(--shadow-card)]"
+                                    )}
+                                >
+                                    <Play className="h-3 w-3 fill-current ml-0.5" aria-hidden="true" />
+                                </button>
                             </div>
 
-                            <div className="flex flex-wrap items-end justify-between gap-x-2 gap-y-1 w-full pointer-events-none">
+                            <div className="flex items-end justify-between gap-2 w-full pointer-events-none">
                                 <p className={cn(
-                                    "text-xs font-medium uppercase tracking-wider transition-colors",
+                                    "min-w-0 text-xs font-medium uppercase tracking-wider transition-colors",
                                     "text-[rgb(var(--color-text-muted))]"
                                 )}>
                                     {chapter.verses_count} {t.quranVerseCount}, {chapter.revelation_place === "Makkah" ? t.quranMakkah : t.quranMadinah}
                                 </p>
-                                <div className="ml-auto flex items-center gap-3">
-                                    <span className={cn(
-                                        "font-amiri text-lg transition-colors",
-                                        "text-[rgb(var(--color-text-strong))]"
-                                    )}>
-                                        {chapter.name_arabic}
-                                    </span>
-                                    {/* Quick Play Button - High Z-Index to stay above stretched link */}
-                                    <button
-                                        type="button"
-                                        aria-label={String(t.a11yPlaySurah).replace("{name}", chapter.name_simple)}
-                                        onClick={(e) => {
-                                            e.preventDefault();
-                                            e.stopPropagation();
-                                            router.push(`/quran/${chapter.id}?autoplay=true`);
-                                        }}
-                                        className={cn(
-                                            "pointer-events-auto relative z-10 h-7 w-7 flex items-center justify-center rounded-full transition-all cursor-pointer border",
-                                            "bg-[rgb(var(--color-primary))]/10 border-[rgb(var(--color-primary))]/25 text-[rgb(var(--color-primary-strong))] hover:bg-[rgb(var(--color-primary))] hover:text-[rgb(var(--color-primary-foreground))] hover:border-[rgb(var(--color-primary))] shadow-[var(--shadow-card)]"
-                                        )}
-                                    >
-                                        <Play className="h-3 w-3 fill-current ml-0.5" aria-hidden="true" />
-                                    </button>
-                                </div>
+                                <span className={cn(
+                                    "shrink-0 font-amiri text-lg leading-none transition-colors",
+                                    "text-[rgb(var(--color-text-strong))]"
+                                )}>
+                                    {chapter.name_arabic}
+                                </span>
                             </div>
                         </div>
                     );

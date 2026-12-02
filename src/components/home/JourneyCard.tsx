@@ -182,8 +182,8 @@ export default function JourneyCard() {
                     </button>
                 </div>
 
-                <div className="mt-2 flex items-center gap-3">
-                    <p className="min-w-0 flex-1 text-sm leading-snug text-[rgb(var(--color-text))]">{String(t[copyKey])}</p>
+                <div className="mt-2 flex flex-wrap items-center justify-end gap-x-3 gap-y-2">
+                    <p className="min-w-[12rem] flex-1 text-sm leading-snug text-[rgb(var(--color-text))]">{String(t[copyKey])}</p>
                     {doneToday ? (
                         <motion.div
                             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}
