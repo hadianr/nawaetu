@@ -420,7 +420,7 @@ May Allah reward your generosity with goodness. Jazakumullah Khairan Katsiran! �
 **Nawaetu** is licensed under **AGPLv3 (GNU Affero General Public License v3)**.
 - ✅ Free to use, modify, and distribute.
 - ⚠️ If you modify and distribute it (or run it as a service), **you must open-source your code** under AGPLv3.
-- 🏷️ The licence covers the code, not the Nawaetu name and logo. Forks should use their own name.
+- 🏷️ The licence covers the code, not the Nawaetu name and logo. Forks should use their own name. See [TRADEMARK.md](TRADEMARK.md).
 - 📚 Content from other publishers stays under their own terms, which require their credits to stay in place. See [Content Sources](#-content-sources).
 
 See the [LICENSE](LICENSE) file for the full AGPLv3 text.
