@@ -216,6 +216,7 @@ export const otherEN = {
     tasbihSound: "Sound",
     tasbihMute: "Mute",
     tasbihFreeMode: "Free Mode",
+    tasbihReadFull: "Read in full",
     tasbihCounterLabel: "Counter",
     tasbihComplete: "Alhamdulillah!",
     tasbihCompleteMessage: "Today's zikir target achieved. May it be blessed!",

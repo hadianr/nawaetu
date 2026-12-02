@@ -216,6 +216,7 @@ export const otherID = {
     tasbihSound: "Suara",
     tasbihMute: "Mute",
     tasbihFreeMode: "Mode Bebas",
+    tasbihReadFull: "Baca lengkap",
     tasbihCounterLabel: "Counter",
     tasbihComplete: "Alhamdulillah!",
     tasbihCompleteMessage: "Target zikir hari ini tercapai. Semoga berkah!",
