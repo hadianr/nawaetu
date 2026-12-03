@@ -50,6 +50,7 @@ const SOURCE_SITES: Record<string, { site: string; url: (n: string) => string }>
     "Bukhari (Al-Adab Al-Mufrad)": { site: "sunnah.com", url: (n) => `https://sunnah.com/adab:${n}` },
     Ahmad: { site: "hadithunlocked.com", url: (n) => `https://hadithunlocked.com/ahmad:${n}` },
     "Abu Ya'la": { site: "hadithunlocked.com", url: (n) => `https://hadithunlocked.com/abuyaala:${n}` },
+    "Al-Hakim": { site: "hadithunlocked.com", url: (n) => `https://hadithunlocked.com/hakim:${n}` },
 };
 
 export interface HadithSourceLink {

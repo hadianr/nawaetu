@@ -30,6 +30,7 @@ const VERIFIED_ELSEWHERE: Record<string, string> = {
     hadith_patience: "https://hadithunlocked.com/muslim:223",
     hadith_tabayyun_hoax: "https://hadithunlocked.com/abudawud:4992",
     hadith_civic_jangan_bantu_kezaliman: "https://hadithunlocked.com/ahmad:23260",
+    hadith_kahfi_cahaya_jumat: "https://hadithunlocked.com/hakim:3392",
     // HadeethEnc joins Bukhari 2829 / Muslim 1914 with the narration at Muslim 1915.
     hadith_youth_syahid_korban_bencana: "https://sunnah.com/muslim:1915a",
 };

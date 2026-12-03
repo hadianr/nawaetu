@@ -25,7 +25,9 @@ export type HadithCollection =
     | "Ibn Majah"
     | "Ahmad"
     | "Bukhari (Al-Adab Al-Mufrad)"
-    | "Abu Ya'la";
+    | "Abu Ya'la"
+    | "Al-Hakim"
+    | "Al-Baihaqi";
 
 /** "Da'if" entries are mildly weak narrations kept with a grading note in their explanation. */
 export type HadithAuthenticity = "Sahih" | "Hasan" | "Muttafaq 'Alaih" | "Da'if";

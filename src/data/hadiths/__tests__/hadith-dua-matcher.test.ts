@@ -7,7 +7,7 @@ import { UNIVERSAL_MISSIONS, FEMALE_MISSIONS, MALE_MISSIONS, SUNNAH_PRAYER_MISSI
 
 describe("Hadith & Dua Modular Data Library Tests", () => {
     it("should have complete and authentic data for all Hadiths", () => {
-        expect(HADITH_LIBRARY.length).toBe(161);
+        expect(HADITH_LIBRARY.length).toBe(168);
 
         HADITH_LIBRARY.forEach(item => {
             expect(item.id).toBeTruthy();
@@ -101,7 +101,7 @@ describe("Hadith & Dua Modular Data Library Tests", () => {
     });
 
     it("does not link a dalil to a different hadith when the cited one is not in the library", () => {
-        expect(resolveReferenceByText("HR. Tirmidzi no. 3297")).toBeUndefined();
+        expect(resolveReferenceByText("HR. Tirmidzi no. 3549")).toBeUndefined();
         expect(resolveReferenceByText("HR. Muslim no. 804")?.targetUrl).toBe("/hadith?id=hadith_quran_pemberi_syafaat");
         expect(resolveReferenceByText("QS. Al-Baqarah: 184")).toBeUndefined();
         expect(resolveReferenceByText("HR. Ibnu Majah no. 224")?.targetUrl).toBe("/hadith?id=hadith_ilmu");
@@ -114,7 +114,7 @@ describe("Hadith & Dua Modular Data Library Tests", () => {
             ruling: 'sunnah',
             hasanahReward: 10,
             icon: '📖',
-            dalil: 'HR. Tirmidzi no. 3297',
+            dalil: 'HR. Tirmidzi no. 3549',
             hadithId: 'hadith_ilmu'
         });
         expect(resolveReferenceForMission(khatam)).toBeUndefined();

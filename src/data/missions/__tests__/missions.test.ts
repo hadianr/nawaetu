@@ -390,4 +390,20 @@ describe("mission dalil links", () => {
             .map((mission) => mission.id);
         expect(broken).toEqual([]);
     });
+
+    it("links every hadith a mission dalil cites to the hadith library", async () => {
+        const missions = await import("../index");
+        const { resolveReferenceForMission } = await import("@/lib/hadith/reference-matcher");
+        const catalog = [
+            ...missions.BASE_PRAYER_MISSIONS, ...missions.UNIVERSAL_MISSIONS, ...missions.MALE_MISSIONS, ...missions.FEMALE_MISSIONS,
+            ...missions.UDZUR_MISSIONS, ...missions.SUNNAH_PRAYER_MISSIONS, ...missions.RAMADHAN_MISSIONS, ...missions.SYABAN_MISSIONS,
+        ];
+        const citesHadith = /(bukhari|muslim|tirmidzi|abu dawud|nasa'i|majah|ahmad|hakim|baihaqi)\D{0,12}\d/i;
+        const unlinked = catalog
+            .flatMap((mission) => ["id", "en"].map((locale) => getLocalizedMission(mission, locale)))
+            .flatMap((mission) => (mission.dalil ?? "").split(/[|\n;&]/).map((part) => part.trim())
+                .filter((dalil) => citesHadith.test(dalil) && !resolveReferenceForMission({ ...mission, dalil }))
+                .map((dalil) => `${mission.id}: ${dalil}`));
+        expect(unlinked).toEqual([]);
+    });
 });
