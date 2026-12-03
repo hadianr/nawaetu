@@ -10,8 +10,7 @@ Al-Qur'an, sholat, hadits, dan Sirah yang bisa dicek sumbernya, dalam kebiasaan 
 <p align="center">
   <a href="https://nawaetu.com"><b>Buka nawaetu.com</b></a> ·
   <a href="https://chromewebstore.google.com/detail/elddliccajcidlimekafehldjjkdjima">Ekstensi Chrome</a> ·
-  <a href="README.md">Read in English</a> ·
-  <a href="#ringkasan-pitch">Ringkasan pitch</a>
+  <a href="README.md">Read in English</a>
 </p>
 
 <p align="center">
@@ -27,45 +26,32 @@ Al-Qur'an, sholat, hadits, dan Sirah yang bisa dicek sumbernya, dalam kebiasaan 
 
 ---
 
-<a name="ringkasan-pitch"></a>
-## Ringkasan Pitch
-
-| Topik | Ringkasan |
-| :--- | :--- |
-| **Satu kalimat** | Aplikasi Muslim gratis tanpa iklan yang menjadikan ibadah harian sebuah kebiasaan yang dimulai dari niat, dengan konten agama yang menampilkan sumbernya. |
-| **Masalah** | Kebanyakan aplikasi Muslim berupa kotak perkakas: jam sholat di satu tempat, penghitung di tempat lain. Teks agama di internet sering dibagikan tanpa sumber, dan chatbot AI umum menjawab pertanyaan agama tanpa rujukan. |
-| **Solusi** | Satu aplikasi yang menghubungkan niat, ibadah, dan belajar: niat pagi dan refleksi malam, jadwal sholat, kiblat, Al-Qur'an dengan tajwid dan audio, hadits dan doa dengan perawi dan derajat, Sirah dalam tiga format, serta asisten AI yang dirancang menyertakan rujukan. |
-| **Keunggulan** | Desain yang dimulai dari niat, konten bersumber yang ditampilkan persis seperti aslinya, asisten yang menyatakan bila sumber belum dapat dipastikan, tanpa iklan, dan open source. |
-| **Pasar** | Indonesia saja memiliki sekitar 246 juta Muslim (87% penduduk). Belanja konsumen Muslim global mencapai $2,6 triliun pada 2024. ([sumber](#mengapa-sekarang)) |
-| **Traksi** | Live di nawaetu.com sejak 2026, 889 pengguna aktif tahun ini (Google Analytics), 286 akun terdaftar, 587 sholat dan 217 niat tercatat, 90 rilis. ([detail](#sekilas)) |
-| **Model bisnis** | Ibadah tetap gratis, tanpa iklan. Pendapatan dari paket organisasi co-branded (perusahaan, sekolah, pesantren), langganan Plus opsional untuk layanan seperti penggunaan AI lebih banyak, dan program bersponsor, dengan donasi sebagai dukungan komunitas. ([detail](#model-bisnis)) |
-| **Founder** | Hadian Rahmat ([@hadianr](https://github.com/hadianr)) |
+## 📑 Daftar Isi
+- [Sekilas Nawaetu](#sekilas)
+- [Pilar Utama & Fitur](#-pilar-utama--fitur)
+- [Sumber Konten](#-sumber-konten)
+- [FAQ](#faq)
+- [Tech Stack](#️-tech-stack)
+- [Memulai](#-memulai)
+- [Kontribusi](#-kontribusi)
+- [Model Bisnis](#model-bisnis)
+- [Dukung Misi Nawaetu](#-dukung-misi-nawaetu)
+- [Lisensi](#lisensi)
+- [Roadmap](ROADMAP.id.md)
 
 ---
 
 <a name="sekilas"></a>
 ## Sekilas Nawaetu
 
-Angka per **27 November 2026**. Sholat, niat, dan jumlah orang yang beribadah minggu ini diambil dari endpoint publik aplikasi [`/api/stats/global`](https://nawaetu.com/api/stats/global), sehingga bisa diperbarui untuk setiap deck. Akun dan misi dihitung dari database.
-
 | Bidang | Angka |
 | :--- | :--- |
-| **Akun terdaftar** | 286 (tamu memakai aplikasi tanpa akun dan tidak dihitung) |
-| **Pengguna aktif** | 889 sepanjang 2026, rata-rata 3 menit keterlibatan per pengguna (Google Analytics, 1 Januari sampai 23 November). Pelacakan sempat terblokir sampai pertengahan Agustus 2026, jadi bulan-bulan sebelumnya tercatat lebih rendah |
-| **Asal pengguna** | Sebagian besar kunjungan langsung dan tautan yang dibagikan, lalu pencarian Google, Instagram, dan Threads. Pengguna berada di Indonesia, terbanyak di Bandung dan Jakarta |
-| **Misi diselesaikan** | 844 |
-| **Sholat tercatat** | 587 |
-| **Niat ditulis** | 217 |
-| **Beribadah minggu ini** | 11 orang |
 | **Al-Qur'an** | 114 surah, audio per ayat, warna tajwid, terjemahan Indonesia dan Inggris |
 | **Hadits dan doa** | 122 hadits sahih dan hasan pilihan (termasuk hadits tentang haid dan istihadah) serta 50 doa, masing-masing dengan perawi dan derajat |
 | **Sirah** | 3 format: buku ringkas 10 bagian (dengan izin penulis), Sirah lengkap 50 bab, dan linimasa 13 bab |
-| **Kehadiran di pencarian** | 592 halaman terindeks di sitemap, dengan halaman konten yang dirender di server dan `llms.txt` untuk pencarian AI |
-| **Pengembangan** | 90 rilis bertag dan 1.417 commit sejak Januari 2026 |
-| **Kualitas** | 168 file test (1.087 test), batas coverage baris 80% di CI, pemindaian CodeQL, dan uji browser dengan Anoa |
 | **Aksesibilitas** | Teks tombol, teks aksen, dan warna status memenuhi WCAG AA di kelima tema (diuji otomatis), dengan fokus keyboard yang terlihat |
 | **Bahasa** | Indonesia dan Inggris |
-| **Platform** | Aplikasi web (PWA yang bisa dipasang), [ekstensi Chrome](https://chromewebstore.google.com/detail/elddliccajcidlimekafehldjjkdjima) di Chrome Web Store, dan Android wrapper di repositori ini |
+| **Platform** | Aplikasi web (PWA yang bisa dipasang), [ekstensi Chrome](https://chromewebstore.google.com/detail/elddliccajcidlimekafehldjjkdjima) di Chrome Web Store, dan Android wrapper di repositori ini. iOS App Store: segera hadir |
 | **Harga** | Gratis, tanpa iklan |
 
 ---
@@ -86,17 +72,6 @@ Nawaetu membangun hari pengguna di atas tiga gagasan.
 | **Niat** | Menetapkan niat setiap pagi dan berefleksi setiap malam. Misi, streak yang pemaaf, dan tujuh tahap perjalanan (Memulai sampai Menebar Manfaat) menghargai konsistensi, bukan sekadar hitungan. Tahap menamai apa yang sedang dilatih, bukan gelar spiritual, dan Hasanah adalah catatan usaha, bukan hitungan pahala. |
 | **Ilmu yang bisa dicek** | Al-Qur'an, hadits, doa, dan Sirah menampilkan sumber, perawi, dan derajatnya, serta menjaga teks dari penerbit lain persis seperti aslinya. Tanya Nawaetu, asisten AI-nya, dirancang menyertakan rujukan dan menyatakan bila sumber belum dapat dipastikan. |
 | **Ibadah harian** | Jadwal sholat berbasis GPS dengan pengingat, kompas kiblat, kalender Hijriah dengan hari puasa sunnah, tasbih berantai dengan mode fokus, panduan Ramadhan musiman, dan mode udzur untuk muslimah saat haid dan nifas. |
-
-<a name="mengapa-sekarang"></a>
-## Mengapa Sekarang
-
-| Sinyal | Angka | Sumber |
-| :--- | :--- | :--- |
-| Muslim di Indonesia | 245.973.915 orang, 87,08% penduduk (semester I 2024) | [Databoks, mengutip data kependudukan](https://databoks.katadata.co.id/en/demographics/statistics/66b45dd8e5dd0/the-majority-of-indonesias-population-is-muslim-in-the-first-half-of-2024) |
-| Belanja konsumen Muslim global | $2,6 triliun pada 2024, diproyeksikan $3,56 triliun pada 2029 | [State of the Global Islamic Economy 2025/26, DinarStandard](https://www.dinarstandard.com/our-impact/state-of-the-global-islamic-economy-report) |
-| Permintaan aplikasi Muslim | Muslim Pro melewati 150 juta unduhan di seluruh dunia (2023) | [Siaran pers Bitsmedia](https://prnewswire.com/apac/news-releases/singapore-based-bitsmedia-announces-significant-milestone-with-150-million-downloads-for-its-global-lifestyle-app-301853984.html) |
-
-Nawaetu dimulai dari pengguna berbahasa Indonesia dan Inggris, pasar mayoritas Muslim terbesar, dan dibangun agar bisa dicek di saat makin banyak orang bertanya kepada AI tentang agamanya.
 
 ---
 
@@ -129,82 +104,6 @@ Banyak aplikasi Islam berfokus pada utilitas seperti jadwal sholat dan penghitun
 | **Kode sumber** | Umumnya closed-source | Open source (AGPLv3) |
 
 ---
-
-## Milestone
-
-| Waktu | Milestone |
-| :--- | :--- |
-| Januari 2026 | Commit pertama |
-| 2026 | Aplikasi web live di nawaetu.com: jurnal niat, misi, level Hasanah, check-in sholat, Al-Qur'an, hadits dan doa, tasbih, alat puasa dan Ramadhan |
-| Oktober 2026 | Halaman konten dirender di server untuk mesin pencari dan pencarian AI (`llms.txt`, data terstruktur) |
-| November 2026 | Sirah dalam tiga format, termasuk buku ringkas Syaikh Haytham Sarhan yang diterbitkan dengan izin tertulis beliau |
-| November 2026 | Penyegaran brand: logo dan set ikon vektor datar, tema terang sebagai bawaan, sistem dua font, dan kontras WCAG AA di setiap tema |
-| November 2026 | Mode udzur untuk haid dan nifas: sholat yang terhalang tetap menjaga streak, misi menyesuaikan, pengingat sholat dijeda, dan hadits tentang haid masuk ke perpustakaan |
-| November 2026 | Ekstensi browser terbit di [Chrome Web Store](https://chromewebstore.google.com/detail/elddliccajcidlimekafehldjjkdjima): panel samping berisi jadwal sholat, notifikasi adzan, Al-Qur'an dan dzikir |
-| November 2026 | Revamp statistik dan progres: tujuh tahap perjalanan tanpa gelar spiritual, perhitungan hari udzur yang adil, pesan personal di halaman statistik, dan kartu komunitas "Ibadah Bersama" |
-
-## Roadmap
-
-Ini langkah berikutnya yang sudah tercatat di repositori ini, bukan komitmen bertanggal.
-
-- **Toko aplikasi**: menerbitkan aplikasi Android (wrapper-nya ada di [`android/`](android/)) dan menulis deskripsi toko.
-- **Verifikasi hadits**: mengecek nomor hadits di perpustakaan terhadap [Sunnah.com](https://sunnah.com).
-- **Kecepatan**: memuat pemutar animasi setelah tampilan pertama agar beranda lebih cepat di HP.
-- **Ramadhan 1448 H**: mengaktifkan panduan Ramadhan untuk musimnya; perjalanan 100 hari menuju Ramadhan sudah berjalan.
-
-<a name="model-bisnis"></a>
-## Model Bisnis dan Keberlanjutan
-
-**Prinsip: ibadah tetap gratis; Nawaetu hanya menarik biaya atas layanan dan jasa; dukungan tetap sukarela.** Al-Qur'an, hadits, alat sholat, dzikir, Sirah, niat, dan streak gratis untuk semua orang, selamanya. Uang membayar hal yang memang butuh biaya untuk disediakan atau butuh kerja untuk dijalankan, tidak pernah membayar akses ke agama itu sendiri.
-
-### Sumber pendapatan
-
-| Sumber | Siapa yang membayar | Untuk apa | Status |
-| :--- | :--- | :--- | :--- |
-| **Nawaetu untuk Organisasi** | Perusahaan, sekolah Islam, pesantren, lembaga Islam | Program co-branded ("Nawaetu × organisasi Anda"): niat bersama, khatam bersama, tantangan Ramadhan, dashboard admin, dan laporan partisipasi. Harga per anggota | Direncanakan; mencari mitra uji coba |
-| **Nawaetu Plus** | Pengguna perorangan, opsional | Layanan yang punya biaya berjalan atau berupa pendampingan pribadi: Tanya Nawaetu di atas kuota gratis bulanan, paket keluarga, insight jurnal yang lebih dalam. Setiap langganan juga membiayai akun Plus gratis untuk pelajar atau orang yang membutuhkan | Direncanakan |
-| **Program bersponsor** | Brand dan lembaga | Program musiman seperti tantangan khatam Ramadhan, hadiah Hasanah, dan infrastruktur, dengan keterangan "didukung oleh" | Sponsor infrastruktur berjalan ([Biznet Gio Cloud](https://www.biznetgio.com/)) |
-| **Marketplace pengajar** | Peserta belajar | Kelas tahsin, bahasa Arab, dan kajian secara langsung; pengajar menerima upah dan Nawaetu mengambil komisi | Nanti |
-| **Kanal zakat dan infak** | Lembaga amil mitra | Integrasi dengan amil resmi (BAZNAS atau LAZ). Dana langsung masuk ke amil; Nawaetu tidak pernah memegang dana atau memotong dari donatur | Nanti, setelah kajian hukum dan syariah |
-| **Donasi** | Pendukung | Dukungan komunitas untuk biaya operasional ([Dukung Misi Nawaetu](#-dukung-misi-nawaetu)) | Berjalan |
-
-Organisasi adalah jalur pertumbuhan utama: setiap organisasi membawa anggotanya ke aplikasi gratis, dan paket organisasi memberi pendapatan berulang. Langganan perorangan saja masih kecil di pasar yang sensitif harga seperti Indonesia.
-
-### Posisi Nawaetu saat ini
-
-- **Tahap awal**: dengan 889 pengguna aktif dan 286 akun di 2026, langganan perorangan belum akan menghasilkan banyak, jadi Nawaetu Plus ditunda. Langkah komersial pertama adalah satu uji coba organisasi, yang sekaligus membawa satu kelompok pengguna.
-- **Tumbuh lokal dari mulut ke mulut**: sebagian besar pengguna datang langsung, lewat tautan yang dibagikan, atau Instagram, dan terpusat di Bandung dan Jakarta. Ini cocok untuk uji coba pertama dengan perusahaan, kampus, atau pesantren terdekat.
-- **Ukur sebelum pitching**: pendaftaran, niat, dan check-in sholat sudah dilacak, tetapi konversi dan retensi belum punya baseline. Menetapkannya termasuk dalam [roadmap](ROADMAP.id.md#-metrik-sukses-publik).
-
-### Yang tidak akan dilakukan Nawaetu
-
-- Mengunci Al-Qur'an, hadits, jadwal sholat, dzikir, Sirah, niat, atau streak di balik pembayaran.
-- Menjual pahala: tidak ada boost, rank, atau perbaikan streak berbayar.
-- Menampilkan iklan, atau menjual dan membagikan data pengguna untuk penargetan.
-- Menjual versi white-label yang mengganti merek konten kurasi Nawaetu dengan nama lain. Paket organisasi bersifat co-branded, dan kredit sumber selalu tetap ada.
-- Menerima sponsor yang bisnis utamanya riba atau judi.
-- Menghimpun zakat sendiri; zakat hanya melalui amil resmi.
-
-### Mengapa model ini bisa berjalan
-
-- **Kebiasaan harian sudah terbentuk**: lima waktu sholat membuat pengguna kembali beberapa kali sehari, dan Ramadhan menjadi musim puncak setiap tahun.
-- **Kepercayaan sebagai keunggulan**: tanpa iklan, tanpa jual data, dan konten yang sumbernya bisa dicek adalah posisi yang sulit ditiru aplikasi berbasis iklan.
-
-## Tim
-
-**Hadian Rahmat**, founder dan maintainer. Kontak: [hadian.rahmat@gmail.com](mailto:hadian.rahmat@gmail.com).
-
----
-
-## 📑 Daftar Isi
-- [Pilar Utama & Fitur](#-pilar-utama--fitur)
-- [Sumber Konten](#-sumber-konten)
-- [FAQ](#faq)
-- [Tech Stack](#️-tech-stack)
-- [Memulai](#-memulai)
-- [Kontribusi](#-kontribusi)
-- [Dukung Misi Nawaetu](#-dukung-misi-nawaetu)
-- [Lisensi](#lisensi)
 
 ## 🌟 Pilar Utama & Fitur
 
@@ -409,6 +308,22 @@ Untuk panduan lengkap dan troubleshooting, baca [Panduan Alur Rilis](docs/RELEAS
 
 ---
 
+<a name="model-bisnis"></a>
+## Model Bisnis dan Keberlanjutan
+
+**Prinsip: ibadah tetap gratis; Nawaetu hanya menarik biaya atas layanan dan jasa; dukungan tetap sukarela.** Al-Qur'an, hadits, alat sholat, dzikir, Sirah, niat, dan streak gratis untuk semua orang, selamanya. Uang membayar hal yang memang butuh biaya untuk disediakan atau butuh kerja untuk dijalankan, tidak pernah membayar akses ke agama itu sendiri.
+
+Opsi berbayar yang direncanakan adalah paket organisasi co-branded (perusahaan, sekolah, pesantren) dan langganan Plus opsional untuk layanan yang punya biaya berjalan, seperti penggunaan AI lebih banyak. Biaya operasional juga didukung oleh sponsor dan donasi sukarela ([Dukung Misi Nawaetu](#-dukung-misi-nawaetu)).
+
+### Yang tidak akan dilakukan Nawaetu
+
+- Mengunci Al-Qur'an, hadits, jadwal sholat, dzikir, Sirah, niat, atau streak di balik pembayaran.
+- Menjual pahala: tidak ada boost, rank, atau perbaikan streak berbayar.
+- Menampilkan iklan, atau menjual dan membagikan data pengguna untuk penargetan.
+- Menjual versi white-label yang mengganti merek konten kurasi Nawaetu dengan nama lain. Paket organisasi bersifat co-branded, dan kredit sumber selalu tetap ada.
+- Menerima sponsor yang bisnis utamanya riba atau judi.
+- Menghimpun zakat sendiri; zakat hanya melalui amil resmi.
+
 ## ☕ Dukung Misi Nawaetu
 
 Nawaetu adalah proyek open-source untuk umat. Dukungan Anda membantu menutupi biaya server (database, hosting) dan mempercepat pengembangan fitur baru.
@@ -417,6 +332,11 @@ Nawaetu adalah proyek open-source untuk umat. Dukungan Anda membantu menutupi bi
 Kami sangat berterima kasih atas dukungan dari **[Biznet Gio Cloud](https://www.biznetgio.com/)**, yang telah bermurah hati menyediakan infrastruktur server cloud berkinerja tinggi untuk menenagai Nawaetu.com.
 
 [![Biznet Gio Cloud](https://img.shields.io/badge/Supported_by-Biznet_Gio_Cloud-00529B?style=for-the-badge&logo=icloud&logoColor=white)](https://www.biznetgio.com/)
+
+### 🍎 Sponsor Apple Developer Program
+Terima kasih khusus kepada **[Ngulik Data](https://ngulikdata.com/)**, yang telah menyponsori biaya Apple Developer Program sebesar US$99 sehingga rilis Nawaetu di App Store dapat terwujud.
+
+[![Ngulik Data](https://img.shields.io/badge/Supported_by-Ngulik_Data-1f2937?style=for-the-badge&logo=apple&logoColor=white)](https://ngulikdata.com/)
 
 *Apakah perusahaan Anda tertarik mendukung teknologi open-source Islami? Jadilah sponsor untuk menampilkan logo/brand Anda di sini dan bantu kami mengembangkan aplikasi Nawaetu untuk umat global! Hubungi [hadian.rahmat@gmail.com](mailto:hadian.rahmat@gmail.com).*
 

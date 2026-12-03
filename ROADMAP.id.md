@@ -46,7 +46,7 @@ Roadmap ini menjelaskan visi kami untuk menjadikan Nawaetu sebagai **Islamic hab
 
 ## 💼 Bagaimana Nawaetu Didanai
 
-Ibadah tetap gratis; Nawaetu hanya menarik biaya atas layanan dan jasa; dukungan tetap sukarela. Model lengkapnya, sumber pendapatannya, dan hal yang tidak akan dilakukan Nawaetu ada di [README](README.id.md#model-bisnis). Singkatnya: tanpa iklan, tanpa jual data, tanpa menjual pahala, dan tanpa versi white-label.
+Ibadah tetap gratis; Nawaetu hanya menarik biaya atas layanan dan jasa; dukungan tetap sukarela. Prinsipnya dan hal yang tidak akan dilakukan Nawaetu ada di [README](README.id.md#model-bisnis). Singkatnya: tanpa iklan, tanpa jual data, tanpa menjual pahala, dan tanpa versi white-label.
 
 ---
 
@@ -83,7 +83,7 @@ Program co-branded ("Nawaetu × organisasi Anda") untuk perusahaan, sekolah Isla
 #### 🛠️ Fondasi
 **Status:** 📋 Direncanakan kecuali disebut lain
 
-- **Toko aplikasi:** menerbitkan aplikasi Android (wrapper-nya ada di [`android/`](android/)) dan menulis deskripsi toko.
+- **Toko aplikasi:** menerbitkan aplikasi Android (wrapper-nya ada di [`android/`](android/)), merilis di Apple App Store, dan menulis deskripsi toko.
 - **Verifikasi hadits:** 🔨 mengecek nomor hadits terhadap [Sunnah.com](https://sunnah.com); menunggu akses API.
 - **Kecepatan:** memuat pemutar animasi setelah tampilan pertama agar beranda lebih cepat di HP ([#299](https://github.com/hadianr/nawaetu/issues/299)).
 - **Pengingat niat waktu Subuh:** pengingat niat pagi yang mengikuti waktu Subuh setempat.

@@ -10,8 +10,7 @@ Quran, prayer, hadith and Sirah you can check, and a daily habit built around <i
 <p align="center">
   <a href="https://nawaetu.com"><b>Open nawaetu.com</b></a> ·
   <a href="https://chromewebstore.google.com/detail/elddliccajcidlimekafehldjjkdjima">Chrome extension</a> ·
-  <a href="README.id.md">Baca dalam Bahasa Indonesia</a> ·
-  <a href="#pitch-summary">Pitch summary</a>
+  <a href="README.id.md">Baca dalam Bahasa Indonesia</a>
 </p>
 
 <p align="center">
@@ -27,45 +26,31 @@ Quran, prayer, hadith and Sirah you can check, and a daily habit built around <i
 
 ---
 
-<a name="pitch-summary"></a>
-## Pitch Summary
-
-| Topic | Summary |
-| :--- | :--- |
-| **One line** | A free, ad-free Muslim app that turns daily worship into a habit that starts with intention (*niat*), with religious content that shows its sources. |
-| **Problem** | Most Muslim apps are toolboxes: a prayer clock here, a counter there. Religious text online is often shared without a source, and general AI chatbots answer religious questions without citing anything. |
-| **Solution** | One app that links intention, worship and learning: a morning intention and evening reflection, prayer times, Qibla, a Quran with tajweed and audio, hadith and duas with attribution and grade, Sirah in three formats, and an AI assistant designed to cite references. |
-| **Why it stands out** | Intention-first design, source-backed content shown exactly as published, an assistant that says when it cannot confirm a source, no ads, and open source. |
-| **Market** | Indonesia alone has about 246 million Muslims (87% of the population). Global Muslim consumer spending was $2.6 trillion in 2024. ([sources](#market)) |
-| **Traction** | Live at nawaetu.com since 2026, 889 active users this year (Google Analytics), 286 registered accounts, 587 prayers and 217 intentions logged, 90 releases. ([details](#traction)) |
-| **Business model** | Worship stays free, with no ads. Revenue comes from co-branded organisation plans (companies, schools, pesantren), an optional Plus subscription for services such as extended AI use, and sponsored programmes, with donations as community support. ([details](#business-model)) |
-| **Founder** | Hadian Rahmat ([@hadianr](https://github.com/hadianr)) |
+## Table of Contents
+- [At a Glance](#at-a-glance)
+- [Core Pillars & Features](#-core-pillars--features)
+- [Content Sources](#-content-sources)
+- [FAQ](#faq)
+- [Tech Stack](#️-tech-stack)
+- [Getting Started](#-getting-started)
+- [Contributing](#-contributing)
+- [Business Model](#business-model)
+- [Support the Mission](#-support-the-mission)
+- [License](#-license)
+- [Roadmap](ROADMAP.md)
 
 ---
 
 ## At a Glance
 
-<a name="traction"></a>
-Figures as of **27 November 2026**. Prayers, intentions and this week's worshippers come from the app's public endpoint [`/api/stats/global`](https://nawaetu.com/api/stats/global), so they can be refreshed for any deck. Accounts and missions are counted in the database.
-
 | Area | Figure |
 | :--- | :--- |
-| **Registered accounts** | 286 (guests use the app without an account and are not counted) |
-| **Active users** | 889 in 2026, averaging 3 minutes of engagement each (Google Analytics, 1 January to 23 November). Tracking was blocked until mid-August 2026, so earlier months are undercounted |
-| **Where users come from** | Mostly direct visits and shared links, then Google search, Instagram and Threads. Users are in Indonesia, led by Bandung and Jakarta |
-| **Missions completed** | 844 |
-| **Prayers logged** | 587 |
-| **Intentions written** | 217 |
-| **Worshipping this week** | 11 people |
 | **Quran** | All 114 surahs, verse-by-verse audio, tajweed colours, Indonesian and English translations |
 | **Hadith and dua** | 122 selected sahih and hasan hadith (including hadith on menstruation and istihadah) and 50 duas, each with attribution and grade |
 | **Sirah** | 3 formats: a 10-part concise book (with the author's permission), a 50-chapter complete Sirah, and a 13-chapter timeline |
-| **Search presence** | 592 indexable pages in the sitemap, with server-rendered content pages and `llms.txt` for AI search |
-| **Delivery** | 90 tagged releases and 1,417 commits since January 2026 |
-| **Quality** | 168 test files (1,087 tests), an 80% line-coverage gate in CI, CodeQL scanning, and browser checks with Anoa |
 | **Accessibility** | Button text, accent text and status colours meet WCAG AA in all 5 themes (automated test), with visible keyboard focus |
 | **Languages** | English and Indonesian |
-| **Platforms** | Web app (installable PWA), a [Chrome extension](https://chromewebstore.google.com/detail/elddliccajcidlimekafehldjjkdjima) on the Chrome Web Store, and an Android app wrapper in this repository |
+| **Platforms** | Web app (installable PWA), a [Chrome extension](https://chromewebstore.google.com/detail/elddliccajcidlimekafehldjjkdjima) on the Chrome Web Store, and an Android app wrapper in this repository. iOS App Store: coming soon |
 | **Price** | Free, with no advertising |
 
 ---
@@ -86,17 +71,6 @@ Nawaetu builds the day around three ideas.
 | **Intention (niat)** | Set an intention every morning and reflect every evening. Missions, forgiving streaks and seven journey stages (Memulai to Menebar Manfaat) reward consistency, not just counts. Stages name what you practise, never a spiritual title, and Hasanah is a record of effort, not a count of reward. |
 | **Knowledge you can check** | Quran, hadith, duas and Sirah show their source, attribution and grade, and keep other publishers' text exactly as published. Tanya Nawaetu, the AI assistant, is designed to cite references and to say when a source cannot be confirmed. |
 | **Everyday worship** | GPS prayer times with reminders, Qibla compass, Hijri calendar with recommended fasting days, tasbih with sequences and a focus mode, seasonal Ramadan tools, and an udzur mode for women during haid and nifas. |
-
-<a name="market"></a>
-## Why Now
-
-| Signal | Figure | Source |
-| :--- | :--- | :--- |
-| Muslims in Indonesia | 245,973,915 people, 87.08% of the population (first half of 2024) | [Databoks, citing Indonesia's civil registry](https://databoks.katadata.co.id/en/demographics/statistics/66b45dd8e5dd0/the-majority-of-indonesias-population-is-muslim-in-the-first-half-of-2024) |
-| Global Muslim consumer spending | $2.6 trillion in 2024, projected $3.56 trillion by 2029 | [State of the Global Islamic Economy 2025/26, DinarStandard](https://www.dinarstandard.com/our-impact/state-of-the-global-islamic-economy-report) |
-| Demand for Muslim apps | Muslim Pro passed 150 million downloads worldwide (2023) | [Bitsmedia press release](https://prnewswire.com/apac/news-releases/singapore-based-bitsmedia-announces-significant-milestone-with-150-million-downloads-for-its-global-lifestyle-app-301853984.html) |
-
-Nawaetu starts with Indonesian and English speakers, the largest Muslim-majority market, and is built to be checkable at a time when more people ask AI about their faith.
 
 ---
 
@@ -129,82 +103,6 @@ Many Islamic apps centre on utilities such as prayer schedules and tasbih counte
 | **Source code** | Typically closed | Open source (AGPLv3) |
 
 ---
-
-## Milestones
-
-| When | Milestone |
-| :--- | :--- |
-| January 2026 | First commit |
-| 2026 | Web app live at nawaetu.com: intention journal, missions, Hasanah levels, prayer check-in, Quran, hadith and dua, tasbih, fasting and Ramadan tools |
-| October 2026 | Content pages server-rendered for search and AI search (`llms.txt`, structured data) |
-| November 2026 | Sirah in three formats, including Shaykh Haytham Sarhan's concise book published with his written permission |
-| November 2026 | Brand refresh: a flat vector logo and icon set, a light default theme, a two-font system, and WCAG AA contrast in every theme |
-| November 2026 | Udzur mode for haid and nifas: excused prayers keep the streak, missions adapt, prayer alerts pause, and hadith on menstruation join the library |
-| November 2026 | Browser extension published on the [Chrome Web Store](https://chromewebstore.google.com/detail/elddliccajcidlimekafehldjjkdjima): a side panel with prayer times, adzan notifications, Quran and dhikr |
-| November 2026 | Stats and progression revamp: seven journey stages without spiritual titles, fair counting of udzur days, a personal message on the stats page, and a "Worship Together" community card |
-
-## Roadmap
-
-These are next steps already identified in this repository, not commitments with dates.
-
-- **App stores**: publish the Android app (the wrapper is in [`android/`](android/)) and write store listings.
-- **Hadith verification**: check hadith numbers in the library against [Sunnah.com](https://sunnah.com).
-- **Speed**: load the animation player after the first paint to cut mobile load time on the home page.
-- **Ramadan 1448 H**: switch on the Ramadan guide for the season; the 100-days-to-Ramadan journey is already live.
-
-<a name="business-model"></a>
-## Business Model and Sustainability
-
-**Principle: worship stays free; Nawaetu charges only for services and work; support stays voluntary.** The Quran, hadith, prayer tools, dhikr, Sirah, intentions and streaks are free for everyone, permanently. Money pays for things that cost money to provide or take work to deliver, never for access to the religion itself.
-
-### Revenue streams
-
-| Stream | Who pays | What they pay for | Status |
-| :--- | :--- | :--- | :--- |
-| **Nawaetu for Organisations** | Companies, Islamic schools, pesantren, Islamic institutions | Co-branded programmes ("Nawaetu × your organisation"): group intentions, group khatam, Ramadan challenges, an admin dashboard and participation reports. Priced per member | Planned; looking for pilot partners |
-| **Nawaetu Plus** | Individual users, optional | Services with a running cost or personal coaching: Tanya Nawaetu beyond a free monthly quota, a family plan, deeper journal insights. Each subscription also funds a free Plus account for a student or someone in need | Planned |
-| **Sponsored programmes** | Brands and institutions | Seasonal programmes such as a Ramadan khatam challenge, Hasanah rewards, and infrastructure, credited on a "supported by" basis | Infrastructure sponsor live ([Biznet Gio Cloud](https://www.biznetgio.com/)) |
-| **Teacher marketplace** | Learners | Live tahsin, Arabic and study classes; teachers earn a fee and Nawaetu takes a commission | Later |
-| **Zakat and infaq channel** | Partner amil institutions | Integration with licensed amil (BAZNAS or a LAZ). Payments go straight to the amil; Nawaetu never holds the funds or takes a share from donors | Later, after legal and sharia review |
-| **Donations** | Supporters | Community support for running costs ([Support the Mission](#-support-the-mission)) | Live |
-
-Organisations are the main growth path: each organisation brings its members into the free app, and organisation plans give recurring revenue. Consumer subscriptions alone are small in a price-sensitive market such as Indonesia.
-
-### Where Nawaetu is now
-
-- **Early stage**: with 889 active users and 286 accounts in 2026, consumer subscriptions would earn little, so Nawaetu Plus waits. The first commercial step is one organisation pilot, which also brings a whole group of users at once.
-- **Local, word-of-mouth growth**: most users arrive directly, through shared links or Instagram, and are concentrated in Bandung and Jakarta. That suits a first pilot with a nearby company, campus or pesantren.
-- **Measure before pitching**: sign-ups, intentions and prayer check-ins are tracked, but conversion and retention do not have a baseline yet. Setting them is part of the [roadmap](ROADMAP.md#-success-metrics-public).
-
-### What Nawaetu will not do
-
-- Lock the Quran, hadith, prayer times, dhikr, Sirah, intentions or streaks behind a payment.
-- Sell spiritual reward: no paid boosts, ranks or streak repairs.
-- Show advertising, or sell or share user data for targeting.
-- Sell white-label versions that rebrand Nawaetu's curated content under another name. Organisation plans are co-branded, and source credits always stay.
-- Take sponsors whose core business is riba or gambling.
-- Collect zakat itself; zakat goes only through a licensed amil.
-
-### Why this can work
-
-- **Daily habit built in**: five prayers a day bring users back several times daily, and Ramadan gives a yearly peak season.
-- **Trust as the moat**: no ads, no data sales and content with checkable sources is a position that is hard for ad-funded apps to copy.
-
-## Team
-
-**Hadian Rahmat**, founder and maintainer. Contact: [hadian.rahmat@gmail.com](mailto:hadian.rahmat@gmail.com).
-
----
-
-## Table of Contents
-- [Core Pillars & Features](#-core-pillars--features)
-- [Content Sources](#-content-sources)
-- [FAQ](#faq)
-- [Tech Stack](#️-tech-stack)
-- [Getting Started](#-getting-started)
-- [Contributing](#-contributing)
-- [Support the Mission](#-support-the-mission)
-- [License](#-license)
 
 ## 🌟 Core Pillars & Features
 
@@ -387,6 +285,22 @@ To report bugs or suggest new features, please submit an issue using our [Issue 
 > 💡 **AI coding assistants**: repository conventions for agents are in [AGENTS.md](AGENTS.md).
 
 
+<a name="business-model"></a>
+## Business Model and Sustainability
+
+**Principle: worship stays free; Nawaetu charges only for services and work; support stays voluntary.** The Quran, hadith, prayer tools, dhikr, Sirah, intentions and streaks are free for everyone, permanently. Money pays for things that cost money to provide or take work to deliver, never for access to the religion itself.
+
+Planned paid options are co-branded organisation plans (companies, schools, pesantren) and an optional Plus subscription for services with a running cost, such as extended AI use. Running costs are also supported by sponsors and voluntary donations ([Support the Mission](#-support-the-mission)).
+
+### What Nawaetu will not do
+
+- Lock the Quran, hadith, prayer times, dhikr, Sirah, intentions or streaks behind a payment.
+- Sell spiritual reward: no paid boosts, ranks or streak repairs.
+- Show advertising, or sell or share user data for targeting.
+- Sell white-label versions that rebrand Nawaetu's curated content under another name. Organisation plans are co-branded, and source credits always stay.
+- Take sponsors whose core business is riba or gambling.
+- Collect zakat itself; zakat goes only through a licensed amil.
+
 ## ☕ Support the Mission
 
 Nawaetu is an open-source project built for the Ummah. Your support helps cover server costs (database, hosting) and fuels further development.
@@ -395,6 +309,11 @@ Nawaetu is an open-source project built for the Ummah. Your support helps cover 
 We are incredibly grateful to be supported by **[Biznet Gio Cloud](https://www.biznetgio.com/)**, who generously provides the high-performance cloud server infrastructure powering Nawaetu.com.
 
 [![Biznet Gio Cloud](https://img.shields.io/badge/Supported_by-Biznet_Gio_Cloud-00529B?style=for-the-badge&logo=icloud&logoColor=white)](https://www.biznetgio.com/)
+
+### 🍎 Apple Developer Program Sponsor
+Special thanks to **[Ngulik Data](https://ngulikdata.com/)**, who sponsored the US$99 Apple Developer Program fee that makes the Nawaetu App Store release possible.
+
+[![Ngulik Data](https://img.shields.io/badge/Supported_by-Ngulik_Data-1f2937?style=for-the-badge&logo=apple&logoColor=white)](https://ngulikdata.com/)
 
 *Is your company interested in supporting Islamic open-source tech? Become a sponsor to have your logo featured here and help us scale Nawaetu for the global Ummah! Reach out to [hadian.rahmat@gmail.com](mailto:hadian.rahmat@gmail.com).*
 

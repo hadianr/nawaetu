@@ -46,7 +46,7 @@ This roadmap outlines our vision for making Nawaetu the **most meaningful Islami
 
 ## 💼 How Nawaetu Is Funded
 
-Worship stays free; Nawaetu charges only for services and work; support stays voluntary. The full model, its revenue streams and what Nawaetu will not do are in the [README](README.md#business-model). In short: no ads, no data sales, no paid spiritual reward, and no white-label versions.
+Worship stays free; Nawaetu charges only for services and work; support stays voluntary. The principle and what Nawaetu will not do are in the [README](README.md#business-model). In short: no ads, no data sales, no paid spiritual reward, and no white-label versions.
 
 ---
 
@@ -83,7 +83,7 @@ Co-branded programmes ("Nawaetu × your organisation") for companies, Islamic sc
 #### 🛠️ Foundations
 **Status:** 📋 Planned unless noted
 
-- **App stores:** publish the Android app (the wrapper is in [`android/`](android/)) and write store listings.
+- **App stores:** publish the Android app (the wrapper is in [`android/`](android/)), release on the Apple App Store, and write store listings.
 - **Hadith verification:** 🔨 check hadith numbers against [Sunnah.com](https://sunnah.com); waiting for API access.
 - **Speed:** load the animation player after the first paint to cut mobile load time on the home page ([#299](https://github.com/hadianr/nawaetu/issues/299)).
 - **Fajr-time intention reminder:** a morning intention reminder aligned with local Fajr time.
