@@ -23,12 +23,19 @@ function numbersIn(text: string): string[] {
     return text.match(/\d+/g) || [];
 }
 
-/** True when the text names this hadith's collection and one of its numbers. */
+/** True when the text names one of this hadith's books together with that book's number. */
 function citesHadith(normalized: string, hadith: HadithItem): boolean {
     // Indonesian dalil write "Ibnu Majah"; the library uses "Ibn Majah".
-    if (!normalized.replace(/\bibnu\b/g, "ibn").includes(hadith.collection.toLowerCase())) return false;
-    const textNumbers = numbersIn(normalized);
-    return numbersIn(String(hadith.hadithNumber)).some(n => textNumbers.includes(n));
+    const text = normalized.replace(/\bibnu\b/g, "ibn");
+    const textNumbers = numbersIn(text);
+    const parts = String(hadith.hadithNumber).split("/");
+    // "a / b" pairs the second number with the second book, as formatHadithSource shows it.
+    const second = hadith.secondCollection
+        ?? (hadith.authenticity === "Muttafaq 'Alaih" && hadith.collection === "Bukhari" ? "Muslim" : hadith.collection);
+    return parts.some((part, i) => {
+        const book = (i === 0 ? hadith.collection : second).toLowerCase();
+        return text.includes(book) && numbersIn(part).some(n => textNumbers.includes(n));
+    });
 }
 
 /** True when the text shares a reference number with this dua's source. */
