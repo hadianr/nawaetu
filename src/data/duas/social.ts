@@ -45,8 +45,8 @@ export const SOCIAL_DUAS: DuaItem[] = [
         recommendedCount: 1,
         source: {
             type: "hadith",
-            referenceText: "HR. Muslim No. 2733",
-            referenceTextEn: "HR. Muslim No. 2733",
+            referenceText: "Lafaz: makna QS. Muhammad [47]: 19; keutamaan mendoakan saudara tanpa sepengetahuannya: HR. Muslim No. 2733",
+            referenceTextEn: "Wording: meaning of Surah Muhammad 47:19; virtue of praying for a brother in his absence: HR. Muslim No. 2733",
             hadithDetails: { collection: "Muslim", hadithNumber: 2733 }
         }
     },
@@ -56,19 +56,19 @@ export const SOCIAL_DUAS: DuaItem[] = [
         category: "spiritualCategoryAkhlak",
         title: "Doa untuk Circle yang Membawa Kebaikan",
         titleEn: "Du'a for a Circle That Brings Out Your Best",
-        arabic: "اللَّهُمَّ اجْعَلْنِي أُحِبُّكَ وَأُحِبُّ مَنْ يُحِبُّكَ وَأُحِبُّ مَا يُقَرِّبُنِي إِلَيْكَ",
-        latin: "Allaahumaj-'alnii uhibbuka wa uhibbu man yuhibbuka wa uhibbu maa yuqarribunii ilaik.",
-        translation: "Ya Allah, jadikanlah aku mencintai-Mu, mencintai orang-orang yang mencintai-Mu, dan mencintai apa yang mendekatkanku kepada-Mu.",
-        translationEn: "O Allah, make me love You, love those who love You, and love that which brings me closer to You.",
+        arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ حُبَّكَ وَحُبَّ مَنْ يُحِبُّكَ وَحُبَّ عَمَلٍ يُقَرِّبُنِي إِلَى حُبِّكَ",
+        latin: "Allaahumma innii as-aluka hubbaka wa hubba man yuhibbuka wa hubba 'amalin yuqarribunii ilaa hubbik.",
+        translation: "Ya Allah, aku memohon kepada-Mu cinta-Mu, cinta orang-orang yang mencintai-Mu, dan cinta kepada amal yang mendekatkanku kepada cinta-Mu.",
+        translationEn: "O Allah, I ask You for Your love, the love of those who love You, and the love of deeds that bring me closer to Your love.",
         virtue: "Circle memengaruhi cara kita berpikir dan bertindak. Minta teman yang saling mengingatkan, bukan hanya yang selalu membenarkan.",
         virtueEn: "Your circle shapes how you think and act. Ask for friends who remind you of what is right, not only friends who always agree.",
         searchTerms: ["friends", "bestie", "circle", "peer pressure", "loneliness", "community", "teman baik", "pergaulan"],
         recommendedCount: 1,
         source: {
             type: "hadith",
-            referenceText: "HR. Tirmidzi No. 3490",
-            referenceTextEn: "HR. Tirmidhi No. 3490",
-            hadithDetails: { collection: "Tirmidzi", hadithNumber: 3490 }
+            referenceText: "HR. Tirmidzi No. 3235",
+            referenceTextEn: "HR. Tirmidhi No. 3235",
+            hadithDetails: { collection: "Tirmidzi", hadithNumber: 3235 }
         }
     },
     {
@@ -114,25 +114,6 @@ export const SOCIAL_DUAS: DuaItem[] = [
         }
     },
     {
-        id: "dua_sedekah",
-        occasion: "social",
-        category: "spiritualCategoryAkhlak",
-        title: "Doa Sebelum Bersedekah",
-        titleEn: "Du'a Before Giving Charity",
-        arabic: "اللَّهُمَّ اجْعَلْهَا مَقْبُولَةً عِنْدَكَ نَافِعَةً لِصَاحِبِهَا",
-        latin: "Allaahumaj-'alhaa maqbuulatan 'indaka naafi'atan li-shaahibihaa.",
-        translation: "Ya Allah, jadikanlah (sedekah) ini diterima di sisi-Mu dan bermanfaat bagi penerimanya.",
-        translationEn: "O Allah, make this (charity) accepted by You and beneficial for its recipient.",
-        virtue: "Sedekah online atau langsung tetap bernilai besar. Doa ini memastikan niat sedekah kita tulus dan pahalanya diterima.",
-        virtueEn: "Online or direct charity is equally valuable. This dua ensures our charitable intention is pure and its reward accepted.",
-        recommendedCount: 1,
-        source: {
-            type: "hadith",
-            referenceText: "Doa umum para salaf sebelum bersedekah (Hisnul Muslim)",
-            referenceTextEn: "Salaf supplication before giving charity (Hisn al-Muslim)",
-        }
-    },
-    {
         id: "dua_amanah_kerja",
         occasion: "social",
         category: "spiritualCategoryAkhlak",
@@ -148,9 +129,9 @@ export const SOCIAL_DUAS: DuaItem[] = [
         recommendedCount: 1,
         source: {
             type: "hadith",
-            referenceText: "HR. Abu Dawud No. 3527 (Makna dari hadits tentang larangan ghisy)",
-            referenceTextEn: "HR. Abu Dawud No. 3527 (Hadith prohibiting deception)",
-            hadithDetails: { collection: "Abu Dawud", hadithNumber: 3527 }
+            referenceText: "Makna dari HR. Muslim No. 101-102 (larangan menipu) dan HR. Abu Dawud No. 1547 (berlindung dari khianat)",
+            referenceTextEn: "Meaning drawn from HR. Muslim No. 101-102 (prohibition of deception) and HR. Abu Dawud No. 1547 (seeking refuge from treachery)",
+            hadithDetails: { collection: "Muslim", hadithNumber: "101-102" }
         }
     },
     {
@@ -210,8 +191,8 @@ export const SOCIAL_DUAS: DuaItem[] = [
         recommendedCount: 1,
         source: {
             type: "hadith",
-            referenceText: "HR. Ibn Majah No. 3803 & Hakim",
-            referenceTextEn: "HR. Ibn Majah No. 3803 & Al-Hakim",
+            referenceText: "HR. Ibn Majah No. 3803 & Al-Hakim No. 1840 (dihasankan Al-Albani; Darussalam: dha'if)",
+            referenceTextEn: "HR. Ibn Majah No. 3803 & Al-Hakim No. 1840 (hasan per al-Albani; Darussalam: da'if)",
             hadithDetails: { collection: "Ibn Majah", hadithNumber: 3803 }
         }
     },

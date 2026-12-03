@@ -54,17 +54,17 @@ export const DAILY_LIFE_DUAS: DuaItem[] = [
         category: "spiritualCategoryIbadah",
         title: "Doa Sebelum Makan",
         titleEn: "Du'a Before Eating",
-        arabic: "بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ",
-        latin: "Bismillaahi wa 'alaa barakatillaah.",
-        translation: "Dengan nama Allah dan dengan keberkahan Allah.",
-        translationEn: "In the name of Allah and with the blessing of Allah.",
-        virtue: "Menghadirkan keberkahan pada makanan dan mencegah syaitan ikut makan.",
-        virtueEn: "Brings blessing to the meal and prevents Satan from sharing the food.",
+        arabic: "بِسْمِ اللَّهِ",
+        latin: "Bismillaah.",
+        translation: "Dengan nama Allah.",
+        translationEn: "In the name of Allah.",
+        virtue: "Mencegah syaitan ikut makan. Bila lupa di awal, ucapkan: Bismillaahi awwalahu wa aakhirahu.",
+        virtueEn: "Prevents Satan from sharing the food. If you forget at the start, say: Bismillaahi awwalahu wa aakhirahu.",
         recommendedCount: 1,
         source: {
             type: "hadith",
-            referenceText: "HR. Muslim No. 2022 & Abu Dawud No. 3767",
-            referenceTextEn: "HR. Muslim No. 2022 & Abu Dawud No. 3767",
+            referenceText: "HR. Bukhari No. 5376 & Muslim No. 2022; keutamaan: HR. Muslim No. 2017; bila lupa: HR. Abu Dawud No. 3767",
+            referenceTextEn: "HR. Bukhari No. 5376 & Muslim No. 2022; virtue: HR. Muslim No. 2017; if forgotten: HR. Abu Dawud No. 3767",
             hadithDetails: { collection: "Muslim", hadithNumber: 2022 }
         }
     },
@@ -83,30 +83,30 @@ export const DAILY_LIFE_DUAS: DuaItem[] = [
         recommendedCount: 1,
         source: {
             type: "hadith",
-            referenceText: "HR. Ahmad No. 3748 & Ibn Hibban",
-            referenceTextEn: "HR. Ahmad No. 3748 & Ibn Hibban",
-            hadithDetails: { collection: "Ahmad", hadithNumber: 3748 }
+            referenceText: "HR. Abu Dawud No. 3850, Tirmidzi No. 3457 & Ahmad No. 11276 (sanad dha'if menurut Al-Albani dan Syu'aib Al-Arna'uth)",
+            referenceTextEn: "HR. Abu Dawud No. 3850, Tirmidhi No. 3457 & Ahmad No. 11276 (weak chain per al-Albani and Shu'ayb al-Arna'ut)",
+            hadithDetails: { collection: "Abu Dawud", hadithNumber: 3850 }
         }
     },
     {
         id: "dua_cermin",
         occasion: "general",
         category: "spiritualCategoryAkhlak",
-        title: "Doa Bercermin",
-        titleEn: "Du'a When Looking in the Mirror",
-        arabic: "اللَّهُمَّ كَمَا حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي",
-        latin: "Allahumma kamaa hassanta khalqii fa hassin khuluqii.",
-        translation: "Ya Allah, sebagaimana Engkau telah memperindah kejadianku (fisikku), maka indahkanlah pula akhlakku.",
-        translationEn: "O Allah, as You have made my physical form beautiful, so make my character beautiful.",
-        virtue: "Selfie, filter, dan penampilan boleh dirawat, tapi nilai diri tidak ditentukan oleh likes atau standar internet. Doa ini mengingatkan kita merawat luar dan dalam.",
-        virtueEn: "Selfies, filters, and appearance can be cared for, but your worth is not decided by likes or internet standards. This dua reminds us to care for both outside and inside.",
-        searchTerms: ["body image", "self worth", "appearance", "beauty standards", "likes", "filter", "percaya diri", "penampilan"],
+        title: "Doa Memperindah Akhlak",
+        titleEn: "Du'a for Beautiful Character",
+        arabic: "اللَّهُمَّ أَحْسَنْتَ خَلْقِي فَأَحْسِنْ خُلُقِي",
+        latin: "Allahumma ahsanta khalqii fa ahsin khuluqii.",
+        translation: "Ya Allah, Engkau telah memperindah kejadianku (fisikku), maka indahkanlah pula akhlakku.",
+        translationEn: "O Allah, You have made my physical form beautiful, so make my character beautiful.",
+        virtue: "Selfie, filter, dan penampilan boleh dirawat, tapi nilai diri tidak ditentukan oleh likes atau standar internet. Doa ini mengingatkan kita merawat luar dan dalam. Riwayat yang shahih menyebutnya sebagai doa umum; riwayat yang mengaitkannya dengan bercermin lemah.",
+        virtueEn: "Selfies, filters, and appearance can be cared for, but your worth is not decided by likes or internet standards. This dua reminds us to care for both outside and inside. The authentic narrations give it as a general dua; reports tying it to looking in the mirror are weak.",
+        searchTerms: ["body image", "self worth", "appearance", "beauty standards", "likes", "filter", "mirror", "percaya diri", "penampilan", "cermin", "bercermin"],
         recommendedCount: 1,
         source: {
             type: "hadith",
-            referenceText: "HR. Bukhari No. 1032",
-            referenceTextEn: "HR. Bukhari No. 1032",
-            hadithDetails: { collection: "Bukhari", hadithNumber: 1032 }
+            referenceText: "HR. Ahmad No. 25221 (dari Aisyah RA), Ahmad No. 3823 & Ibnu Hibban No. 959 (dari Ibnu Mas'ud RA) (shahih menurut Syu'aib Al-Arna'uth dan Al-Albani)",
+            referenceTextEn: "HR. Ahmad No. 25221 (from Aisha RA), Ahmad No. 3823 & Ibn Hibban No. 959 (from Ibn Mas'ud RA) (sahih per Shu'ayb al-Arna'ut and al-Albani)",
+            hadithDetails: { collection: "Ibn Hibban", hadithNumber: 959 }
         }
     },
     {
@@ -124,9 +124,9 @@ export const DAILY_LIFE_DUAS: DuaItem[] = [
         recommendedCount: 1,
         source: {
             type: "hadith",
-            referenceText: "HR. Bukhari No. 6224",
-            referenceTextEn: "HR. Bukhari No. 6224",
-            hadithDetails: { collection: "Bukhari", hadithNumber: 6224 }
+            referenceText: "HR. Abu Dawud No. 4023 (hasan menurut Al-Albani)",
+            referenceTextEn: "HR. Abu Dawud No. 4023 (hasan per al-Albani)",
+            hadithDetails: { collection: "Abu Dawud", hadithNumber: 4023 }
         }
     },
     {
@@ -269,9 +269,9 @@ export const DAILY_LIFE_DUAS: DuaItem[] = [
         recommendedCount: 3,
         source: {
             type: "hadith",
-            referenceText: "HR. Ahmad No. 19606",
-            referenceTextEn: "HR. Ahmad No. 19606",
-            hadithDetails: { collection: "Ahmad", hadithNumber: 19606 }
+            referenceText: "HR. Abu Dawud No. 5090 & Ahmad No. 20430",
+            referenceTextEn: "HR. Abu Dawud No. 5090 & Ahmad No. 20430",
+            hadithDetails: { collection: "Abu Dawud", hadithNumber: 5090 }
         }
     },
     {

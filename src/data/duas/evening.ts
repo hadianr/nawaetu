@@ -54,19 +54,19 @@ export const EVENING_DUAS: DuaItem[] = [
         occasion: "evening",
         isDhikr: true,
         category: "spiritualCategoryIbadah",
-        title: "Tasbih, Tahmid, Takbir Petang (33x)",
-        titleEn: "Evening Glorification (33x)",
+        title: "Tasbih, Tahmid, Takbir Petang (100x)",
+        titleEn: "Evening Glorification (100x)",
         arabic: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
         latin: "Subhaanallaahi wa bihamdih.",
         translation: "Maha Suci Allah dan segala puji bagi-Nya.",
         translationEn: "Glory be to Allah and all praise is for Him.",
         virtue: "Zikir ringan yang sangat besar pahalanya. Membuka petang dengan kesadaran penuh akan keagungan Allah.",
         virtueEn: "Light words that carry great reward. Opening the evening with full awareness of Allah's greatness.",
-        recommendedCount: 33,
+        recommendedCount: 100,
         source: {
             type: "hadith",
-            referenceText: "HR. Muslim No. 2691",
-            referenceTextEn: "HR. Muslim No. 2691",
+            referenceText: "HR. Muslim No. 2691 & 2692",
+            referenceTextEn: "HR. Muslim No. 2691 & 2692",
             hadithDetails: { collection: "Muslim", hadithNumber: 2691 }
         }
     },
@@ -85,8 +85,8 @@ export const EVENING_DUAS: DuaItem[] = [
         recommendedCount: 1,
         source: {
             type: "hadith",
-            referenceText: "HR. Abu Dawud No. 5096",
-            referenceTextEn: "HR. Abu Dawud No. 5096",
+            referenceText: "HR. Abu Dawud No. 5096 (sanad dha'if menurut Al-Albani)",
+            referenceTextEn: "HR. Abu Dawud No. 5096 (weak chain per al-Albani)",
             hadithDetails: { collection: "Abu Dawud", hadithNumber: 5096 }
         }
     },
@@ -101,14 +101,14 @@ export const EVENING_DUAS: DuaItem[] = [
         latin: "A'uudzu bikalimaatillaahit-taaammaati min syarri maa khalaq.",
         translation: "Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari kejahatan semua yang Dia ciptakan.",
         translationEn: "I seek refuge in the perfect words of Allah from the evil of all that He has created.",
-        virtue: "Nabi Muhammad SAW mengajarkan doa ini kepada cucu-cucunya (Hasan dan Husain) agar terlindungi dari bahaya, penyakit, dan gangguan jin.",
-        virtueEn: "The Prophet (PBUH) taught this dua to his grandsons (Hasan and Husain) for protection from harm, illness, and jinn.",
+        virtue: "Nabi Muhammad SAW bersabda, siapa yang membacanya di petang hari tidak akan dicelakai sengatan (binatang berbisa) pada malam itu.",
+        virtueEn: "Prophet Muhammad SAW said that whoever recites it in the evening will not be harmed by a sting that night.",
         recommendedCount: 3,
         source: {
             type: "hadith",
-            referenceText: "HR. Bukhari No. 3371",
-            referenceTextEn: "HR. Bukhari No. 3371",
-            hadithDetails: { collection: "Bukhari", hadithNumber: 3371 }
+            referenceText: "HR. Muslim No. 2709; tiga kali: HR. Tirmidzi No. 3604",
+            referenceTextEn: "HR. Muslim No. 2709; three times: HR. Tirmidhi No. 3604",
+            hadithDetails: { collection: "Muslim", hadithNumber: 2709 }
         }
     },
     {
@@ -163,8 +163,8 @@ export const EVENING_DUAS: DuaItem[] = [
         latin: "Qul yaa ayyuhal-kaafiruun. Laa a'budu maa ta'buduun. Wa laa antum 'aabiduuna maa a'bud.",
         translation: "Katakanlah: Hai orang-orang kafir! Aku tidak akan menyembah apa yang kamu sembah. Dan kamu bukan penyembah Tuhan yang aku sembah.",
         translationEn: "Say: O disbelievers! I do not worship what you worship. Nor are you worshippers of what I worship.",
-        virtue: "Nabi Muhammad SAW membaca Surat Al-Kafirun sebelum tidur sebagai pernyataan berlepas diri dari syirik dan perlindungan selama tidur.",
-        virtueEn: "The Prophet (PBUH) recited Surah Al-Kafirun before sleep as a declaration of freedom from polytheism and protection during sleep.",
+        virtue: "Nabi Muhammad SAW memerintahkan membaca Surat Al-Kafirun lalu tidur di akhirnya, karena ia pernyataan berlepas diri dari syirik.",
+        virtueEn: "Prophet Muhammad SAW instructed reciting Surah Al-Kafirun and sleeping at its end, as it is a declaration of freedom from shirk.",
         recommendedCount: 1,
         source: {
             type: "hadith",
@@ -209,8 +209,8 @@ export const EVENING_DUAS: DuaItem[] = [
         recommendedCount: 1,
         source: {
             type: "hadith",
-            referenceText: "HR. Abu Dawud No. 5073 & An-Nasa'i No. 9836",
-            referenceTextEn: "HR. Abu Dawud No. 5073 & An-Nasa'i No. 9836",
+            referenceText: "HR. Abu Dawud No. 5073 & An-Nasa'i dalam As-Sunan Al-Kubra No. 9835 (sanad dha'if menurut Al-Albani)",
+            referenceTextEn: "HR. Abu Dawud No. 5073 & An-Nasa'i in As-Sunan Al-Kubra No. 9835 (weak chain per al-Albani)",
             hadithDetails: { collection: "Abu Dawud", hadithNumber: 5073 }
         }
     },
