@@ -100,7 +100,7 @@ export const SUHOOR_EVIDENCE: EvidenceData = {
 
 export const IFTAR_EVIDENCE: EvidenceData = {
     id: 'dalil_iftar',
-    shortRef: 'HR. Abu Dawud 2357',
+    shortRef: 'HR. Bukhari 1904',
     arabic: 'لِلصَّائِمِ فَرْحَتَانِ يَفْرَحُهُمَا: إِذَا أَفْطَرَ فَرِحَ بِفِطْرِهِ، وَإِذَا لَقِيَ رَبَّهُ فَرِحَ بِصَوْمِهِ',
     latin: 'Lish shā\'imi farhatāni yafrahhumā: idzā aftara fariha bifithrih, wa idzā laqiya rabbahū fariha bishaumih.',
     translation: 'Orang yang berpuasa memiliki dua kegembiraan: ketika berbuka ia gembira dengan bukanya, dan ketika bertemu Tuhannya ia gembira dengan puasanya.',
@@ -152,26 +152,26 @@ export const DATES_SUHOOR_EVIDENCE: EvidenceData = {
 
 export const MILK_HONEY_EVIDENCE: EvidenceData = {
     id: 'dalil_milk_honey',
-    shortRef: 'HR. Tirmidzi 3455',
-    shortRef_en: 'Tirmidzi 3455',
+    shortRef: 'HR. Bukhari 5680',
+    shortRef_en: 'Bukhari 5680',
     arabic: 'الشِّفَاءُ فِي ثَلَاثَةٍ: شَرْبَةِ عَسَلٍ...',
     latin: 'Asy-syifā\'u fī tsalātsatin: syarbati \'asalin...',
     translation: 'Kesembuhan itu ada pada tiga hal: meminum madu...',
     translation_en: 'Healing is in three things: a gulp of honey...',
-    source: 'HR. Bukhari No. 5680. Susu & madu sangat dianjurkan Nabi Muhammad SAW untuk memulihkan tenaga (Sunnah ammah).',
-    source_en: 'Reported by Bukhari No. 5680. Milk & honey are highly recommended by Prophet Muhammad SAW for strength (General Sunnah).'
+    source: 'HR. Bukhari No. 5680 — dari Ibnu Abbas RA',
+    source_en: 'Reported by Bukhari No. 5680 — narrated by Ibn Abbas RA'
 };
 
 export const WATER_SUHOOR_EVIDENCE: EvidenceData = {
     id: 'dalil_water_sahur',
     shortRef: 'HR. Ahmad 11086',
     shortRef_en: 'Ahmad 11086',
-    arabic: 'السَّحُورُ بَرَكَةٌ فَلا تَدَعُوهُ وَلَوْ أَنْ يَجْرَعَ أَحَدُكُمْ جُرْعَةً مِنْ مَاءٍ',
-    latin: 'As-sahūru barakatun falā tada\'ūhu walau an yajra\'a ahadukum jur\'atan min mā\'.',
-    translation: 'Sahur itu berkah, maka janganlah kalian meninggalkannya walau hanya dengan seteguk air.',
-    translation_en: 'Suhoor is a blessed meal, so do not abandon it even if you take only a sip of water.',
-    source: 'HR. Ahmad No. 11086 — Hadits Hasan',
-    source_en: 'Reported by Ahmad No. 11086 — Hasan Hadith'
+    arabic: 'السَّحُورُ أَكْلُهُ بَرَكَةٌ فَلا تَدَعُوهُ وَلَوْ أَنْ يَجْرَعَ أَحَدُكُمْ جُرْعَةً مِنْ مَاءٍ',
+    latin: 'As-sahūru akluhu barakatun falā tada\'ūhu walau an yajra\'a ahadukum jur\'atan min mā\'.',
+    translation: 'Makan sahur itu berkah, maka janganlah kalian meninggalkannya walau hanya dengan seteguk air.',
+    translation_en: 'Eating suhoor is a blessing, so do not abandon it even if you take only a sip of water.',
+    source: 'HR. Ahmad No. 11086 — Hadits Shahih (Syu\'aib Al-Arna\'uth)',
+    source_en: 'Reported by Ahmad No. 11086 — Sahih Hadith (Shu\'ayb al-Arna\'ut)'
 };
 
 export const SUNNAH_FOODS_IFTAR: SunnahFood[] = [
@@ -256,40 +256,41 @@ export const SUNNAH_FOODS_SUHOOR: SunnahFood[] = [
 // TIGA PERIODE RAMADHAN (10 hari pertama, kedua, ketiga)
 // ─────────────────────────────────────────────────────────────
 
-// Tentang rahmat di bulan Ramadhan
+// Tentang rahmat di bulan Ramadhan.
+// Hadits "awalnya rahmat, pertengahannya ampunan, akhirnya pembebasan dari neraka" sengaja tidak dipakai: munkar (Abu Hatim, Al-Albani).
 export const FIRST_10_DAYS_MERCY_EVIDENCE: EvidenceData = {
     id: 'dalil_10_days_mercy',
-    shortRef: 'HR. Thabrani',
-    arabic: 'شَهْرُ رَمَضَانَ أَوَّلُهُ رَحْمَةٌ وَأَوْسَطُهُ مَغْفِرَةٌ وَآخِرُهُ عِتْقٌ مِنَ النَّارِ',
-    latin: 'Syahru Ramadhāna awwaluhū rahmatun wa ausathuhū maghfiratun wa ākhiruhū \'itqun minan nār.',
-    translation: 'Bulan Ramadhan, awalnya adalah rahmat, pertengahannya adalah ampunan, dan akhirnya adalah pembebasan dari api neraka.',
-    translation_en: 'The month of Ramadhan: its beginning is mercy, its middle is forgiveness, and its end is freedom from the Fire.',
-    source: 'HR. Thabrani, Ibnu Khuzaimah — Keutamaan 10 hari Ramadhan',
-    source_en: 'Reported by Thabrani, Ibn Khuzaimah — The virtues of the 10 days of Ramadhan'
+    shortRef: 'HR. Muslim 1079',
+    arabic: 'إِذَا كَانَ رَمَضَانُ فُتِّحَتْ أَبْوَابُ الرَّحْمَةِ وَغُلِّقَتْ أَبْوَابُ جَهَنَّمَ وَسُلْسِلَتِ الشَّيَاطِينُ',
+    latin: 'Idzā kāna Ramadhānu futtihat abwābur rahmati wa ghulliqat abwābu jahannama wa sulsilatis syayāthīn.',
+    translation: 'Apabila datang bulan Ramadhan, pintu-pintu rahmat dibuka, pintu-pintu Jahannam ditutup, dan setan-setan dibelenggu.',
+    translation_en: 'When Ramadhan comes, the gates of mercy are opened, the gates of Hell are locked, and the devils are chained.',
+    source: 'HR. Muslim No. 1079 (lihat juga Bukhari No. 1899) — dari Abu Hurairah RA',
+    source_en: 'Reported by Muslim No. 1079 (see also Bukhari No. 1899) — narrated by Abu Hurairah RA'
 };
 
-// Tentang ampunan di pertengahan Ramadhan
+// Tentang ampunan di bulan Ramadhan (berlaku sepanjang bulan, bukan khusus pertengahan)
 export const MIDDLE_10_DAYS_FORGIVENESS_EVIDENCE: EvidenceData = {
     id: 'dalil_10_days_forgiveness',
-    shortRef: 'HR. Ibnu Majah 1644',
+    shortRef: 'HR. Bukhari 38',
     arabic: 'مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ',
     latin: 'Man shāma Ramadhāna īmānan wahtisāban ghufira lahū mā taqaddama min dzanbih.',
     translation: 'Barangsiapa yang berpuasa di bulan Ramadhan dengan penuh keimanan dan mengharap pahala, maka diampuni dosa-dosanya yang telah lalu.',
     translation_en: 'Whoever fasts during Ramadhan out of sincere faith and hoping to attain Allah\'s rewards, then all his past sins will be forgiven.',
-    source: 'HR. Bukhari No. 38, Muslim No. 760, Ibnu Majah No. 1644 — dari Abu Hurairah RA tentang keutamaan puasa Ramadhan',
-    source_en: 'Reported by Bukhari No. 38, Muslim No. 760, Ibn Majah No. 1644 — narrated by Abu Hurairah RA'
+    source: 'HR. Bukhari No. 38, Muslim No. 760, Ibnu Majah No. 1641 — dari Abu Hurairah RA tentang keutamaan puasa Ramadhan',
+    source_en: 'Reported by Bukhari No. 38, Muslim No. 760, Ibn Majah No. 1641 — narrated by Abu Hurairah RA'
 };
 
-// Tentang pembebasan dari neraka di akhir Ramadhan
+// Tentang pembebasan dari neraka di bulan Ramadhan (setiap malam, bukan khusus akhir)
 export const LAST_10_DAYS_FREEDOM_EVIDENCE: EvidenceData = {
     id: 'dalil_10_days_freedom',
     shortRef: 'HR. Tirmidzi 682',
-    arabic: 'إِنَّ لِلَّهِ عُتَقَاءَ فِي كُلِّ يَوْمٍ وَلَيْلَةٍ لِكُلِّ عَبْدٍ مِنْهُمْ دَعْوَةٌ مُسْتَجَابَةٌ',
-    latin: 'Inna lillāhi \'utuqā\'a fī kulli yaumin wa lailatin likulli \'abdin minhum da\'watun mustajābah.',
-    translation: 'Sesungguhnya Allah membebaskan beberapa hamba dari api neraka pada setiap siang dan malam (di bulan Ramadhan), dan setiap hamba dari mereka memiliki doa yang dikabulkan.',
-    translation_en: 'Indeed, Allah has people whom He frees from Hell every day and night (during Ramadhan), and every servant of them has a supplication that is answered.',
-    source: 'HR. Tirmidzi No. 682, Ibnu Majah No. 1643 — dari Abu Hurairah RA tentang pembebasan dari neraka di Ramadhan',
-    source_en: 'Reported by Tirmidzi No. 682, Ibn Majah No. 1643 — narrated by Abu Hurairah RA'
+    arabic: 'يَا بَاغِيَ الْخَيْرِ أَقْبِلْ وَيَا بَاغِيَ الشَّرِّ أَقْصِرْ وَلِلَّهِ عُتَقَاءُ مِنَ النَّارِ وَذَلِكَ كُلَّ لَيْلَةٍ',
+    latin: 'Yā bāghiyal khairi aqbil, wa yā bāghiyasy syarri aqshir, wa lillāhi \'utaqā\'u minan nār, wa dzālika kulla lailah.',
+    translation: 'Wahai pencari kebaikan, kemarilah! Wahai pencari keburukan, berhentilah! Allah memiliki hamba-hamba yang dibebaskan dari neraka, dan itu terjadi setiap malam (di bulan Ramadhan).',
+    translation_en: 'O seeker of good, come forward! O seeker of evil, stop! Allah has those whom He frees from the Fire, and that is every night (of Ramadhan).',
+    source: 'HR. Tirmidzi No. 682 (Hasan) — dari Abu Hurairah RA tentang pembebasan dari neraka setiap malam Ramadhan',
+    source_en: 'Reported by Tirmidzi No. 682 (Hasan) — narrated by Abu Hurairah RA, on freedom from the Fire every night of Ramadhan'
 };
 
 
@@ -323,10 +324,10 @@ export const ODD_NIGHTS_EVIDENCE: EvidenceData = {
     id: 'dalil_odd_nights',
     shortRef: 'HR. Bukhari No. 2017',
     shortRef_en: 'HR. Bukhari No. 2017',
-    arabic: 'فَمَنْ كَانَ مُتَحَرِّيهَا فَلْيَتَحَرَّهَا فِي الْوِتْرِ مِنَ الْعَشْرِ الأَوَاخِرَ',
-    latin: 'Fa man kāna mutaharrīhā falyataharraha fil witri minal \'asyril awākhir.',
-    translation: 'Barangsiapa yang sedang mencarinya, maka hendaklah ia mencarinya pada malam-malam ganjil dari sepuluh malam terakhir.',
-    translation_en: 'Whoever is seeking it, let him seek it in the odd nights of the last ten nights.',
+    arabic: 'تَحَرَّوْا لَيْلَةَ الْقَدْرِ فِي الْوِتْرِ مِنَ الْعَشْرِ الأَوَاخِرِ مِنْ رَمَضَانَ',
+    latin: 'Taharrau lailatal qadri fil witri minal \'asyril awākhiri min Ramadhān.',
+    translation: 'Carilah Lailatul Qadr pada malam-malam ganjil dari sepuluh malam terakhir bulan Ramadhan.',
+    translation_en: 'Seek Lailatul Qadr in the odd nights of the last ten nights of Ramadhan.',
     source: 'HR. Bukhari No. 2017 — dari Aisyah RA tentang pencarian Lailatul Qadr',
     source_en: 'HR. Bukhari No. 2017 — from Aisha RA about seeking Lailatul Qadr',
 };

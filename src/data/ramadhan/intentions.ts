@@ -71,19 +71,19 @@ export const ITIKAF_INTENTION: IntentionData = {
 };
 
 
-// DOA BUKA PUASA — Multiple authentic options
+// DOA BUKA PUASA — Multiple options (grades noted in each source)
 // ─────────────────────────────────────────────────────────────
 
 export const IFTAR_PRAYER: IntentionData = {
     id: 'doa_iftar',
     title: 'Doa Berbuka Puasa (Pilihan 1)',
     title_en: 'Breaking Fast Prayer (Option 1)',
-    arabic: 'اللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ',
-    latin: 'Allāhumma laka shumtu wa bika āmantu wa \'alā rizqika afthartu.',
-    translation: 'Ya Allah, karena-Mu aku berpuasa, kepada-Mu aku beriman, dan dengan rezeki-Mu aku berbuka.',
-    translation_en: 'O Allah, for You I have fasted, in You I have believed, and with Your provision I break my fast.',
-    source: 'HR. Abu Dawud No. 2357',
-    source_en: 'HR. Abu Dawud No. 2357',
+    arabic: 'اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ',
+    latin: 'Allāhumma laka shumtu wa \'alā rizqika afthartu.',
+    translation: 'Ya Allah, karena-Mu aku berpuasa, dan dengan rezeki-Mu aku berbuka.',
+    translation_en: 'O Allah, for You I have fasted, and with Your provision I break my fast.',
+    source: 'HR. Abu Dawud No. 2358 (mursal, dha\'if menurut Al-Albani; tambahan "wa bika āmantu" tidak ada dalam riwayat)',
+    source_en: 'HR. Abu Dawud No. 2358 (mursal, weak per al-Albani; the addition "wa bika āmantu" is not in the narration)',
 };
 
 export const IFTAR_PRAYER_2: IntentionData = {
@@ -94,8 +94,8 @@ export const IFTAR_PRAYER_2: IntentionData = {
     latin: 'Dzahabazh zhamā\', wabtallatil \'urūq, wa tsabatal ajru insyā Allāh.',
     translation: 'Telah hilang dahaga, telah basah kerongkongan, dan telah ditetapkan pahala, insya Allah.',
     translation_en: 'Thirst has gone, the veins are moist, and the reward is confirmed, God willing.',
-    source: 'HR. Abu Dawud No. 2357, Ad-Daruquthni 2/185 — doa yang dibaca Nabi Muhammad SAW (Sahih — Paling Dianjurkan)',
-    source_en: 'HR. Abu Dawud No. 2357, Ad-Daruquthni 2/185 — prayer recited by Prophet Muhammad SAW (Sahih — Most Recommended)',
+    source: 'HR. Abu Dawud No. 2357, Ad-Daruquthni 2/185 — doa yang dibaca Nabi Muhammad SAW (Hasan — Paling Dianjurkan)',
+    source_en: 'HR. Abu Dawud No. 2357, Ad-Daruquthni 2/185 — prayer recited by Prophet Muhammad SAW (Hasan — Most Recommended)',
 };
 
 export const IFTAR_PRAYER_3: IntentionData = {
@@ -106,8 +106,8 @@ export const IFTAR_PRAYER_3: IntentionData = {
     latin: 'Allāhumma innī as\'aluka birahmatikallati wasi\'at kulla syai\'in an taghfira lī.',
     translation: 'Ya Allah, sesungguhnya aku memohon kepada-Mu dengan rahmat-Mu yang meliputi segala sesuatu, agar Engkau mengampuni aku.',
     translation_en: 'O Allah, I ask You by Your mercy which encompasses all things, to forgive me.',
-    source: 'HR. Ibnu Majah No. 1753 — doa berbuka yang makbul',
-    source_en: 'HR. Ibnu Majah No. 1753 — accepted breaking fast prayer',
+    source: 'HR. Ibnu Majah No. 1753 — doa yang dibaca sahabat Abdullah bin \'Amr RA saat berbuka (sanad diperselisihkan; dha\'if menurut Al-Albani)',
+    source_en: 'HR. Ibn Majah No. 1753 — prayer said by the Companion Abdullah bin \'Amr RA when breaking his fast (chain disputed; weak per al-Albani)',
 };
 
 export const SUHOOR_PRAYER: IntentionData = {

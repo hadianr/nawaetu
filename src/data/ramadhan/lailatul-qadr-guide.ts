@@ -37,15 +37,15 @@ export const ITIKAF_GUIDE_ITEMS: GuideItem[] = [
         title: "Niat I'tikaf",
         title_en: "Intention for I'tikaf",
         iconKey: "mosque",
-        description: "Dibaca saat mulai memasuki masjid dengan niat berdiam diri untuk beribadah.",
-        description_en: "Read upon entering the mosque with the intention of staying to worship.",
+        description: "Dibaca saat mulai memasuki masjid dengan niat berdiam diri untuk beribadah. Lafaz niat ini bukan dari hadits; niat cukup dalam hati. Dalil di bawah tentang disyariatkannya i'tikaf.",
+        description_en: "Read upon entering the mosque with the intention of staying to worship. This wording is not from a hadith; intention in the heart suffices. The evidence below is for i'tikaf itself.",
         arabic: "نَوَيْتُ الاِعْتِكَافَ فِي هَذَا المَسْجِدِ لِلّهِ تَعَالَى",
         latin: "Nawaitul i'tikaafa fii haadzal masjidi lillaahi ta'aalaa",
         translation: "Aku berniat i'tikaf di masjid ini karena Allah ta'ala.",
         translation_en: "I intend to perform i'tikaf in this mosque for the sake of Allah the Almighty.",
         dalil: {
             id: "dalil_itikaf_niat",
-            shortRef: "HR. Bukhari & Muslim",
+            shortRef: "HR. Bukhari No. 2026 & Muslim No. 1172",
             translation: "Bahwasanya Nabi shallallahu 'alaihi wa sallam selalu beri'tikaf pada sepuluh hari terakhir bulan Ramadhan sampai Allah wafatkan beliau.",
             source: "HR. Bukhari No. 2026 & Muslim No. 1172 (Muttafaqun 'Alaih)"
         }
@@ -97,9 +97,9 @@ export const ITIKAF_GUIDE_ITEMS: GuideItem[] = [
         ],
         dalil: {
             id: "dalil_itikaf_adab",
-            shortRef: "HR. Abu Dawud",
+            shortRef: "HR. Abu Dawud No. 2473",
             translation: "Sunnah bagi orang yang beri'tikaf adalah tidak menjenguk orang sakit, tidak melayat jenazah, tidak menyentuh wanita dan mencumbunya, serta tidak keluar masjid kecuali untuk keperluan yang harus dipenuhi.",
-            source: "HR. Abu Dawud No. 2473 (Shahih)"
+            source: "HR. Abu Dawud No. 2473 (Hasan Shahih menurut Al-Albani; perkataan Aisyah RA tentang sunnah i'tikaf)"
         }
     },
     {
@@ -179,9 +179,9 @@ export const DZIKIR_GUIDE_ITEMS: GuideItem[] = [
         translation_en: "O Allah, You are forgiving and love forgiveness, so forgive me.",
         dalil: {
             id: "dalil_doa_lailatul_qadar",
-            shortRef: "HR. Tirmidzi",
+            shortRef: "HR. Tirmidzi No. 3513 & Ibnu Majah No. 3850",
             translation: "Dari Aisyah radhiyallahu 'anha, beliau bertanya: 'Wahai Rasulullah, jika aku mendapati malam Lailatul Qadar, apa yang harus aku ucapkan?' Beliau menjawab: 'Ucapkanlah: Allahumma innaka 'afuwwun tuhibbul 'afwa fa'fu 'anni'.",
-            source: "HR. Tirmidzi & Ibnu Majah (Shahih)"
+            source: "HR. Tirmidzi No. 3513 & Ibnu Majah No. 3850 (Shahih)"
         }
     },
     {
@@ -224,7 +224,7 @@ export const DZIKIR_GUIDE_ITEMS: GuideItem[] = [
         translation: "Ya Allah, Engkau adalah Tuhanku, tiada tuhan selain Engkau. Engkau yang menciptakanku dan aku adalah hamba-Mu. Aku berada dalam janji-Mu semampuku. Aku berlindung kepada-Mu dari keburukan yang aku perbuat. Aku mengakui nikmat-Mu kepadaku dan aku mengakui dosaku, maka ampunilah aku. Sesungguhnya tiada yang dapat mengampuni dosa selain Engkau.",
         dalil: {
             id: "dalil_sayyidul_istighfar",
-            shortRef: "HR. Bukhari",
+            shortRef: "HR. Bukhari No. 6306",
             translation: "Barangsiapa mengucapkannya pada siang hari dengan meyakininya lalu ia mati pada hari itu sebelum petang hari, maka ia termasuk penghuni surga. Dan barangsiapa mengucapkannya pada malam hari dengan meyakininya lalu ia mati sebelum pagi hari, maka ia termasuk penghuni surga.",
             source: "HR. Bukhari No. 6306 (Shahih)"
         }
@@ -268,9 +268,9 @@ export const DZIKIR_GUIDE_ITEMS: GuideItem[] = [
         ],
         dalil: {
             id: "dalil_dzikir_pagi_petang",
-            shortRef: "HR. Bukhari",
+            shortRef: "HR. An-Nasa'i dalam As-Sunan Al-Kubra No. 9848",
             translation: "Barangsiapa membaca Ayat Kursi setiap selesai sholat fardhu, tidak ada yang menghalanginya untuk masuk surga kecuali kematian.",
-            source: "HR. An-Nasa'i & Ibnu Hibban (Shahih menurut Al-Albani)"
+            source: "HR. An-Nasa'i dalam As-Sunan Al-Kubra No. 9848 (Shahih menurut Al-Albani, Ash-Shahihah No. 972)"
         }
     },
     {
@@ -289,7 +289,7 @@ export const DZIKIR_GUIDE_ITEMS: GuideItem[] = [
         ],
         dalil: {
             id: "dalil_dzikir_malam",
-            shortRef: "HR. Muslim",
+            shortRef: "HR. Muslim No. 2691",
             translation: "Barangsiapa yang mengucapkan 'Subhanallah wa bihamdihi' (Maha Suci Allah dan segala puji bagi-Nya) seratus kali dalam sehari, maka kesalahan-kesalahannya akan dihapuskan, walaupun sebanyak buih di lautan.",
             source: "HR. Muslim No. 2691 (Shahih)"
         }
@@ -329,7 +329,7 @@ export const DZIKIR_GUIDE_ITEMS: GuideItem[] = [
         translation_en: "O Allah, I ask you for Paradise and I seek refuge in You from the Hellfire.",
         dalil: {
             id: "dalil_doa_surga",
-            shortRef: "HR. Abu Dawud",
+            shortRef: "HR. Tirmidzi No. 2572",
             translation: "Barangsiapa memohon surga kepada Allah sebanyak tiga kali, maka surga berkata: 'Ya Allah masukkan ia ke dalam surga.' Dan barangsiapa berlindung dari neraka kepada Allah tiga kali, maka neraka berkata: 'Ya Allah jauhkanlah ia dari neraka'.",
             source: "HR. Tirmidzi No. 2572 (Shahih)"
         }
@@ -375,7 +375,7 @@ export const SUNNAH_PRAYERS_GUIDE: GuideItem[] = [
         ],
         dalil: {
             id: "dalil_sholat_tahajjud",
-            shortRef: "HR. Muslim",
+            shortRef: "HR. Muslim No. 1163",
             translation: "Sebaik-baik puasa setelah puasa Ramadhan adalah puasa pada bulan Allah, Muharram. Dan sebaik-baik sholat setelah sholat fardhu adalah sholat malam.",
             source: "HR. Muslim No. 1163 (Shahih)"
         }
@@ -391,7 +391,7 @@ export const SUNNAH_PRAYERS_GUIDE: GuideItem[] = [
         translation: "Ya Allah, bagi-Mu segala puji, Engkau-lah penegak langit dan bumi serta segala yang ada di dalamnya...",
         dalil: {
             id: "dalil_doa_tahajjud",
-            shortRef: "Muttafaqun 'Alaih",
+            shortRef: "HR. Bukhari No. 1120 & Muslim No. 769",
             translation: "Adalah Rasulullah shallallahu 'alaihi wa sallam apabila bangun untuk sholat malam beliau membaca (doa tersebut).",
             source: "HR. Bukhari No. 1120 & Muslim No. 769 (Shahih)"
         }
@@ -415,7 +415,7 @@ export const SUNNAH_PRAYERS_GUIDE: GuideItem[] = [
         ],
         dalil: {
             id: "dalil_sholat_taubat",
-            shortRef: "HR. Abu Dawud",
+            shortRef: "HR. Abu Dawud No. 1521 & Tirmidzi No. 406",
             translation: "Tidaklah seorang hamba berbuat dosa, lalu ia bersuci dengan sebaik-baiknya, kemudian berdiri melakukan sholat dua rakaat, lalu ia memohon ampun kepada Allah, melainkan Allah akan mengampuninya.",
             source: "HR. Abu Dawud No. 1521 & Tirmidzi No. 406 (Dishahihkan oleh Al-Albani)"
         }
@@ -448,26 +448,12 @@ export const SUNNAH_PRAYERS_GUIDE: GuideItem[] = [
             "Rakaat pertama setelah Al-Fatihah membaca Ayat Kursi atau Al-Kafirun (jika tidak hafal).",
             "Rakaat kedua setelah Al-Fatihah membaca Al-Ikhlas.",
             "Setelah salam, membaca puji-pujian (Alhamdulillah) & Sholawat Nabi.",
-            "Membaca Doa Sholat Hajat khusus.",
+            "Berdoa memohon hajat kepada Allah dengan bahasa sendiri.",
             "Sujud di luar sholat dan memohon hajat spesifik kepada Allah."
         ],
-        dalil: {
-            id: "dalil_sholat_hajat",
-            shortRef: "HR. Tirmidzi",
-            translation: "Barangsiapa yang memiliki hajat kepada Allah atau kepada salah seorang keturunan Adam, hendaklah ia berwudhu dengan sebaik-baiknya, lalu sholat dua rakaat, kemudian memuji Allah dan bershalawat atas Nabi...",
-            source: "HR. Tirmidzi No. 479 & Ibnu Majah No. 1384 (Hasan/Dhaif ringan, banyak diamalkan ulama fadha'ilul a'mal)"
-        }
+        // Dalil HR. Tirmidzi No. 479 & Ibnu Majah No. 1384 dihapus: dhaif jiddan (perawi Fa'id bin Abdurrahman matruk; Al-Albani).
     },
-    {
-        id: "doa_hajat",
-        title: "Doa Setelah Sholat Hajat",
-        title_en: "Dua After Hajat Prayer",
-        description: "Doa khusus yang dianjurkan dibaca sebelum menyebutkan hajat pribadi.",
-        iconKey: "dua",
-        arabic: "لاَ إِلَهَ إِلاَّ اللهُ الْحَلِيْمُ الْكَرِيْمُ، سُبْحَانَ اللهِ رَبِّ الْعَرْشِ الْعَظِيْمِ، الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِيْنَ...",
-        latin: "Laa ilaaha illallaahul haliimul kariim, subhaanallaahi rabbil 'arsyil 'adziim, alhamdulillaahi rabbil 'aalamiin...",
-        translation: "Tiada Tuhan selain Allah Yang Maha Penyantun lagi Maha Mulia, Mahasuci Allah pengeran 'Arsy yang agung...",
-    },
+    // Doa Setelah Sholat Hajat dihapus: lafaznya dari HR. Tirmidzi No. 479, dhaif jiddan (Al-Albani).
     {
         id: "sholat_tasbih",
         title: "Sholat Tasbih",
@@ -493,7 +479,7 @@ export const SUNNAH_PRAYERS_GUIDE: GuideItem[] = [
         ],
         dalil: {
             id: "dalil_sholat_tasbih",
-            shortRef: "HR. Abu Dawud",
+            shortRef: "HR. Abu Dawud No. 1297",
             translation: "Wahai pamanku (Abbas bin Abdul Muthalib), maukah aku beri suatu anugerah... Jika engkau melakukannya, Allah akan mengampuni dosamu yang awal dan yang akhir, yang lama dan yang baru, yang tidak sengaja dan yang disengaja, yang kecil dan yang besar...",
             source: "HR. Abu Dawud No. 1297 (Dishahihkan oleh Ibn Hajar & Al-Albani)"
         }
