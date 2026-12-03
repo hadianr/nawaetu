@@ -38,3 +38,37 @@ export function formatHadithSource(item: HadithSourceLike, locale: string = "id"
     }
     return `${prefix}${item.collection} No. ${item.hadithNumber}`;
 }
+
+// Ahmad and Abu Ya'la link to hadithunlocked.com: sunnah.com carries only part of Musnad Ahmad.
+const SOURCE_SITES: Record<string, { site: string; url: (n: string) => string }> = {
+    Bukhari: { site: "sunnah.com", url: (n) => `https://sunnah.com/bukhari:${n}` },
+    Muslim: { site: "sunnah.com", url: (n) => `https://sunnah.com/muslim:${n}` },
+    Tirmidzi: { site: "sunnah.com", url: (n) => `https://sunnah.com/tirmidhi:${n}` },
+    "Abu Dawud": { site: "sunnah.com", url: (n) => `https://sunnah.com/abudawud:${n}` },
+    "Nasa'i": { site: "sunnah.com", url: (n) => `https://sunnah.com/nasai:${n}` },
+    "Ibn Majah": { site: "sunnah.com", url: (n) => `https://sunnah.com/ibnmajah:${n}` },
+    "Bukhari (Al-Adab Al-Mufrad)": { site: "sunnah.com", url: (n) => `https://sunnah.com/adab:${n}` },
+    Ahmad: { site: "hadithunlocked.com", url: (n) => `https://hadithunlocked.com/ahmad:${n}` },
+    "Abu Ya'la": { site: "hadithunlocked.com", url: (n) => `https://hadithunlocked.com/abuyaala:${n}` },
+};
+
+export interface HadithSourceLink {
+    label: string;
+    site: string;
+    url: string;
+}
+
+/** One link per book where the cited number can be read online, e.g. "Bukhari No. 444" on sunnah.com. */
+export function hadithSourceLinks(item: HadithSourceLike): HadithSourceLink[] {
+    const parts = String(item.hadithNumber).split("/").map((part) => part.trim());
+    const second = item.secondCollection
+        ?? (item.authenticity === "Muttafaq 'Alaih" && item.collection === "Bukhari" ? "Muslim" : undefined);
+    const books = parts.length === 2 ? [item.collection, second] : [item.collection];
+    return parts.flatMap((number, i) => {
+        const book = books[i];
+        const source = book ? SOURCE_SITES[book] : undefined;
+        // Numbers like "5 (Muqaddimah)" have no stable URL; the text citation still names them.
+        if (!book || !source || !/^\d+$/.test(number)) return [];
+        return [{ label: `${book} No. ${number}`, site: source.site, url: source.url(number) }];
+    });
+}

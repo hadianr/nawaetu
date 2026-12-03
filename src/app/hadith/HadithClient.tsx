@@ -8,7 +8,7 @@
  */
 
 import { useState, useMemo, useEffect, useCallback, Suspense, memo } from "react";
-import { formatHadithSource } from "@/lib/hadith/format";
+import { formatHadithSource, hadithSourceLinks } from "@/lib/hadith/format";
 import TargetIdReader from "@/components/TargetIdReader";
 import dynamic from "next/dynamic";
 import { BookOpen, Quote, Copy, Check, ChevronDown, ChevronUp, ShieldCheck, User, Share2, ChevronDown as MoreIcon, Lightbulb } from "@/components/ui/icons";
@@ -74,7 +74,9 @@ const HadithCard = memo(function HadithCard({
         const sourcePrefix = locale === "en" ? "Source" : "Sumber";
         const narratorPrefix = locale === "en" ? "Narrator" : "Perawi";
         const credit = item.hadeethEncId ? `\n${(t.hadithTranslationCredit || "Teks & terjemahan: HadeethEnc.com")} (${hadeethEncUrl(item.hadeethEncId, locale)})` : "";
-        const text = `${title}\n\n${item.arabic}${item.latin ? `\n${item.latin}` : ""}\n\n"${trans}"\n\n${sourcePrefix}: ${formatHadithSource(item)} (${item.authenticity})${item.narrator ? `\n${narratorPrefix}: ${item.narrator}` : ""}${credit}`;
+        const links = hadithSourceLinks(item).map((link) => link.url).join(" · ");
+        const check = links ? `\n${t.hadithCheckSource || "Cek sumber"}: ${links}` : "";
+        const text = `${title}\n\n${item.arabic}${item.latin ? `\n${item.latin}` : ""}\n\n"${trans}"\n\n${sourcePrefix}: ${formatHadithSource(item)} (${item.authenticity})${item.narrator ? `\n${narratorPrefix}: ${item.narrator}` : ""}${credit}${check}`;
         navigator.clipboard.writeText(text);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
@@ -228,6 +230,25 @@ const HadithCard = memo(function HadithCard({
                             >
                                 {t.hadithTranslationCredit || "Teks & terjemahan: HadeethEnc.com"}
                             </a>
+                        )}
+                        {hadithSourceLinks(item).length > 0 && (
+                            <p className="text-xs text-[rgb(var(--color-text-muted))]">
+                                {t.hadithCheckSource || "Cek sumber"}:{" "}
+                                {hadithSourceLinks(item).map((link, i) => (
+                                    <span key={link.url}>
+                                        {i > 0 && " · "}
+                                        <a
+                                            href={link.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            onClick={(e) => e.stopPropagation()}
+                                            className="underline underline-offset-2 hover:text-[rgb(var(--color-primary-strong))]"
+                                        >
+                                            {link.label} ({link.site})
+                                        </a>
+                                    </span>
+                                ))}
+                            </p>
                         )}
                     </div>
 
