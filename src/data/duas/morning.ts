@@ -105,8 +105,8 @@ export const MORNING_DUAS: DuaItem[] = [
         recommendedCount: 1,
         source: {
             type: "hadith",
-            referenceText: "HR. Ibn Majah No. 925 & Ahmad No. 26521",
-            referenceTextEn: "HR. Ibn Majah No. 925 & Ahmad No. 26521",
+            referenceText: "HR. Ibn Majah No. 925 & Ahmad No. 26521 (shahih menurut Al-Albani; sanad Ahmad dha'if menurut Syu'aib Al-Arna'uth)",
+            referenceTextEn: "HR. Ibn Majah No. 925 & Ahmad No. 26521 (sahih per al-Albani; Ahmad's chain weak per Shu'ayb al-Arna'ut)",
             hadithDetails: { collection: "Ibn Majah", hadithNumber: 925 }
         }
     },
@@ -121,13 +121,13 @@ export const MORNING_DUAS: DuaItem[] = [
         latin: "Subhaanallaahi wa bihamdih.",
         translation: "Maha Suci Allah dan segala puji bagi-Nya.",
         translationEn: "Glory be to Allah and all praise is for Him.",
-        virtue: "Siapa membaca kalimat ini 100x di pagi hari, dosa-dosanya diampuni meskipun sebanyak buih lautan.",
-        virtueEn: "Whoever recites this 100 times in the morning will have their sins forgiven even if they are as much as the foam of the sea.",
+        virtue: "Siapa membaca kalimat ini 100x dalam sehari, dosa-dosanya diampuni meskipun sebanyak buih lautan.",
+        virtueEn: "Whoever recites this 100 times in a day will have their sins forgiven even if they are as much as the foam of the sea.",
         recommendedCount: 33,
         source: {
             type: "hadith",
-            referenceText: "HR. Muslim No. 2691",
-            referenceTextEn: "HR. Muslim No. 2691",
+            referenceText: "HR. Muslim No. 2691 & 2692",
+            referenceTextEn: "HR. Muslim No. 2691 & 2692",
             hadithDetails: { collection: "Muslim", hadithNumber: 2691 }
         }
     },

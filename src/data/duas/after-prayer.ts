@@ -64,8 +64,8 @@ export const AFTER_PRAYER_DUAS: DuaItem[] = [
         recommendedCount: 1,
         source: {
             type: "hadith",
-            referenceText: "HR. Bukhari No. 3370 & Muslim No. 406",
-            referenceTextEn: "HR. Bukhari No. 3370 & Muslim No. 406",
+            referenceText: "HR. Bukhari No. 3370 & Muslim No. 406; keutamaan: HR. Muslim No. 408",
+            referenceTextEn: "HR. Bukhari No. 3370 & Muslim No. 406; virtue: HR. Muslim No. 408",
             hadithDetails: { collection: "Bukhari", hadithNumber: 3370 }
         }
     },
@@ -84,9 +84,9 @@ export const AFTER_PRAYER_DUAS: DuaItem[] = [
         recommendedCount: 1,
         source: {
             type: "hadith",
-            referenceText: "HR. Muslim No. 590",
-            referenceTextEn: "HR. Muslim No. 590",
-            hadithDetails: { collection: "Muslim", hadithNumber: 590 }
+            referenceText: "HR. Bukhari No. 2822",
+            referenceTextEn: "HR. Bukhari No. 2822",
+            hadithDetails: { collection: "Bukhari", hadithNumber: 2822 }
         }
     },
     {
@@ -124,9 +124,9 @@ export const AFTER_PRAYER_DUAS: DuaItem[] = [
         recommendedCount: 1,
         source: {
             type: "hadith",
-            referenceText: "HR. Ahmad No. 17342 & Hakim",
-            referenceTextEn: "HR. Ahmad No. 17342 & Al-Hakim",
-            hadithDetails: { collection: "Ahmad", hadithNumber: 17342 }
+            referenceText: "HR. Abu Dawud No. 1522, An-Nasa'i No. 1303 & Ahmad No. 22119",
+            referenceTextEn: "HR. Abu Dawud No. 1522, An-Nasa'i No. 1303 & Ahmad No. 22119",
+            hadithDetails: { collection: "Abu Dawud", hadithNumber: 1522 }
         }
     },
 ];
