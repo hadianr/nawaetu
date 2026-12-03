@@ -41,7 +41,8 @@ export type HadithTopic =
     | "gratitude"
     | "environment"
     | "civic-life"
-    | "women";
+    | "women"
+    | "disaster";
 
 export const HADITH_TOPIC_DEFINITIONS: { key: HadithTopic; labelId: string; labelEn: string }[] = [
     { key: "emotional-wellbeing", labelId: "Ketenangan Diri", labelEn: "Emotional Wellbeing" },
@@ -55,6 +56,7 @@ export const HADITH_TOPIC_DEFINITIONS: { key: HadithTopic; labelId: string; labe
     { key: "environment", labelId: "Lingkungan", labelEn: "Environment" },
     { key: "civic-life", labelId: "Amanah & Kepemimpinan", labelEn: "Civic Life & Leadership" },
     { key: "women", labelId: "Muslimah & Haid", labelEn: "Women & Menstruation" },
+    { key: "disaster", labelId: "Musibah & Bencana", labelEn: "Hardship & Disasters" },
 ];
 
 export interface HadithItem {

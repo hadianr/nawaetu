@@ -8,6 +8,7 @@
 import { HadithItem, HadithTopic } from "./types";
 import { CIVIC_LIFE_HADITHS } from "./civic-life";
 import { UDZUR_HADITHS } from "./women-udzur";
+import { YOUTH_LIFE_HADITHS } from "./youth-life";
 
 export * from "./types";
 
@@ -1680,7 +1681,8 @@ const RAW_HADITH_LIBRARY: HadithItem[] = [
         explanationEn: "Concludes the day by releasing mental fatigue, surrendering outcomes to Allah, and resting peacefully."
     },
     ...CIVIC_LIFE_HADITHS,
-    ...UDZUR_HADITHS
+    ...UDZUR_HADITHS,
+    ...YOUTH_LIFE_HADITHS
 ];
 
 const HADITH_CATEGORY_TOPIC_FALLBACKS: Record<string, HadithTopic[]> = {
