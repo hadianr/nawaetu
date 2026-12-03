@@ -88,7 +88,7 @@ export const SEASONAL_MISSION_CONTENTS: Record<string, MissionContent> = {
                 translation: "Aku berniat puasa sunnah Sya'ban esok hari karena Allah Ta'ala."
             }
         },
-        source: 'HR. An-Nasa\'i'
+        source: 'HR. An-Nasa\'i no. 2357'
     },
 
     'sedekah_subuh': {
@@ -97,7 +97,6 @@ export const SEASONAL_MISSION_CONTENTS: Record<string, MissionContent> = {
         fadhilah: [
             'Didoakan langsung oleh Malaikat',
             'Tidak akan mengurangi harta, justru menambah keberkahan',
-            'Menolak bala dan musibah',
             'Menghapus dosa sebagaimana air memadamkan api'
         ],
         guides: [
@@ -106,7 +105,7 @@ export const SEASONAL_MISSION_CONTENTS: Record<string, MissionContent> = {
             'Beri makan kucing liar/makhluk Allah di pagi hari',
             'Titipkan infaq ke masjid saat sholat subuh berjamaah'
         ],
-        source: 'HR. Bukhari & Muslim'
+        source: 'HR. Bukhari no. 1442 & Muslim no. 1010; HR. Muslim no. 2588; HR. Tirmidzi no. 614'
     },
 
     'qadha_puasa': {
@@ -150,7 +149,7 @@ export const SEASONAL_MISSION_CONTENTS: Record<string, MissionContent> = {
             'Sahur: Disunnahkan makan sahur untuk keberkahan dan kekuatan.',
             'Persiapan: Gunakan momen ini untuk melatih menahan hawa nafsu sebelum "pertandingan sesungguhnya" di Ramadhan.'
         ],
-        source: 'HR. Bukhari & Muslim'
+        source: 'HR. Bukhari no. 1969 & Muslim no. 1156; HR. An-Nasa\'i no. 2357'
     },
 
     'baca_quran_syaban': {
@@ -198,7 +197,7 @@ export const SEASONAL_MISSION_CONTENTS: Record<string, MissionContent> = {
             'Hidupkan malam dengan sholat sunnah dan doa',
             'Hindari perbuatan syirik dan bid\'ah yang dilarang'
         ],
-        source: 'HR. Ibnu Majah (Hasan)'
+        source: 'HR. Ibnu Majah no. 1390 (sanadnya dha\'if; dihasankan Al-Albani karena syawahid, Ash-Shahihah 1144)'
     },
 
     'target_khatam': {
@@ -272,7 +271,7 @@ export const SEASONAL_MISSION_CONTENTS: Record<string, MissionContent> = {
                 translation: "Aku niat sholat sunnah tarawih dua rakaat menghadap kiblat sebagai makmum karena Allah Ta'ala"
             }
         },
-        source: 'HR. Bukhari & Muslim'
+        source: 'HR. Bukhari no. 37 & Muslim no. 759; HR. Abu Dawud no. 1375 & Tirmidzi no. 806'
     },
 
     'bukber_hemat': {
@@ -306,6 +305,6 @@ export const SEASONAL_MISSION_CONTENTS: Record<string, MissionContent> = {
             'Sunnah: Sahur dengan kurma adalah sebaik-baik sahur mukmin.',
             'Niat: Sempurnakan niat puasa saat sahur.'
         ],
-        source: 'HR. Bukhari & Muslim'
+        source: 'HR. Bukhari no. 1923 & Muslim no. 1095; HR. Muslim no. 1096; HR. Abu Dawud no. 2345'
     }
 };

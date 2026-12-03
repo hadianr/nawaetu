@@ -97,10 +97,10 @@ export const UNIVERSAL_MISSIONS: Mission[] = [
     createMission({
         id: 'read_surah_al_waqiah',
         title: 'Baca Surah Al-Waqi\'ah',
-        description: 'Membaca Surah Al-Waqi\'ah (56) penolak kefakiran',
+        description: 'Membaca Surah Al-Waqi\'ah (56) pengingat hari kiamat',
         hasanahReward: 60,
         iconKey: 'book',
-        dalil: 'HR. Al-Baihaqi no. 2269',
+        dalil: 'HR. Tirmidzi no. 3297',
         type: 'daily',
         category: 'quran',
         ruling: 'sunnah',
@@ -112,7 +112,7 @@ export const UNIVERSAL_MISSIONS: Mission[] = [
         description: 'Membaca Surah Ar-Rahman (55) pengingat nikmat Allah',
         hasanahReward: 60,
         iconKey: 'book',
-        dalil: 'HR. Al-Baihaqi no. 2252',
+        dalil: 'HR. Tirmidzi no. 3291',
         type: 'daily',
         category: 'quran',
         ruling: 'sunnah',
@@ -124,7 +124,7 @@ export const UNIVERSAL_MISSIONS: Mission[] = [
         description: 'Membaca Surah Al-Kahf (18) penerang di hari Jumat',
         hasanahReward: 80,
         iconKey: 'book',
-        dalil: 'HR. Al-Hakim no. 3392',
+        dalil: 'HR. Al-Hakim no. 3392 & HR. Al-Baihaqi no. 6209',
         type: 'weekly',
         category: 'quran',
         ruling: 'sunnah',
@@ -134,10 +134,10 @@ export const UNIVERSAL_MISSIONS: Mission[] = [
     createMission({
         id: 'read_surah_yasin',
         title: 'Baca Surah Yasin',
-        description: 'Membaca Surah Yasin (36) jantung Al-Quran',
+        description: 'Membaca Surah Yasin (36) dan merenungi maknanya',
         hasanahReward: 60,
         iconKey: 'book',
-        dalil: 'HR. Tirmidzi no. 2887',
+        dalil: 'HR. Tirmidzi no. 2910',
         type: 'daily',
         category: 'quran',
         ruling: 'sunnah',
@@ -149,7 +149,7 @@ export const UNIVERSAL_MISSIONS: Mission[] = [
         description: 'Membaca Subhanallah (33x), Alhamdulillah (33x), Allahu Akbar (33x)',
         hasanahReward: 30,
         iconKey: 'tasbih',
-        dalil: 'HR. Bukhari no. 6329',
+        dalil: 'HR. Bukhari no. 843, Muslim no. 595',
         hadithId: 'hadith_tasbih_99',
         type: 'daily',
         category: 'dhikr',
@@ -350,7 +350,7 @@ export function resolveRitualForGender(baseMission: Mission, gender: Gender): Mi
             : `Tunaikan ${baseMission.title} tepat waktu`,
         dalil: isMale
             ? 'HR. Bukhari no. 645 & HR. Muslim no. 650'
-            : 'HR. Abu Dawud no. 576 & HR. Ahmad no. 26550',
+            : 'HR. Abu Dawud no. 570 & HR. Ahmad no. 27090',
         ...(isMale && {
             completionOptions: [
                 { label: 'Pray Alone', hasanahReward: 25 },

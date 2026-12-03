@@ -59,7 +59,7 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
             'Sujud & Qunut: Sujud dua kali. Pada rakaat ke-2 setelah ruku, disunnahkan membaca Doa Qunut.',
             'Tashahhud Akhir & Salam: Duduk tasyahud akhir, baca sholawat lalu menoleh ke kanan dan kiri.'
         ],
-        source: 'HR. Muslim'
+        source: 'HR. Muslim no. 656 & 657, Bukhari no. 645; Doa Qunut: HR. Abu Dawud no. 1425 & Tirmidzi no. 464'
     },
 
     'dhuhr_prayer': {
@@ -92,7 +92,7 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
             'Rakaat 3 & 4: Bangkit dan baca Al-Fatihah di rakaat 3 & 4.',
             'Tashahhud Akhir & Salam: Duduk tasyahud akhir, baca sholawat dan tutup dengan salam.'
         ],
-        source: 'HR. Bukhari'
+        source: 'HR. Tirmidzi no. 478 & 428, Bukhari no. 645'
     },
 
     'asr_prayer': {
@@ -121,7 +121,7 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
             'Rakaat 3 & 4: Selesaikan dua rakaat terakhir (baca Al-Fatihah sirr/pelan).',
             'Tashahhud Akhir & Salam: Tasyahud akhir, membaca sholawat, dan salam.'
         ],
-        source: 'HR. Bukhari'
+        source: 'HR. Bukhari No. 574 & Muslim No. 635 (Bardain); HR. Muslim No. 830 (pahala dua kali)'
     },
 
     'maghrib_prayer': {
@@ -150,7 +150,7 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
             'Rakaat 3: Bangkit berdiri untuk rakaat ke-3, membaca Al-Fatihah secara sirr (pelan).',
             'Tashahhud Akhir & Salam: Duduk tasyahud akhir, membaca sholawat Nabi, dan mengucap salam.'
         ],
-        source: 'HR. Muslim'
+        source: 'HR. Abu Dawud no. 521 & Tirmidzi no. 212'
     },
 
     'isha_prayer': {
@@ -179,7 +179,7 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
             'Rakaat 3 & 4: Bangkit dan baca Al-Fatihah di rakaat 3 & 4 secara sirr (pelan).',
             'Tashahhud Akhir & Salam: Duduk tasyahud akhir, baca sholawat dan tutup dengan salam.'
         ],
-        source: 'HR. Muslim'
+        source: 'HR. Muslim no. 656; HR. Abu Dawud no. 561 & Tirmidzi no. 223'
     },
 
 
@@ -253,7 +253,7 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
             'Tanaman surga bagi yang membacanya',
             'Menenangkan hati dan pikiran'
         ],
-        source: 'HR. Muslim no. 597',
+        source: 'HR. Muslim no. 597; HR. Tirmidzi no. 3462 (tanaman surga; dihasankan Al-Albani, dha\'if menurut Darussalam)',
         readings: [
             {
                 title: "Subhanallah (Tasbih)",
@@ -287,7 +287,7 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
             'Mendapat syafaat di hari kiamat',
             'Dikabulkannya doa-doa'
         ],
-        source: 'HR. Muslim',
+        source: 'HR. Muslim no. 408; HR. Tirmidzi no. 484; HR. Tirmidzi no. 2457 (dihasankan Al-Albani, dha\'if menurut Darussalam)',
         readings: [
             {
                 title: "Shalawat Nabi",
@@ -315,7 +315,7 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
             'Mendengarkan khutbah dengan seksama (dilarang berbicara)',
             'Sholat 2 rakaat berjamaah'
         ],
-        source: 'Hadits Riwayat Bukhari & Muslim'
+        source: 'HR. Bukhari No. 883 & Muslim No. 233 (dosa antara dua Jumat); HR. Abu Dawud No. 345 & Tirmidzi No. 496 (pahala setiap langkah); HR. Ibnu Majah No. 1098 (hari raya pekanan)'
     },
 
     'dhuha_prayer': {
@@ -324,15 +324,14 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
         fadhilah: [
             'Dicukupkan rezekinya pada hari itu',
             'Pengganti sedekah bagi seluruh persendian',
-            'Wajah bercahaya dan hati tenang',
-            'Dibangunkan rumah di surga (bagi yang sholat 12 rakaat)'
+            'Wajah bercahaya dan hati tenang'
         ],
         guides: [
             'Waktu: Mulai saat matahari setinggi tombak (sekitar 15 menit setelah terbit) hingga 15 menit sebelum dzuhur.',
             'Jumlah Rakaat: Minimal 2 rakaat, bisa 4, 8, hingga 12 rakaat.',
             'Niat: "Ushalli sunnatad-dhuhaa rak\'ataini lillaahi ta\'aalaa."'
         ],
-        source: 'HR. Muslim, Abu Dawud, Tirmidzi'
+        source: 'HR. Muslim no. 720, Tirmidzi no. 475'
     },
 
     'sholat_subuh_jamaah': {
@@ -344,7 +343,7 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
             'Mendapatkan pahala 27 derajat lebih tinggi',
             'Disaksikan oleh para malaikat siang dan malam'
         ],
-        source: 'HR. Muslim & HR. Tirmidzi'
+        source: 'HR. Muslim no. 656 & 657, Tirmidzi no. 223, Bukhari no. 645'
     },
 
     'sholat_dzuhur_jamaah': {
@@ -356,7 +355,7 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
             'Menumbuhkan rasa persaudaraan sesama muslim',
             'Mendapatkan doa dari para malaikat selama di masjid'
         ],
-        source: 'HR. Bukhari & Muslim'
+        source: 'HR. Bukhari no. 645 & Muslim no. 650'
     },
 
     'sholat_ashar_jamaah': {
@@ -367,7 +366,7 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
             'Pahala 27 derajat berjamaah',
             'Mencegah terhapusnya amal (bagi yang meninggalkan ashar)'
         ],
-        source: 'HR. Muslim no. 634'
+        source: 'HR. Muslim no. 634 & 627; Bukhari no. 645 & 553'
     },
 
     'sholat_maghrib_jamaah': {
@@ -375,10 +374,9 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
         intro: 'Bersegera ke masjid untuk maghrib berjamaah adalah keutamaan.',
         fadhilah: [
             'Pahala 27 derajat berjamaah',
-            'Menjaga fitrah kebaikan dalam diri',
-            'Waktu mustajab untuk berdoa di antara maghrib dan isya'
+            'Menjaga fitrah kebaikan dalam diri'
         ],
-        source: 'HR. Bukhari & Muslim'
+        source: 'HR. Bukhari no. 645 & Muslim no. 650'
     },
 
     'sholat_isya_jamaah': {
@@ -386,10 +384,9 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
         intro: 'Sholat Isya berjamaah pahalanya setara dengan sholat setengah malam.',
         fadhilah: [
             'Pahala 27 derajat berjamaah',
-            'Pembeda dengan orang munafik (karena beratnya isya & subuh)',
-            'Mendapatkan ketenangan tidur dalam lindungan Allah'
+            'Pembeda dengan orang munafik (karena beratnya isya & subuh)'
         ],
-        source: 'HR. Muslim no. 656'
+        source: 'HR. Muslim no. 656; Bukhari no. 657'
     },
 
     'quran_10_ayat': {
@@ -407,7 +404,7 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
             'Mulai dengan Ta\'awudz (A\'udzu billahi minasy syaithanir rajim) dan Basmalah',
             'Baca dengan Tartil (perlahan dan jelas)'
         ],
-        source: 'HR. Tirmidzi & Bukhari'
+        source: 'HR. Tirmidzi no. 2910, Bukhari no. 5027, Muslim no. 804 & 2699'
     },
 
     'read_surah_al_mulk': {
@@ -423,30 +420,30 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
             'Dibaca dengan tartil dan meresapi keagungan ciptaan Allah',
             'Dapat dibaca dari mushaf Quran maupun hafalan'
         ],
-        source: 'HR. Tirmidzi no. 2891 & HR. Abu Dawud'
+        source: 'HR. Tirmidzi no. 2891 & HR. Abu Dawud no. 1400'
     },
 
     'read_surah_al_waqiah': {
         id: 'read_surah_al_waqiah',
-        intro: 'Surah Al-Waqi\'ah (Hari Kiamat) diajarkan para sahabat dan ulama sebagai penawar kesempitan rezeki dan pelindung dari kemiskinan jiwa.',
+        intro: 'Surah Al-Waqi\'ah (Hari Kiamat) menggambarkan dahsyatnya hari kiamat dan tiga golongan manusia beserta balasannya. Surah ini termasuk yang membuat Nabi Muhammad SAW beruban.',
         fadhilah: [
-            'Menjauhkan pembacanya dari kefakiran dan kesusahan',
             'Mengingatkan tentang huru-hara hari kiamat dan balasan ahli surga',
-            'Mendatangkan ketenangan dan keberekahan rezeki'
+            'Termasuk surah yang membuat Nabi Muhammad SAW beruban karena beratnya peringatan di dalamnya',
+            'Mendatangkan ketenangan hati'
         ],
         guides: [
             'Waktu utama dibaca pada malam hari (setelah Maghrib atau Isya)',
             'Memperhatikan tajwid dan peresapan makna',
             'Diiringi dengan usaha ikhtiar yang halal dan bersedekah'
         ],
-        source: 'HR. Ibn Asakir & Shu\'ab al-Iman'
+        source: 'HR. Tirmidzi no. 3297'
     },
 
     'read_surah_ar_rahman': {
         id: 'read_surah_ar_rahman',
-        intro: 'Surah Ar-Rahman (Yang Maha Pengasih) adalah pengantinnya Al-Quran (Aroosul Quran) yang menegaskan kelimpahan kasih sayang dan nikmat Allah.',
+        intro: 'Surah Ar-Rahman (Yang Maha Pengasih) menegaskan kelimpahan kasih sayang dan nikmat Allah. Nabi Muhammad SAW pernah membacakannya kepada para sahabat dari awal hingga akhir.',
         fadhilah: [
-            'Dijuluki sebagai Pengantin Al-Quran (Aroosul Quran)',
+            'Jin menyambut setiap ayat "Fabi-ayyi ala-i Rabbikuma tukadzdziban" dengan pujian kepada Allah (HR. Tirmidzi no. 3291)',
             'Menggugah rasa syukur atas segala nikmat yang sering terabaikan',
             'Membersihkan hati dari kekufuran dan kesombongan'
         ],
@@ -455,7 +452,7 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
             'Resapi setiap pengulangan ayat nikmat "Fabi-ayyi ala-i Rabbikuma tukadzdziban"',
             'Jadikan sebagai sarana tadabbur dan penenang jiwa'
         ],
-        source: 'HR. Al-Baihaqi & HR. Tirmidzi'
+        source: 'HR. Tirmidzi no. 3291'
     },
 
     'read_surah_al_kahf': {
@@ -463,31 +460,29 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
         intro: 'Membaca Surah Al-Kahf pada malam Jumat atau hari Jumat menyinarkan cahaya petunjuk dan benteng keselamatan dari fitnah Dajjal.',
         fadhilah: [
             'Dipancarkan cahaya di antara dua Jumat',
-            'Pelindung utama dari fitnah besar akhir zaman (fitnah Dajjal)',
-            'Mengampuni dosa-dosa kecil di antara dua pekan'
+            'Pelindung utama dari fitnah besar akhir zaman (fitnah Dajjal)'
         ],
         guides: [
             'Waktu baca dimulai sejak Kamis malam (Maghrib) hingga Jumat sebelum Maghrib',
             'Dapat dibaca bertahap bila tidak selesai sekaligus',
             'Dianjurkan pula menghafal 10 ayat pertama atau 10 ayat terakhir'
         ],
-        source: 'HR. Al-Hakim & Al-Baihaqi'
+        source: 'HR. Al-Hakim no. 3392 & Al-Baihaqi no. 6209 (cahaya; shahih menurut Al-Albani, sebagian ulama menilai yang lebih kuat mauquf pada Abu Sa\'id); HR. Muslim no. 809 (Dajjal)'
     },
 
     'read_surah_yasin': {
         id: 'read_surah_yasin',
-        intro: 'Surah Yasin adalah jantungnya Al-Quran (Qalbul Quran). Membacanya membawa keberkahan, kemudahan hajat, dan ampunan dosa.',
+        intro: 'Surah Yasin mengajak merenungkan risalah para rasul, hari kebangkitan, dan tanda-tanda kekuasaan Allah. Setiap huruf Al-Quran yang dibaca bernilai kebaikan.',
         fadhilah: [
-            'Dikenal sebagai Jantung Al-Quran (Qalbul Quran)',
-            'Mempermudah urusan kehidupan dan hajat-hajat kebaikan',
-            'Dilipatgandakan pahala pembacanya di sisi Allah'
+            'Satu huruf Al-Quran yang dibaca diganjar 10 kebaikan (HR. Tirmidzi no. 2910)',
+            'Mengingatkan tentang hari kebangkitan dan tanda-tanda kekuasaan Allah'
         ],
         guides: [
             'Dianjurkan dibaca di pagi hari setelah Subuh atau malam hari',
             'Dibaca secara khusyuk dan perlahan',
             'Tutup dengan berdoa memohon kebaikan dunia dan akhirat'
         ],
-        source: 'HR. Tirmidzi & Ad-Darimi'
+        source: 'HR. Tirmidzi no. 2910'
     },
 
     'sunnah_fasting': {
@@ -513,7 +508,7 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
                 translation: "Saya niat puasa hari Kamis karena Allah Ta'āla."
             }
         },
-        source: 'HR. Tirmidzi & Muslim'
+        source: 'HR. Bukhari no. 1896, 1904, 2840 & Muslim no. 1152, 1151, 1153; HR. Tirmidzi no. 747; HR. Tirmidzi no. 3598 (dihasankan Darussalam, dha\'if menurut Al-Albani)'
     },
 
     'set_khatam_target': {
@@ -529,7 +524,7 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
             'Luangkan waktu khusus setiap habis sholat fardhu (misal 2 halaman)',
             'Gunakan fitur penanda/tracker untuk mencatat halaman terakhir'
         ],
-        source: 'HR. Tirmidzi & Muslim'
+        source: 'HR. Tirmidzi no. 2910; HR. Abu Dawud no. 1453 (mahkota orang tua; dha\'if menurut Al-Albani)'
     },
 
     'qadha_puasa_tracker': { // Alias to qadha_puasa logic

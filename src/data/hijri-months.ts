@@ -288,7 +288,7 @@ export const HIJRI_MONTH_INFO: HijriMonthInfo[] = [
             id: "Bulan diturunkannya Al-Quran. Pintu surga dibuka dan setan dibelenggu.",
             en: "The month the Quran was revealed. The gates of Paradise are opened and the devils are chained.",
         },
-        insightSource: "QS. Al-Baqarah: 185; HR. Bukhari 1899",
+        insightSource: "QS. Al-Baqarah: 185; HR. Bukhari 1898, Muslim 1079",
         practices: RAMADAN_PRACTICES,
     },
     {
