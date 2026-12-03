@@ -31,16 +31,16 @@ export const intentionDalils: IntentionDalil[] = [
         arabic: "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",
         textId: "Amal itu tergantung niatnya.",
         textEn: "Actions are but by intentions.",
-        sourceId: "HR. Bukhari",
-        sourceEn: "Sahih Bukhari"
+        sourceId: "HR. Bukhari no. 1 & Muslim no. 1907",
+        sourceEn: "Sahih Bukhari no. 1 & Sahih Muslim no. 1907"
     },
     {
         id: "ikhlas-focus",
         arabic: "وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",
         textId: "Seseorang hanya mendapatkan sesuai yang ia niatkan.",
         textEn: "A person only gets what they intended.",
-        sourceId: "HR. Bukhari",
-        sourceEn: "Sahih Bukhari"
+        sourceId: "HR. Bukhari no. 1 & Muslim no. 1907",
+        sourceEn: "Sahih Bukhari no. 1 & Sahih Muslim no. 1907"
     },
     {
         id: "ibn-mubarak",
@@ -68,16 +68,16 @@ export const intentionDalils: IntentionDalil[] = [
         arabic: "وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ",
         textId: "Allah melihat ke dalam hatimu, bukan rupamu.",
         textEn: "Allah looks at your hearts, not your appearances.",
-        sourceId: "HR. Muslim",
-        sourceEn: "Sahih Muslim"
+        sourceId: "HR. Muslim no. 2564",
+        sourceEn: "Sahih Muslim no. 2564"
     },
     {
         id: "istiqomah",
         arabic: "أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ تَعَالَى أَدْوَمُهَا وَإِنْ قَلَّ",
         textId: "Amal terbaik adalah yang konsisten, walau sedikit.",
         textEn: "The most beloved deeds to Allah are the consistent ones, even if small.",
-        sourceId: "HR. Muslim",
-        sourceEn: "Sahih Muslim"
+        sourceId: "HR. Bukhari no. 6464 & Muslim no. 783",
+        sourceEn: "Sahih Bukhari no. 6464 & Sahih Muslim no. 783"
     },
     {
         id: "hasan",
