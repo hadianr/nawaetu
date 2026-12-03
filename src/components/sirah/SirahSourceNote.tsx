@@ -48,7 +48,8 @@ export function SirahSourceNote({ className }: { className?: string }) {
                     </a>
                 </span>
             ))}{" "}
-            ({s.institution}, {s.license}).
+            ({s.institution}, {s.license}).{" "}
+            {isEn ? `Hadith quotations follow the text of ${s.book}.` : `Kutipan hadits mengikuti teks kitab ${s.book}.`}
         </p>
     );
 }
