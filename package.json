@@ -22,6 +22,7 @@
     "icons": "node scripts/generate-icons.mjs",
     "og-image": "node scripts/generate-og-image.mjs",
     "indexnow": "node scripts/indexnow.mjs",
+    "hadith:verify": "npx --yes tsx@4.23.12 scripts/verify-hadiths.mts",
     "prepare": "husky",
     "analyze": "ANALYZE=true next build --webpack && node scripts/analyze-bundle.mjs",
     "test": "VITE_CJS_IGNORE_WARNING=1 vitest",
