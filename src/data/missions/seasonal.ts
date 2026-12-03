@@ -170,7 +170,7 @@ export const SYABAN_MISSIONS: Mission[] = [
         validationType: 'manual',
         phase: 'ramadhan_prep',
         gender: null,
-        dalil: 'HR. Ibn Rajab no. 385'
+        dalil: 'Atsar Salamah bin Kuhail (Lathaif Al-Ma\'arif, Ibnu Rajab)'
     },
     {
         id: 'ramadan_fiqh_study',
@@ -244,7 +244,7 @@ export const SYABAN_MISSIONS: Mission[] = [
         validationType: 'manual',
         phase: 'ramadhan_prep',
         gender: null,
-        dalil: 'HR. Ibnu Majah no. 1390 (sanad dha\'if; dihasankan Al-Albani)',
+        dalil: 'HR. Ibnu Majah no. 1390 (sanad dha\'if, dihasankan Al-Albani)',
         hadithId: 'hadith_nisfu_syaban'
     }
 ];

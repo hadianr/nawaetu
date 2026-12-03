@@ -115,6 +115,7 @@ const nextConfig: NextConfig = {
       { source: '/sirah/history/masa-abu-bakar', destination: '/sirah/history/hari-hari-terakhir', permanent: true },
       // Hadith removed after source verification (Tirmidzi 479 is very weak).
       { source: '/hadith/sholat-hajat-dan-doa-pemohon-kebutuhan', destination: '/hadith', permanent: true },
+      { source: '/hadith/sholat-sunnah-ba-diyah-maghrib', destination: '/hadith/sepuluh-rakaat-yang-dijaga-nabi', permanent: true },
     ];
   },
 

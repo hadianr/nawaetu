@@ -205,7 +205,7 @@ export const SUNNAH_PRAYER_CONTENTS: Record<string, MissionContent> = {
             'Dilakukan 2 rakaat, lalu membaca doa istikharah setelah sholat.',
             'Istikharah tidak selalu lewat mimpi, bisa lewat kemantapan hati.'
         ],
-        source: 'HR. Bukhari no. 1166'
+        source: 'HR. Bukhari no. 6382'
     },
     'sunnah_hajat': {
         id: 'sunnah_hajat',

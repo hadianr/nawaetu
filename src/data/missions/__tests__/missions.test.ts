@@ -369,3 +369,25 @@ describe("Udzur (haid/nifas) missions", () => {
         expect(getLocalizedMissionContent("udzur_learn", "en")?.intro).toContain("Prophet Muhammad SAW");
     });
 });
+
+describe("mission dalil links", () => {
+    it("links every pinned hadith or dua, in both locales, because the dalil cites it", async () => {
+        const missions = await import("../index");
+        const { resolveReferenceForMission } = await import("@/lib/hadith/reference-matcher");
+        const catalog = [
+            ...missions.UNIVERSAL_MISSIONS, ...missions.MALE_MISSIONS, ...missions.FEMALE_MISSIONS, ...missions.UDZUR_MISSIONS,
+            ...missions.SUNNAH_PRAYER_MISSIONS, ...missions.RAMADHAN_MISSIONS, ...missions.SYABAN_MISSIONS,
+        ];
+        const broken = catalog
+            .filter((mission) => mission.hadithId || mission.duaId)
+            .flatMap((mission) => ["id", "en"].map((locale) => getLocalizedMission(mission, locale)))
+            .filter((mission) => {
+                // The dialog resolves each "&"-separated part of the dalil on its own.
+                const parts = (mission.dalil ?? "").split(/[|\n;&]/).map((part) => part.trim()).filter(Boolean);
+                const pinned = mission.hadithId ?? mission.duaId;
+                return !parts.some((dalil) => (resolveReferenceForMission({ ...mission, dalil })?.item as { id: string } | undefined)?.id === pinned);
+            })
+            .map((mission) => mission.id);
+        expect(broken).toEqual([]);
+    });
+});

@@ -9,6 +9,7 @@ import { HadithItem, HadithTopic } from "./types";
 import { CIVIC_LIFE_HADITHS } from "./civic-life";
 import { UDZUR_HADITHS } from "./women-udzur";
 import { YOUTH_LIFE_HADITHS } from "./youth-life";
+import { WORSHIP_PRACTICE_HADITHS } from "./worship-practice";
 
 export * from "./types";
 
@@ -759,7 +760,7 @@ const RAW_HADITH_LIBRARY: HadithItem[] = [
     {
         id: "hadith_istikharah",
         collection: "Bukhari",
-        hadithNumber: 1166,
+        hadithNumber: 6382,
         narrator: "Jabir bin Abdullah RA",
         authenticity: "Sahih",
         category: "spiritualCategoryWorship",
@@ -837,22 +838,6 @@ const RAW_HADITH_LIBRARY: HadithItem[] = [
         explanationEn: "Purity of ablution and focus in two rak'ahs erases past misdeeds."
     },
     // hadith_hajat (Tirmidzi 479) removed: dha'if jiddan per At-Tirmidzi and Al-Albani.
-    {
-        id: "hadith_rawatib_maghrib",
-        collection: "Bukhari",
-        hadithNumber: 1180,
-        narrator: "Abdullah bin Umar RA",
-        authenticity: "Muttafaq 'Alaih",
-        category: "spiritualCategoryWorship",
-        title: "Sholat Sunnah Ba'diyah Maghrib",
-        titleEn: "Sunnah Prayer After Maghrib",
-        arabic: "حَفِظْتُ مِنَ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ عَشْرَ رَكَعَاتٍ: رَكْعَتَيْنِ بَعْدَ الْمَغْرِبِ",
-        latin: "Hafizhtu minan-nabiyyi shollallaahu 'alaihi wa sallama 'asyra roka'aatin: rok'ataini ba'dal maghrib.",
-        translation: "Aku menghafal sepuluh rakaat sunnah dari Nabi Muhammad SAW: dua rakaat sesudah Maghrib di rumah beliau.",
-        translationEn: "I learned ten rak'ahs of sunnah from the Prophet (PBUH): two rak'ahs after Maghrib in his house.",
-        explanation: "Rutin mendirikan 2 rakaat Ba'diyah Maghrib sebagai penutup sholat fardhu.",
-        explanationEn: "Regularly observing two rak'ahs after Maghrib to complete the obligatory prayer."
-    },
     {
         id: "hadith_mukmin_kuat",
         collection: "Muslim",
@@ -1682,7 +1667,8 @@ const RAW_HADITH_LIBRARY: HadithItem[] = [
     },
     ...CIVIC_LIFE_HADITHS,
     ...UDZUR_HADITHS,
-    ...YOUTH_LIFE_HADITHS
+    ...YOUTH_LIFE_HADITHS,
+    ...WORSHIP_PRACTICE_HADITHS
 ];
 
 const HADITH_CATEGORY_TOPIC_FALLBACKS: Record<string, HadithTopic[]> = {
