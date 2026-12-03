@@ -66,14 +66,14 @@ export const FASTING_STATUS_META: Record<FastingStatus, FastingStatusMeta> = {
         requiresMadzhab: false,
         femaleOnly: true,
         dalil: "HR. Bukhari no. 304",
-        dalilTranslation: "Is it not the case that a woman, when she is menstruating, does not pray and does not fast? That is the deficiency in her religion. (Prophet Muhammad SAW said this explaining it as a dispensation, not a deficiency in her person.)",
+        dalilTranslation: "Is it not the case that a woman, when she is menstruating, does not pray and does not fast? That is the deficiency in her religion. (Scholars explain this as a dispensation, not a deficiency in her person.)",
     },
     postpartum: {
         iconKey: "sparkles",
         color: "pink",
         requiresMadzhab: false,
         femaleOnly: true,
-        dalil: "Ijma' ulama (HR. Bukhari & Muslim)",
+        dalil: "Ijma' ulama; qiyas pada haid (HR. Bukhari no. 304 & Muslim no. 335)",
         dalilTranslation: "Scholars are unanimous that a woman in postpartum bleeding (nifas) is treated the same as a menstruating woman: she does not fast during that period and must make up the days she missed.",
     },
     pregnant: {
