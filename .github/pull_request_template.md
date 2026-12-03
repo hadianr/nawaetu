@@ -17,6 +17,9 @@ Closes #
 - [ ] `npm run build`
 - [ ] Manual testing completed (if UI/API changes apply)
 
+## Contributor License Agreement
+- [ ] I have read the [Contributor License Agreement](https://github.com/hadianr/nawaetu/blob/main/CLA.md) and agree to its terms for this contribution.
+
 ## Impact & safety
 - Breaking change: No / Yes — explain:
 - Database migration: No / Yes — explain:

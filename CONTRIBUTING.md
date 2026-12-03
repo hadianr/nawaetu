@@ -98,10 +98,9 @@ git commit -m "perf(quran): optimize surah static generation"
    - Include screenshots or visual recordings for UI changes.
    - Ensure all CI/CD checks pass.
 
-4. **Sign the CLA** (first contribution only):
+4. **Agree to the CLA**:
    - Read the [Contributor License Agreement](CLA.md). You keep the copyright in your work and grant Nawaetu a licence to use it.
-   - Comment `I have read the CLA Document and I hereby sign the CLA` on your pull request. The CLA check passes once you sign, and your signature covers future pull requests.
-   - Comment `recheck` if the check does not update.
+   - Tick the CLA box in the pull request template. Pull requests without it are not merged.
 
 5. **Review & Feedback**:
    - Respond to review comments promptly.

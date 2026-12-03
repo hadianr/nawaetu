@@ -7,9 +7,9 @@ Thank you for contributing to Nawaetu. This Contributor License Agreement
 Nawaetu ("the Maintainer"), when you submit a Contribution. You keep the
 copyright in your Contribution. This Agreement only grants a licence to use it.
 
-You sign this Agreement by commenting the following on your pull request:
-
-> I have read the CLA Document and I hereby sign the CLA
+You sign this Agreement by ticking the Contributor License Agreement box in the
+pull request template. Every pull request you open with the box ticked is covered
+by this Agreement.
 
 ## 1. Definitions
 
