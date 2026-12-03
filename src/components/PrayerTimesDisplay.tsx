@@ -21,8 +21,9 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { CalendarDays, Clock, MapPin, Navigation } from "@/components/ui/icons";
+import { Clock, MapPin, Navigation } from "@/components/ui/icons";
 import { AppIcon } from "@/components/ui/AppIcon";
+import type { AppIconName } from "@/lib/icon-names";
 import { cn } from "@/lib/utils";
 import PrayerTimeCard from "@/components/PrayerTimeCard";
 import PrayerCardSkeleton from "@/components/skeleton/PrayerCardSkeleton";
@@ -38,10 +39,35 @@ const PrayerCheckInWidget = dynamic(() => import("@/components/PrayerCheckInWidg
     loading: () => <div className="h-[88px] w-full animate-pulse rounded-2xl border border-[rgb(var(--color-border))] bg-[rgb(var(--color-surface-subtle))] shadow-[var(--shadow-card)]" />,
 });
 
+interface QuickLink {
+    key: string;
+    icon: AppIconName;
+    label: string;
+    href?: string;
+    onClick?: () => void;
+    prefetch?: boolean;
+    ariaLabel?: string;
+}
+
+const QUICK_LINK_CLASS = cn(
+    "flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border px-1 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--color-primary))] shadow-[var(--shadow-card)]",
+    "border-[rgb(var(--color-border))] bg-[rgb(var(--color-surface-subtle))] text-[rgb(var(--color-text))] hover:bg-[rgb(var(--color-primary))]/10",
+);
+
 export default function PrayerTimesDisplay() {
     const { data, loading, error, refreshLocation } = usePrayerTimesContext();
     const { t } = useLocale();
     const [showMosqueFinder, setShowMosqueFinder] = useState(false);
+
+    // Add new shortcuts here (e.g. Asmaul Husna); the grid wraps on its own.
+    const quickLinks: QuickLink[] = [
+        { key: "hadith", href: "/hadith", icon: "scroll", label: t.homeQuickHadith },
+        { key: "dua", href: "/dua", icon: "dua", label: t.homeQuickDua },
+        { key: "hijri", href: "/hijri-calendar", icon: "calendar", label: t.homeQuickHijri },
+        { key: "qibla", href: "/qibla", icon: "compass", label: t.homeQiblaLabel },
+        { key: "mosque", onClick: () => setShowMosqueFinder(true), icon: "mosque", label: t.homeQuickMosque, ariaLabel: t.homeFindMosqueAria },
+        { key: "ai", href: "/mentor-ai", prefetch: false, icon: "message", label: t.homeQuickAi, ariaLabel: `${t.homeAiTitle}: ${t.homeAiSubtitle}` },
+    ];
 
     if (loading && !data) {
         return <PrayerCardSkeleton />;
@@ -170,50 +196,24 @@ export default function PrayerTimesDisplay() {
                 <span className="text-xs font-bold text-[rgb(var(--color-text-muted))]">
                     {t.homeQuickAccessTitle}
                 </span>
-                <div className="grid w-full grid-cols-4 gap-1.5 sm:gap-2">
-                    <Link
-                        href="/hijri-calendar"
-                        className={cn(
-                            "flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border px-1 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--color-primary))] shadow-[var(--shadow-card)]",
-                            "border-[rgb(var(--color-border))] bg-[rgb(var(--color-surface-subtle))] text-[rgb(var(--color-text))] hover:bg-[rgb(var(--color-primary))]/10",
-                        )}
-                    >
-                        <CalendarDays className="h-3.5 w-3.5 shrink-0 text-[rgb(var(--color-primary-strong))]" />
-                        <span className="text-center text-xs font-bold leading-tight tracking-tight">{t.homeQuickHijri}</span>
-                    </Link>
-                    <Link
-                        href="/qibla"
-                        className={cn(
-                            "flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border px-1 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--color-primary))] shadow-[var(--shadow-card)]",
-                            "border-[rgb(var(--color-border))] bg-[rgb(var(--color-surface-subtle))] text-[rgb(var(--color-text))] hover:bg-[rgb(var(--color-primary))]/10",
-                        )}
-                    >
-                        <AppIcon name="compass" size="xs" tone="primary" />
-                        <span className="text-center text-xs font-bold leading-tight tracking-tight">{t.homeQiblaLabel}</span>
-                    </Link>
-                    <button
-                        onClick={() => setShowMosqueFinder(true)}
-                        aria-label={t.homeFindMosqueAria}
-                        className={cn(
-                            "flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border px-1 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--color-primary))] shadow-[var(--shadow-card)]",
-                            "border-[rgb(var(--color-border))] bg-[rgb(var(--color-surface-subtle))] text-[rgb(var(--color-text))] hover:bg-[rgb(var(--color-primary))]/10",
-                        )}
-                    >
-                        <MapPin className="h-3 w-3 text-[rgb(var(--color-primary-strong))]" />
-                        <span className="text-center text-xs font-bold leading-tight tracking-tight">{t.homeQuickMosque}</span>
-                    </button>
-                    <Link
-                        href="/mentor-ai"
-                        prefetch={false}
-                        aria-label={`${t.homeAiTitle}: ${t.homeAiSubtitle}`}
-                        className={cn(
-                            "flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border px-1 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--color-primary))] shadow-[var(--shadow-card)]",
-                            "border-[rgb(var(--color-border))] bg-[rgb(var(--color-surface-subtle))] text-[rgb(var(--color-text))] hover:bg-[rgb(var(--color-primary))]/10",
-                        )}
-                    >
-                        <AppIcon name="message" size="xs" tone="primary" />
-                        <span className="text-center text-xs font-bold leading-tight tracking-tight">{t.homeQuickAi}</span>
-                    </Link>
+                <div className="grid w-full grid-cols-3 gap-1.5 sm:grid-cols-6 sm:gap-2">
+                    {quickLinks.map((link) => {
+                        const content = (
+                            <>
+                                <AppIcon name={link.icon} size="xs" tone="primary" />
+                                <span className="text-center text-xs font-bold leading-tight tracking-tight">{link.label}</span>
+                            </>
+                        );
+                        return link.href ? (
+                            <Link key={link.key} href={link.href} prefetch={link.prefetch} aria-label={link.ariaLabel} className={QUICK_LINK_CLASS}>
+                                {content}
+                            </Link>
+                        ) : (
+                            <button key={link.key} type="button" onClick={link.onClick} aria-label={link.ariaLabel} className={QUICK_LINK_CLASS}>
+                                {content}
+                            </button>
+                        );
+                    })}
                 </div>
             </div>
 

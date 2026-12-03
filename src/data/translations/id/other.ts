@@ -319,6 +319,8 @@ export const otherID = {
     widgetQuoteOfDay: "Quote Hari Ini",
     widgetRamadhan: "Ramadhan",
     homeAiTitle: "Tanya Nawaetu",
+    homeQuickHadith: "Hadits",
+    homeQuickDua: "Doa",
     homeQuickHijri: "Hijri",
     homeQuickMosque: "Masjid",
     homeQuickAi: "Tanya AI",
