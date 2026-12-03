@@ -28,6 +28,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { SirahInlineProse } from "./SirahInlineProse";
 import { SIRAH_SOURCE } from "@/data/sirah/source";
+import { SirahSourceNote } from "@/components/sirah/SirahSourceNote";
 import { AppIcon } from "@/components/ui/AppIcon";
 
 interface SirahReaderViewProps {
@@ -307,6 +308,7 @@ export function SirahReaderView({
                     </p>
                 ))}
             </div>
+            <SirahSourceNote />
 
             {/* Completion & Next/Prev Navigation */}
             <div className={cn(
