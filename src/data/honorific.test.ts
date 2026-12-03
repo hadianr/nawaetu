@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 const COPIED_FIELDS: Record<string, string[]> = {
     "src/data/hadiths/civic-life.ts": ["translation", "translationEn", "arabic"],
     "src/data/hadiths/women-udzur.ts": ["translation", "translationEn", "arabic"],
+    "src/data/hadiths/youth-life.ts": ["translation", "translationEn", "arabic"],
     "src/data/history/content.ts": ["translation", "translationEn", "arabic"],
     "src/data/sirah/concise/notes.ts": ["translation", "translationEn", "textId", "textEn", "footnotesEn"],
 };
