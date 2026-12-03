@@ -113,6 +113,8 @@ const nextConfig: NextConfig = {
       // Pages removed with the Sirah revamp; send links and search results to their closest replacement.
       { source: '/sirah/quiz', destination: '/sirah', permanent: true },
       { source: '/sirah/history/masa-abu-bakar', destination: '/sirah/history/hari-hari-terakhir', permanent: true },
+      // Hadith removed after source verification (Tirmidzi 479 is very weak).
+      { source: '/hadith/sholat-hajat-dan-doa-pemohon-kebutuhan', destination: '/hadith', permanent: true },
     ];
   },
 

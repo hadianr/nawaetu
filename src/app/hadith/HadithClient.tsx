@@ -113,9 +113,11 @@ const HadithCard = memo(function HadithCard({
                             "text-xs px-1.5 py-0.5 rounded font-semibold uppercase tracking-wider border flex items-center gap-0.5 whitespace-nowrap flex-shrink-0",
                             item.authenticity === "Muttafaq 'Alaih"
                                 ? "bg-[rgb(var(--color-info))]/10 text-[rgb(var(--color-info))] border-[rgb(var(--color-info))]/25"
-                                : "bg-[rgb(var(--color-warning))]/10 text-[rgb(var(--color-warning))] border-[rgb(var(--color-warning))]/25"
+                                : item.authenticity === "Da'if"
+                                    ? "bg-[rgb(var(--color-danger))]/10 text-[rgb(var(--color-danger))] border-[rgb(var(--color-danger))]/25"
+                                    : "bg-[rgb(var(--color-warning))]/10 text-[rgb(var(--color-warning))] border-[rgb(var(--color-warning))]/25"
                         )}>
-                            <ShieldCheck className="w-2.5 h-2.5" />
+                            {item.authenticity !== "Da'if" && <ShieldCheck className="w-2.5 h-2.5" />}
                             {item.authenticity}
                         </span>
                     </div>
