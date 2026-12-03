@@ -120,6 +120,7 @@ export const CONCISE_NOTES: Record<string, ConciseNote> = {
                             attributionEn: "Narrated by Bukhari & Muslim",
                             gradeId: "Hadis sahih",
                             gradeEn: "Authentic hadith",
+                            references: [{ collection: "Bukhari", number: "3532" }, { collection: "Muslim", number: "2354" }],
                         },
                     },
                     {
@@ -132,6 +133,7 @@ export const CONCISE_NOTES: Record<string, ConciseNote> = {
                             attributionEn: "Narrated by Ahmad - Narrated by Muslim",
                             gradeId: "Hadis sahih",
                             gradeEn: "Authentic hadith",
+                            references: [{ collection: "Muslim", number: "2355" }, { collection: "Ahmad", number: "19525" }],
                         },
                     },
                 ],

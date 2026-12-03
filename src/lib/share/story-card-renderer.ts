@@ -504,7 +504,7 @@ export async function renderStoryCardToCanvas(
         const hadithText = isEnglish
             ? "The most beloved deed to Allah is the most regular and constant, even if it were little."
             : "Amalan yang paling dicintai Allah adalah yang paling rutin dan terus-menerus dikerjakan, meskipun sedikit.";
-        const hadithSource = isEnglish ? "Sahih al-Bukhari & Muslim" : "HR. Bukhari dan Muslim";
+        const hadithSource = isEnglish ? "Bukhari No. 6464 & Muslim No. 782" : "HR. Bukhari No. 6464 dan Muslim No. 782";
         const verseX = (W - contentWidth) / 2;
         const verseY = currentY;
         const verseH = 150;

@@ -53,8 +53,8 @@ export const reflectionDalils: ReflectionDalil[] = [
         arabic: "إِنِّي لَأَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ فِي الْيَوْمِ مِائَةَ مَرَّةٍ",
         textId: "Sesungguhnya aku memohon ampun kepada Allah dan bertaubat kepada-Nya dalam sehari sebanyak seratus kali.",
         textEn: "Verily, I seek the forgiveness of Allah and turn to Him in repentance a hundred times a day.",
-        sourceId: "HR. Muslim",
-        sourceEn: "Sahih Muslim"
+        sourceId: "HR. Muslim no. 2702",
+        sourceEn: "Sahih Muslim no. 2702"
     },
     // Civic life verses: Arabic and translations copied unchanged from QuranEnc.com
     // (indonesian_affairs v1.0.1, english_saheeh v1.1.2). Update when QuranEnc releases a new version.
