@@ -319,6 +319,8 @@ export const otherEN = {
     widgetQuoteOfDay: "Quote of the Day",
     widgetRamadhan: "Ramadhan",
     homeAiTitle: "Ask Nawaetu",
+    homeQuickHadith: "Hadith",
+    homeQuickDua: "Duas",
     homeQuickHijri: "Hijri",
     homeQuickMosque: "Mosque",
     homeQuickAi: "Ask AI",
