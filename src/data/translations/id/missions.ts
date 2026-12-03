@@ -78,22 +78,22 @@ export const missionsID = {
     mission_doa_pemimpin_negeri_dalil: "HR. Muslim no. 1855",
     mission_fajr_prayer_title: "Sholat Subuh",
     mission_fajr_prayer_desc: "Tunaikan sholat Subuh tepat waktu",
-    mission_fajr_prayer_source: "Kitab Shahih Muslim - Bab Fadhil Shalat al-Fajr",
+    mission_fajr_prayer_source: "HR. Muslim no. 656 & 657, Bukhari no. 645; Doa Qunut: HR. Abu Dawud no. 1425 & Tirmidzi no. 464",
     mission_fajr_prayer_qunut_title: "Doa Qunut",
     mission_fajr_prayer_qunut_translation: "Ya Allah, berilah aku petunjuk sebagaimana orang yang Engkau beri petunjuk, berilah kesehatan sebagaimana orang yang Engkau beri kesehatan, peliharalah aku sebagaimana orang yang Engkau pelihara, berakahilah apa yang Engkau berikan, lindungilah aku dari keburukan takdir-Mu. Sesungguhnya Engkau yang menetapkan dan tidak ada yang menetapkan atas-Mu. Tidak akan hina orang yang Engkau lindungi dan tidak akan mulia orang yang Engkau musuhi. Maha Suci Engkau Wahai Tuhan kami dan Maha Tinggi Engkau. Segala puji bagi-Mu atas ketetapan-Mu. Aku memohon ampun dan bertaubat kepada-Mu. Dan semoga sholawat serta salam tercurah kepada Nabi Muhammad, keluarga dan sahabatnya.",
     mission_fajr_prayer_qunut_note: "Sunnah Muakkad (Syafi'i)",
     mission_dhuhr_prayer_title: "Sholat Dzuhur",
     mission_dhuhr_prayer_desc: "Tunaikan sholat Dzuhur tepat waktu",
-    mission_dhuhr_prayer_source: "Kitab Shahih Bukhari - Bab Waktu ad-Dhuhr",
+    mission_dhuhr_prayer_source: "HR. Tirmidzi no. 478 & 428, Bukhari no. 645",
     mission_asr_prayer_title: "Sholat Ashar",
     mission_asr_prayer_desc: "Tunaikan sholat Ashar tepat waktu",
-    mission_asr_prayer_source: "Kitab Shahih Bukhari - Bab Fadhil Shalat al-Asr",
+    mission_asr_prayer_source: "HR. Bukhari No. 574 & Muslim No. 635 (Bardain); HR. Muslim No. 830 (pahala dua kali)",
     mission_maghrib_prayer_title: "Sholat Maghrib",
     mission_maghrib_prayer_desc: "Tunaikan sholat Maghrib tepat waktu",
-    mission_maghrib_prayer_source: "Kitab Shahih Muslim - Bab Waktu al-Maghrib",
+    mission_maghrib_prayer_source: "HR. Abu Dawud no. 521 & Tirmidzi no. 212",
     mission_isha_prayer_title: "Sholat Isya",
     mission_isha_prayer_desc: "Tunaikan sholat Isya tepat waktu",
-    mission_isha_prayer_source: "Kitab Shahih Muslim - Bab Fadhil Shalat al-Isha",
+    mission_isha_prayer_source: "HR. Muslim no. 656; HR. Abu Dawud no. 561 & Tirmidzi no. 223",
     mission_friday_prayer_title: "Sholat Jumat",
     mission_friday_prayer_desc: "Tunaikan sholat Jumat (hanya Jumat)",
     mission_dhuha_prayer_title: "Sholat Dhuha",
@@ -120,7 +120,7 @@ export const missionsID = {
 
     mission_sunnah_qobliyah_dhuhr_title: "Qobliyah Dzuhur",
     mission_sunnah_qobliyah_dhuhr_desc: "Sholat sunnah sebelum Dzuhur (setelah adzan Dzuhur)",
-    mission_sunnah_qobliyah_dhuhr_dalil: "HR. Tirmidzi no. 417",
+    mission_sunnah_qobliyah_dhuhr_dalil: "HR. Tirmidzi no. 478",
     mission_sunnah_qobliyah_dhuhr_intro: "Membuka pintu langit di siang hari dengan sunnah sebelum Dzuhur.",
     mission_sunnah_qobliyah_dhuhr_fadhilah: [
         "Pintu-pintu langit dibuka pada waktu ini",
@@ -133,7 +133,7 @@ export const missionsID = {
     ],
     mission_sunnah_qobliyah_dhuhr_niat_munfarid_title: "Niat Qobliyah Dzuhur",
     mission_sunnah_qobliyah_dhuhr_niat_munfarid_translation: "Aku niat melakukan shalat sunat sebelum dzuhur 2 rakaat karena Allah ta'ala.",
-    mission_sunnah_qobliyah_dhuhr_source: "HR. Tirmidzi & Abu Dawud",
+    mission_sunnah_qobliyah_dhuhr_source: "HR. Tirmidzi no. 478 & Abu Dawud no. 1269",
 
     mission_sunnah_ba_diyah_dhuhr_title: "Ba'diyah Dzuhur",
     mission_sunnah_ba_diyah_dhuhr_desc: "Sholat sunnah sesudah Dzuhur (setelah sholat Dzuhur)",
@@ -149,7 +149,7 @@ export const missionsID = {
     ],
     mission_sunnah_ba_diyah_dhuhr_niat_munfarid_title: "Niat Ba'diyah Dzuhur",
     mission_sunnah_ba_diyah_dhuhr_niat_munfarid_translation: "Aku niat melakukan shalat sunat sesudah dzuhur 2 rakaat karena Allah ta'ala.",
-    mission_sunnah_ba_diyah_dhuhr_source: "HR. Bukhari & Muslim",
+    mission_sunnah_ba_diyah_dhuhr_source: "HR. Bukhari no. 937 & Muslim no. 729; HR. Abu Dawud no. 1269 & Tirmidzi no. 428 (keutamaan 4 rakaat)",
 
     mission_sunnah_ba_diyah_maghrib_title: "Ba'diyah Maghrib",
     mission_sunnah_ba_diyah_maghrib_desc: "Sholat sunnah sesudah Maghrib (setelah sholat Maghrib)",
@@ -165,7 +165,7 @@ export const missionsID = {
     ],
     mission_sunnah_ba_diyah_maghrib_niat_munfarid_title: "Niat Ba'diyah Maghrib",
     mission_sunnah_ba_diyah_maghrib_niat_munfarid_translation: "Aku niat melakukan shalat sunat sesudah maghrib 2 rakaat karena Allah ta'ala.",
-    mission_sunnah_ba_diyah_maghrib_source: "HR. Bukhari & Muslim",
+    mission_sunnah_ba_diyah_maghrib_source: "HR. Bukhari no. 937 & Muslim no. 729; penyempurna fardhu: HR. Abu Dawud no. 864 & Tirmidzi no. 413",
 
     mission_sunnah_ba_diyah_isha_title: "Ba'diyah Isya",
     mission_sunnah_ba_diyah_isha_desc: "Sholat sunnah sesudah Isya (setelah sholat Isya)",
@@ -181,7 +181,7 @@ export const missionsID = {
     ],
     mission_sunnah_ba_diyah_isha_niat_munfarid_title: "Niat Ba'diyah Isya",
     mission_sunnah_ba_diyah_isha_niat_munfarid_translation: "Aku niat melakukan shalat sunat sesudah isya 2 rakaat karena Allah ta'ala.",
-    mission_sunnah_ba_diyah_isha_source: "HR. Bukhari & Muslim",
+    mission_sunnah_ba_diyah_isha_source: "HR. Bukhari no. 937 & Muslim no. 729; penyempurna fardhu: HR. Abu Dawud no. 864 & Tirmidzi no. 413",
 
     mission_sunnah_dhuha_title: "Sholat Dhuha",
     mission_sunnah_dhuha_desc: "Tunaikan sholat Dhuha (jam 06:00-11:00)",
@@ -190,7 +190,6 @@ export const missionsID = {
     mission_sunnah_dhuha_fadhilah: [
         "Sedekah bagi 360 persendian tubuh",
         "Membuka pintu rezeki dan keberkahan siang hari",
-        "Dibangunkan rumah di surga (bagi yang 12 rakaat)",
         "Wajah bercahaya dan hati tenang"
     ],
     mission_sunnah_dhuha_guides: [
@@ -200,7 +199,7 @@ export const missionsID = {
     ],
     mission_sunnah_dhuha_niat_munfarid_title: "Niat Sholat Dhuha",
     mission_sunnah_dhuha_niat_munfarid_translation: "Aku niat melakukan shalat sunat dhuha 2 rakaat karena Allah ta'ala.",
-    mission_sunnah_dhuha_source: "Kitab Shahih Muslim - Bab Shalat ad-Dhuha",
+    mission_sunnah_dhuha_source: "HR. Muslim No. 720",
 
     mission_sunnah_witir_title: "Sholat Witir",
     mission_sunnah_witir_desc: "Sholat malam ganjil (setelah Isya - Subuh)",
@@ -218,7 +217,7 @@ export const missionsID = {
     ],
     mission_sunnah_witir_niat_munfarid_title: "Niat Sholat Witir (1 Rakaat)",
     mission_sunnah_witir_niat_munfarid_translation: "Aku niat melakukan shalat sunat witir 1 rakaat karena Allah ta'ala.",
-    mission_sunnah_witir_source: "HR. Bukhari & Muslim",
+    mission_sunnah_witir_source: "HR. Bukhari no. 6410 & Muslim no. 2677",
 
     mission_sunnah_tahajjud_title: "Sholat Tahajjud",
     mission_sunnah_tahajjud_desc: "Sholat malam sepertiga malam terakhir (jam 02:00-04:00)",
@@ -228,7 +227,7 @@ export const missionsID = {
         "Dinaikkan ke tempat yang terpuji (Maqaman Mahmuda)",
         "Tiket masuk surga dengan damai",
         "Waktu paling dekat antara hamba dengan Tuhannya",
-        "Pembersih penyakit hati dan jasmani"
+        "Pembersih penyakit hati"
     ],
     mission_sunnah_tahajjud_guides: [
         "Waktu: Setelah sholat Isya hingga sebelum Subuh (harus tidur dulu, utama jam 02:00 - 04:00).",
@@ -237,7 +236,7 @@ export const missionsID = {
     ],
     mission_sunnah_tahajjud_niat_munfarid_title: "Niat Sholat Tahajjud",
     mission_sunnah_tahajjud_niat_munfarid_translation: "Aku niat melakukan shalat sunat tahajjud 2 rakaat karena Allah ta'ala.",
-    mission_sunnah_tahajjud_source: "QS. Al-Isra: 79, HR. Tirmidzi",
+    mission_sunnah_tahajjud_source: "QS. Al-Isra: 79, HR. Tirmidzi no. 2485 & 3579",
 
     mission_sunnah_istikharah_title: "Sholat Istikharah",
     mission_sunnah_istikharah_desc: "Sholat memohon petunjuk pilihan (kapan saja di luar waktu terlarang)",
@@ -255,14 +254,14 @@ export const missionsID = {
     ],
     mission_sunnah_istikharah_niat_munfarid_title: "Niat Sholat Istikharah",
     mission_sunnah_istikharah_niat_munfarid_translation: "Aku niat melakukan shalat sunat istikharah 2 rakaat karena Allah ta'ala.",
-    mission_sunnah_istikharah_source: "HR. Bukhari",
+    mission_sunnah_istikharah_source: "HR. Bukhari no. 1166",
 
     mission_sunnah_hajat_title: "Sholat Hajat",
     mission_sunnah_hajat_desc: "Sholat saat memiliki hajat (utama sepertiga malam)",
-    mission_sunnah_hajat_dalil: "HR. Tirmidzi no. 479",
+    mission_sunnah_hajat_dalil: "QS. Al-Baqarah: 45",
     mission_sunnah_hajat_intro: "Sholat saat memiliki keperluan atau keinginan kepada Allah SWT.",
     mission_sunnah_hajat_fadhilah: [
-        "Allah akan mengabulkan hajat hamba-Nya",
+        "Memohon pertolongan Allah dengan sabar dan sholat (QS. Al-Baqarah: 45)",
         "Bentuk kepasrahan total atas sebuah keperluan",
         "Mendekatkan diri saat sedang kesulitan"
     ],
@@ -272,7 +271,7 @@ export const missionsID = {
     ],
     mission_sunnah_hajat_niat_munfarid_title: "Niat Sholat Hajat",
     mission_sunnah_hajat_niat_munfarid_translation: "Aku niat melakukan shalat sunat hajat 2 rakaat karena Allah ta'ala.",
-    mission_sunnah_hajat_source: "HR. Tirmidzi & Ibnu Majah",
+    mission_sunnah_hajat_source: "QS. Al-Baqarah: 45",
 
     mission_sunnah_taubat_title: "Sholat Taubat",
     mission_sunnah_taubat_desc: "Sholat memohon ampunan dosa (kapan saja di luar waktu terlarang)",
@@ -289,7 +288,7 @@ export const missionsID = {
     ],
     mission_sunnah_taubat_niat_munfarid_title: "Niat Sholat Taubat",
     mission_sunnah_taubat_niat_munfarid_translation: "Aku niat melakukan shalat sunat taubat 2 rakaat karena Allah ta'ala.",
-    mission_sunnah_taubat_source: "HR. Abu Daud & Tirmidzi",
+    mission_sunnah_taubat_source: "HR. Abu Dawud no. 1521 & Tirmidzi no. 406",
 
     mission_sunnah_tarawih_title: "Sholat Tarawih",
     mission_sunnah_tarawih_desc: "Sholat malam bulan Ramadhan (setelah Isya - Subuh)",
@@ -307,7 +306,7 @@ export const missionsID = {
     ],
     mission_sunnah_tarawih_niat_munfarid_title: "Niat Sholat Tarawih",
     mission_sunnah_tarawih_niat_munfarid_translation: "Aku niat melakukan shalat sunat tarawih 2 rakaat karena Allah ta'ala.",
-    mission_sunnah_tarawih_source: "HR. Bukhari & Muslim",
+    mission_sunnah_tarawih_source: "HR. Bukhari no. 37 & Muslim no. 759; HR. Abu Dawud no. 1375 & Tirmidzi no. 806",
 
     mission_sunnah_eid_fitri_title: "Sholat Idul Fitri",
     mission_sunnah_eid_fitri_desc: "Sholat hari raya 1 Syawal (jam 06:30-08:00)",
@@ -325,7 +324,7 @@ export const missionsID = {
     ],
     mission_sunnah_eid_fitri_niat_munfarid_title: "Niat Sholat Idul Fitri",
     mission_sunnah_eid_fitri_niat_munfarid_translation: "Aku niat melakukan shalat sunat Idul Fitri 2 rakaat karena Allah ta'ala.",
-    mission_sunnah_eid_fitri_source: "HR. Bukhari & Muslim",
+    mission_sunnah_eid_fitri_source: "HR. Abu Dawud no. 1149 & Tirmidzi no. 536 (takbir); HR. Bukhari no. 953 (makan sebelum Idul Fitri)",
 
     mission_sunnah_eid_adha_title: "Sholat Idul Adha",
     mission_sunnah_eid_adha_desc: "Sholat hari raya 10 Dzulhijjah (jam 06:30-08:00)",
@@ -343,7 +342,7 @@ export const missionsID = {
     ],
     mission_sunnah_eid_adha_niat_munfarid_title: "Niat Sholat Idul Adha",
     mission_sunnah_eid_adha_niat_munfarid_translation: "Aku niat melakukan shalat sunat Idul Adha 2 rakaat karena Allah ta'ala.",
-    mission_sunnah_eid_adha_source: "HR. Bukhari & Muslim",
+    mission_sunnah_eid_adha_source: "HR. Abu Dawud no. 1149 & Tirmidzi no. 536 (takbir); HR. Tirmidzi no. 542 (tidak makan sebelum sholat Idul Adha)",
 
     mission_sunnah_gerhana_title: "Sholat Gerhana",
     mission_sunnah_gerhana_desc: "Sholat sunnah saat gerhana (selama terjadi gerhana)",
@@ -360,7 +359,7 @@ export const missionsID = {
     ],
     mission_sunnah_gerhana_niat_munfarid_title: "Niat Sholat Gerhana",
     mission_sunnah_gerhana_niat_munfarid_translation: "Aku niat melakukan shalat sunat gerhana 2 rakaat karena Allah ta'ala.",
-    mission_sunnah_gerhana_source: "HR. Bukhari & Muslim",
+    mission_sunnah_gerhana_source: "HR. Bukhari no. 1044 & Muslim no. 901",
 
     mission_sunnah_istisqa_title: "Sholat Istisqa",
     mission_sunnah_istisqa_desc: "Sholat memohon hujan (siang hari di lapangan)",
@@ -377,19 +376,19 @@ export const missionsID = {
     ],
     mission_sunnah_istisqa_niat_munfarid_title: "Niat Sholat Istisqa",
     mission_sunnah_istisqa_niat_munfarid_translation: "Aku niat melakukan shalat sunat istisqa 2 rakaat karena Allah ta'ala.",
-    mission_sunnah_istisqa_source: "HR. Bukhari & Muslim",
+    mission_sunnah_istisqa_source: "HR. Bukhari no. 1012 & Muslim no. 894",
 
     // Dhikr Missions (Cards & Detail Content)
     mission_tasbih_99_title: "Tasbih 99x",
     mission_tasbih_99_desc: "Selesaikan dzikir tasbih 99 kali ba'da sholat",
-    mission_tasbih_99_dalil: "HR. Abu Dawud no. 5074",
+    mission_tasbih_99_dalil: "HR. Bukhari no. 843, Muslim no. 595",
     mission_tasbih_99_intro: "Tasbih 99x adalah dzikir ba'da sholat yang terdiri dari: 33x Subhanallah, 33x Alhamdulillah, dan 33x Allahu Akbar. Amalan ini ringan di lisan namun berat dalam timbangan pahala.",
     mission_tasbih_99_fadhilah: [
         "Diampuni dosanya walau sebanyak buih di lautan",
         "Tanaman surga bagi yang membacanya",
         "Menenangkan hati dan pikiran"
     ],
-    mission_tasbih_99_source: "HR. Muslim no. 597",
+    mission_tasbih_99_source: "HR. Muslim no. 597; HR. Tirmidzi no. 3462 (tanaman surga; dihasankan Al-Albani, dha'if menurut Darussalam)",
     mission_tasbih_99_reading_0_title: "Subhanallah (Tasbih)",
     mission_tasbih_99_reading_0_translation: "Maha Suci Allah",
     mission_tasbih_99_reading_0_note: "33x",
@@ -502,7 +501,7 @@ export const missionsID = {
         "Mendapat syafaat di hari kiamat",
         "Dikabulkannya doa-doa"
     ],
-    mission_salawat_100x_source: "HR. Muslim",
+    mission_salawat_100x_source: "HR. Muslim no. 408; HR. Tirmidzi no. 484; HR. Tirmidzi no. 2457 (dihasankan Al-Albani, dha'if menurut Darussalam)",
     mission_salawat_100x_reading_0_title: "Shalawat Nabi",
     mission_salawat_100x_reading_0_translation: "Ya Allah, berilah shalawat kepada Muhammad dan keluarga Muhammad",
     mission_salawat_100x_reading_0_note: "100x",
@@ -522,7 +521,7 @@ export const missionsID = {
     mission_sunnah_fasting_niat_munfarid_translation: "Saya niat puasa hari Senin karena Allah Ta'āla.",
     mission_sunnah_fasting_niat_makmum_title: "Niat Puasa Kamis",
     mission_sunnah_fasting_niat_makmum_translation: "Saya niat puasa hari Kamis karena Allah Ta'āla.",
-    mission_sunnah_fasting_source: "HR. Tirmidzi & Muslim",
+    mission_sunnah_fasting_source: "HR. Bukhari no. 1896, 1904, 2840 & Muslim no. 1152, 1151, 1153; HR. Tirmidzi no. 747; HR. Tirmidzi no. 3598 (dihasankan Darussalam, dha'if menurut Al-Albani)",
 
     mission_makeup_fasting_tracker_title: "Tracker Qadha Puasa",
     mission_makeup_fasting_tracker_desc: "Catat dan bayar utang puasa Ramadhan",
@@ -552,7 +551,7 @@ export const missionsID = {
     ],
     mission_puasa_syaban_niat_munfarid_title: "Niat Puasa Sya'ban",
     mission_puasa_syaban_niat_munfarid_translation: "Aku niat puasa sunnah di bulan Sya'ban karena Allah Ta'ala.",
-    mission_puasa_syaban_source: "HR. An-Nasa'i no. 2357",
+    mission_puasa_syaban_source: "HR. Bukhari no. 1969 & Muslim no. 1156; HR. An-Nasa'i no. 2357",
 
     mission_quran_10_ayat_title: "Baca 10 Ayat Quran",
     mission_quran_10_ayat_desc: "Membaca minimal 10 ayat Al-Quran harian",
@@ -570,7 +569,7 @@ export const missionsID = {
         "Mulai dengan Ta'awudz (A'udzu billahi minasy syaithanir rajim) dan Basmalah",
         "Baca dengan Tartil (perlahan dan jelas)"
     ],
-    mission_quran_10_ayat_source: "HR. Tirmidzi & Bukhari",
+    mission_quran_10_ayat_source: "HR. Tirmidzi no. 2910, Bukhari no. 5027, Muslim no. 804 & 2699",
 
     mission_read_surah_al_mulk_title: "Baca Surah Al-Mulk",
     mission_read_surah_al_mulk_desc: "Membaca Surah Al-Mulk (67) pelindung dari azab kubur",
@@ -586,30 +585,30 @@ export const missionsID = {
         "Dibaca dengan tartil dan meresapi keagungan ciptaan Allah",
         "Dapat dibaca dari mushaf Quran maupun hafalan"
     ],
-    mission_read_surah_al_mulk_source: "HR. Tirmidzi no. 2891 & HR. Abu Dawud",
+    mission_read_surah_al_mulk_source: "HR. Tirmidzi no. 2891 & HR. Abu Dawud no. 1400",
 
     mission_read_surah_al_waqiah_title: "Baca Surah Al-Waqi'ah",
-    mission_read_surah_al_waqiah_desc: "Membaca Surah Al-Waqi'ah (56) penolak kefakiran",
-    mission_read_surah_al_waqiah_dalil: "HR. Al-Baihaqi no. 2269",
-    mission_read_surah_al_waqiah_intro: "Surah Al-Waqi'ah (Hari Kiamat) diajarkan para sahabat dan ulama sebagai penawar kesempitan rezeki dan pelindung dari kemiskinan jiwa.",
+    mission_read_surah_al_waqiah_desc: "Membaca Surah Al-Waqi'ah (56) pengingat hari kiamat",
+    mission_read_surah_al_waqiah_dalil: "HR. Tirmidzi no. 3297",
+    mission_read_surah_al_waqiah_intro: "Surah Al-Waqi'ah (Hari Kiamat) menggambarkan dahsyatnya hari kiamat dan tiga golongan manusia beserta balasannya. Surah ini termasuk yang membuat Nabi Muhammad SAW beruban.",
     mission_read_surah_al_waqiah_fadhilah: [
-        "Menjauhkan pembacanya dari kefakiran dan kesusahan",
         "Mengingatkan tentang huru-hara hari kiamat dan balasan ahli surga",
-        "Mendatangkan ketenangan dan keberekahan rezeki"
+        "Termasuk surah yang membuat Nabi Muhammad SAW beruban karena beratnya peringatan di dalamnya",
+        "Mendatangkan ketenangan hati"
     ],
     mission_read_surah_al_waqiah_guides: [
         "Waktu utama dibaca pada malam hari (setelah Maghrib atau Isya)",
         "Memperhatikan tajwid dan peresapan makna",
         "Diiringi dengan usaha ikhtiar yang halal dan bersedekah"
     ],
-    mission_read_surah_al_waqiah_source: "HR. Ibn Asakir & Shu'ab al-Iman",
+    mission_read_surah_al_waqiah_source: "HR. Tirmidzi no. 3297",
 
     mission_read_surah_ar_rahman_title: "Baca Surah Ar-Rahman",
     mission_read_surah_ar_rahman_desc: "Membaca Surah Ar-Rahman (55) pengingat nikmat Allah",
-    mission_read_surah_ar_rahman_dalil: "HR. Al-Baihaqi no. 2252",
-    mission_read_surah_ar_rahman_intro: "Surah Ar-Rahman (Yang Maha Pengasih) adalah pengantinnya Al-Quran (Aroosul Quran) yang menegaskan kelimpahan kasih sayang dan nikmat Allah.",
+    mission_read_surah_ar_rahman_dalil: "HR. Tirmidzi no. 3291",
+    mission_read_surah_ar_rahman_intro: "Surah Ar-Rahman (Yang Maha Pengasih) menegaskan kelimpahan kasih sayang dan nikmat Allah. Nabi Muhammad SAW pernah membacakannya kepada para sahabat dari awal hingga akhir.",
     mission_read_surah_ar_rahman_fadhilah: [
-        "Dijuluki sebagai Pengantin Al-Quran (Aroosul Quran)",
+        "Jin menyambut setiap ayat 'Fabi-ayyi ala-i Rabbikuma tukadzdziban' dengan pujian kepada Allah (HR. Tirmidzi no. 3291)",
         "Menggugah rasa syukur atas segala nikmat yang sering terabaikan",
         "Membersihkan hati dari kekufuran dan kesombongan"
     ],
@@ -618,39 +617,37 @@ export const missionsID = {
         "Resapi setiap pengulangan ayat nikmat 'Fabi-ayyi ala-i Rabbikuma tukadzdziban'",
         "Jadikan sebagai sarana tadabbur dan penenang jiwa"
     ],
-    mission_read_surah_ar_rahman_source: "HR. Al-Baihaqi & HR. Tirmidzi",
+    mission_read_surah_ar_rahman_source: "HR. Tirmidzi no. 3291",
 
     mission_read_surah_al_kahf_title: "Baca Surah Al-Kahf",
     mission_read_surah_al_kahf_desc: "Membaca Surah Al-Kahf (18) penerang di hari Jumat",
-    mission_read_surah_al_kahf_dalil: "HR. Al-Hakim no. 3392",
+    mission_read_surah_al_kahf_dalil: "HR. Al-Hakim no. 3392 & HR. Al-Baihaqi no. 6209",
     mission_read_surah_al_kahf_intro: "Membaca Surah Al-Kahf pada malam Jumat atau hari Jumat menyinarkan cahaya petunjuk dan benteng keselamatan dari fitnah Dajjal.",
     mission_read_surah_al_kahf_fadhilah: [
         "Dipancarkan cahaya di antara dua Jumat",
-        "Pelindung utama dari fitnah besar akhir zaman (fitnah Dajjal)",
-        "Mengampuni dosa-dosa kecil di antara dua pekan"
+        "Pelindung utama dari fitnah besar akhir zaman (fitnah Dajjal)"
     ],
     mission_read_surah_al_kahf_guides: [
         "Waktu baca dimulai sejak Kamis malam (Maghrib) hingga Jumat sebelum Maghrib",
         "Dapat dibaca bertahap bila tidak selesai sekaligus",
         "Dianjurkan pula menghafal 10 ayat pertama atau 10 ayat terakhir"
     ],
-    mission_read_surah_al_kahf_source: "HR. Al-Hakim & Al-Baihaqi",
+    mission_read_surah_al_kahf_source: "HR. Al-Hakim no. 3392 & Al-Baihaqi no. 6209 (cahaya; shahih menurut Al-Albani, sebagian ulama menilai yang lebih kuat mauquf pada Abu Sa'id); HR. Muslim no. 809 (Dajjal)",
 
     mission_read_surah_yasin_title: "Baca Surah Yasin",
-    mission_read_surah_yasin_desc: "Membaca Surah Yasin (36) jantung Al-Quran",
-    mission_read_surah_yasin_dalil: "HR. Tirmidzi no. 2887",
-    mission_read_surah_yasin_intro: "Surah Yasin adalah jantungnya Al-Quran (Qalbul Quran). Membacanya membawa keberkahan, kemudahan hajat, dan ampunan dosa.",
+    mission_read_surah_yasin_desc: "Membaca Surah Yasin (36) dan merenungi maknanya",
+    mission_read_surah_yasin_dalil: "HR. Tirmidzi no. 2910",
+    mission_read_surah_yasin_intro: "Surah Yasin mengajak merenungkan risalah para rasul, hari kebangkitan, dan tanda-tanda kekuasaan Allah. Setiap huruf Al-Quran yang dibaca bernilai kebaikan.",
     mission_read_surah_yasin_fadhilah: [
-        "Dikenal sebagai Jantung Al-Quran (Qalbul Quran)",
-        "Mempermudah urusan kehidupan dan hajat-hajat kebaikan",
-        "Dilipatgandakan pahala pembacanya di sisi Allah"
+        "Satu huruf Al-Quran yang dibaca diganjar 10 kebaikan (HR. Tirmidzi no. 2910)",
+        "Mengingatkan tentang hari kebangkitan dan tanda-tanda kekuasaan Allah"
     ],
     mission_read_surah_yasin_guides: [
         "Dianjurkan dibaca di pagi hari setelah Subuh atau malam hari",
         "Dibaca secara khusyuk dan perlahan",
         "Tutup dengan berdoa memohon kebaikan dunia dan akhirat"
     ],
-    mission_read_surah_yasin_source: "Kitab Sunan At-Tirmidzi & Sunan Ad-Darimi",
+    mission_read_surah_yasin_source: "HR. Tirmidzi no. 2910",
 
     mission_set_khatam_target_title: "Tadarus Al-Quran",
     mission_set_khatam_target_desc: "Baca minimal 1 halaman menuju khatam",
@@ -666,7 +663,7 @@ export const missionsID = {
         "Luangkan waktu khusus setiap habis sholat fardhu (misal 2 halaman)",
         "Gunakan fitur penanda/tracker untuk mencatat halaman terakhir"
     ],
-    mission_set_khatam_target_source: "HR. Tirmidzi & Muslim",
+    mission_set_khatam_target_source: "HR. Tirmidzi no. 2910; HR. Abu Dawud no. 1453 (mahkota orang tua; dha'if menurut Al-Albani)",
 
     mission_syaban_quran_title: "Bulan Para Pembaca Al-Quran",
     mission_syaban_quran_desc: "Tingkatkan tilawah Al-Quran (Shahrul Qurra)",
@@ -703,6 +700,7 @@ export const missionsID = {
     mission_seek_forgiveness_desc: "Minta maaf kepada orang tua & teman",
     mission_mid_syaban_night_title: "Malam Nisfu Sya'ban",
     mission_mid_syaban_night_desc: "Perbanyak doa & amalan di pertengahan Sya'ban",
+    mission_mid_syaban_night_dalil: "HR. Ibnu Majah no. 1390 (sanad dha'if; dihasankan Al-Albani)",
     intention_suggestions: [
         "Fokus ngerjain tugas tanpa ngeluh",
         "Stay positive walau lagi capek",

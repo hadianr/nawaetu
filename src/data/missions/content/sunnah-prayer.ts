@@ -49,7 +49,7 @@ export const SUNNAH_PRAYER_CONTENTS: Record<string, MissionContent> = {
             'Waktu: Setelah adzan Dzuhur sebelum sholat fardhu.',
             'Bisa dilakukan 2 atau 4 rakaat (2x salam).'
         ],
-        source: 'HR. Tirmidzi & Abu Dawud'
+        source: 'HR. Tirmidzi no. 478 & Abu Dawud no. 1269'
     },
     'sunnah_ba_diyah_dhuhr': {
         id: 'sunnah_ba_diyah_dhuhr',
@@ -70,7 +70,7 @@ export const SUNNAH_PRAYER_CONTENTS: Record<string, MissionContent> = {
             'Waktu: Setelah selesai sholat fardhu Dzuhur.',
             'Dilakukan 2 rakaat (muakkad).'
         ],
-        source: 'HR. Bukhari & Muslim'
+        source: 'HR. Bukhari no. 937 & Muslim no. 729; HR. Abu Dawud no. 1269 & Tirmidzi no. 428 (keutamaan 4 rakaat)'
     },
     'sunnah_ba_diyah_maghrib': {
         id: 'sunnah_ba_diyah_maghrib',
@@ -91,7 +91,7 @@ export const SUNNAH_PRAYER_CONTENTS: Record<string, MissionContent> = {
             'Waktu: Setelah sholat fardhu Maghrib sebelum masuk waktu Isya.',
             'Sangat dianjurkan dilakukan 2 rakaat.'
         ],
-        source: 'HR. Bukhari & Muslim'
+        source: 'HR. Bukhari no. 937 & Muslim no. 729; penyempurna fardhu: HR. Abu Dawud no. 864 & Tirmidzi no. 413'
     },
     'sunnah_ba_diyah_isha': {
         id: 'sunnah_ba_diyah_isha',
@@ -112,7 +112,7 @@ export const SUNNAH_PRAYER_CONTENTS: Record<string, MissionContent> = {
             'Waktu: Setelah sholat fardhu Isya.',
             'Dilakukan 2 rakaat.'
         ],
-        source: 'HR. Bukhari & Muslim'
+        source: 'HR. Bukhari no. 937 & Muslim no. 729; penyempurna fardhu: HR. Abu Dawud no. 864 & Tirmidzi no. 413'
     },
     'sunnah_dhuha': {
         id: 'sunnah_dhuha',
@@ -120,7 +120,6 @@ export const SUNNAH_PRAYER_CONTENTS: Record<string, MissionContent> = {
         fadhilah: [
             'Sedekah bagi 360 persendian tubuh',
             'Membuka pintu rezeki dan keberkahan siang hari',
-            'Dibangunkan rumah di surga (bagi yang 12 rakaat)',
             'Wajah bercahaya dan hati tenang'
         ],
         niat: {
@@ -159,7 +158,7 @@ export const SUNNAH_PRAYER_CONTENTS: Record<string, MissionContent> = {
             'Minimal 1 rakaat, maksimal 11 rakaat.',
             'Bisa dilakukan langsung setelah Ba\'diyah Isya jika khawatir tidak bangun malam.'
         ],
-        source: 'HR. Bukhari & Muslim'
+        source: 'HR. Bukhari no. 6410 & Muslim no. 2677'
     },
     'sunnah_tahajjud': {
         id: 'sunnah_tahajjud',
@@ -168,7 +167,7 @@ export const SUNNAH_PRAYER_CONTENTS: Record<string, MissionContent> = {
             'Dinaikkan ke tempat yang terpuji (Maqaman Mahmuda)',
             'Tiket masuk surga dengan damai',
             'Waktu paling dekat antara hamba dengan Tuhannya',
-            'Pembersih penyakit hati dan jasmani'
+            'Pembersih penyakit hati'
         ],
         niat: {
             munfarid: {
@@ -183,7 +182,7 @@ export const SUNNAH_PRAYER_CONTENTS: Record<string, MissionContent> = {
             'Utama dilakukan di sepertiga malam terakhir (jam 02:00 ke atas).',
             'Minimal 2 rakaat, maksimal tidak terbatas.'
         ],
-        source: 'QS. Al-Isra: 79, HR. Tirmidzi'
+        source: 'QS. Al-Isra: 79, HR. Tirmidzi no. 2485 & 3579'
     },
     'sunnah_istikharah': {
         id: 'sunnah_istikharah',
@@ -206,13 +205,13 @@ export const SUNNAH_PRAYER_CONTENTS: Record<string, MissionContent> = {
             'Dilakukan 2 rakaat, lalu membaca doa istikharah setelah sholat.',
             'Istikharah tidak selalu lewat mimpi, bisa lewat kemantapan hati.'
         ],
-        source: 'HR. Bukhari'
+        source: 'HR. Bukhari no. 1166'
     },
     'sunnah_hajat': {
         id: 'sunnah_hajat',
         intro: 'Sholat saat memiliki keperluan atau keinginan kepada Allah SWT.',
         fadhilah: [
-            'Allah akan mengabulkan hajat hamba-Nya',
+            'Memohon pertolongan Allah dengan sabar dan sholat (QS. Al-Baqarah: 45)',
             'Bentuk kepasrahan total atas sebuah keperluan',
             'Mendekatkan diri saat sedang kesulitan'
         ],
@@ -228,7 +227,7 @@ export const SUNNAH_PRAYER_CONTENTS: Record<string, MissionContent> = {
             'Dilakukan 2 rakaat, lalu berdoa dengan khusyuk menyebutkan hajatnya.',
             'Bisa dilakukan kapan saja, lebih utama di sepertiga malam terakhir.'
         ],
-        source: 'HR. Tirmidzi & Ibnu Majah'
+        source: 'QS. Al-Baqarah: 45'
     },
     'sunnah_taubat': {
         id: 'sunnah_taubat',
@@ -250,7 +249,7 @@ export const SUNNAH_PRAYER_CONTENTS: Record<string, MissionContent> = {
             'Dilakukan 2 rakaat dengan penuh penyesalan.',
             'Memperbanyak istighfar dan janji tidak mengulangi dosa tersebut.'
         ],
-        source: 'HR. Abu Daud & Tirmidzi'
+        source: 'HR. Abu Dawud no. 1521 & Tirmidzi no. 406'
     },
     'sunnah_tarawih': {
         id: 'sunnah_tarawih',
@@ -273,7 +272,7 @@ export const SUNNAH_PRAYER_CONTENTS: Record<string, MissionContent> = {
             'Bisa dilakukan 8 atau 20 rakaat (2 rakaat sekali salam).',
             'Ditutup dengan sholat Witir.'
         ],
-        source: 'HR. Bukhari & Muslim'
+        source: 'HR. Bukhari no. 37 & Muslim no. 759; HR. Abu Dawud no. 1375 & Tirmidzi no. 806'
     },
     'sunnah_eid_fitri': {
         id: 'sunnah_eid_fitri',
@@ -296,7 +295,7 @@ export const SUNNAH_PRAYER_CONTENTS: Record<string, MissionContent> = {
             'Dilakukan 2 rakaat dengan 7 takbir (rakaat 1) dan 5 takbir (rakaat 2).',
             'Disunnahkan makan sebelum berangkat sholat.'
         ],
-        source: 'HR. Bukhari & Muslim'
+        source: 'HR. Abu Dawud no. 1149 & Tirmidzi no. 536 (takbir); HR. Bukhari no. 953 (makan sebelum Idul Fitri)'
     },
     'sunnah_eid_adha': {
         id: 'sunnah_eid_adha',
@@ -319,7 +318,7 @@ export const SUNNAH_PRAYER_CONTENTS: Record<string, MissionContent> = {
             'Tata cara sama dengan Idul Fitri (7 & 5 takbir).',
             'Disunnahkan tidak makan hingga selesai sholat.'
         ],
-        source: 'HR. Bukhari & Muslim'
+        source: 'HR. Abu Dawud no. 1149 & Tirmidzi no. 536 (takbir); HR. Tirmidzi no. 542 (tidak makan sebelum sholat Idul Adha)'
     },
     'sunnah_gerhana': {
         id: 'sunnah_gerhana',
@@ -341,7 +340,7 @@ export const SUNNAH_PRAYER_CONTENTS: Record<string, MissionContent> = {
             'Waktu: Selama proses gerhana berlangsung.',
             'Terdiri dari 2 rakaat, setiap rakaat memiliki 2 kali berdiri (baca Al-Fatihah & surah) dan 2 kali ruku\'.'
         ],
-        source: 'HR. Bukhari & Muslim'
+        source: 'HR. Bukhari no. 1044 & Muslim no. 901'
     },
     'sunnah_istisqa': {
         id: 'sunnah_istisqa',
@@ -363,6 +362,6 @@ export const SUNNAH_PRAYER_CONTENTS: Record<string, MissionContent> = {
             'Waktu: Biasanya dilakukan di siang hari di lapangan terbuka.',
             'Dilakukan 2 rakaat diikuti dengan khutbah dan doa membalikkan selendang/baju.'
         ],
-        source: 'HR. Bukhari & Muslim'
+        source: 'HR. Bukhari no. 1012 & Muslim no. 894'
     }
 };

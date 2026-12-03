@@ -102,7 +102,7 @@ export const missionsEN = {
     mission_fajr_prayer_qunut_title: "Qunut Supplication",
     mission_fajr_prayer_qunut_translation: "O Allah, guide me among those You have guided, grant me health among those You have granted health, take me into Your care among those You have taken into Your care, bless for me in what You have given, and protect me from the evil of what You have decreed. For indeed, You decree and none can decree over You. Indeed, he whom You ally with is never humiliated, and he whom You take as an enemy is never honored. Blessed are You, our Lord, and Exalted. To You belongs all praise for what You have decreed. I seek Your forgiveness and turn to You in repentance. And may peace and blessings of Allah be upon our master Muhammad, the unlettered Prophet, and upon his family and companions.",
     mission_fajr_prayer_qunut_note: "Sunnah Mu'akkadah (Shafi'i)",
-    mission_fajr_prayer_source: "Kitab Shahih Muslim - Bab Fadhil Shalat al-Fajr",
+    mission_fajr_prayer_source: "HR. Muslim no. 656 & 657, Bukhari no. 645; Qunut supplication: HR. Abu Dawud no. 1425 & Tirmidzi no. 464",
 
     mission_dhuhr_prayer_title: "Dhuhr Prayer",
     mission_dhuhr_prayer_desc: "Perform Dhuhr prayer on time",
@@ -125,7 +125,7 @@ export const missionsEN = {
     mission_dhuhr_prayer_niat_munfarid_translation: "I intend to perform 4 rakaat of the obligatory Dhuhr prayer facing the Qiblah, for the sake of Allah the Almighty.",
     mission_dhuhr_prayer_niat_makmum_title: "Dhuhr Intention (Congregation / Makmum)",
     mission_dhuhr_prayer_niat_makmum_translation: "I intend to perform 4 rakaat of the obligatory Dhuhr prayer facing the Qiblah as a follower, for the sake of Allah the Almighty.",
-    mission_dhuhr_prayer_source: "Kitab Shahih Bukhari - Bab Waktu ad-Dhuhr",
+    mission_dhuhr_prayer_source: "HR. Tirmidzi no. 478 & 428, Bukhari no. 645",
 
     mission_asr_prayer_title: "Asr Prayer",
     mission_asr_prayer_desc: "Perform Asr prayer on time",
@@ -144,7 +144,7 @@ export const missionsEN = {
     mission_asr_prayer_niat_munfarid_translation: "I intend to perform 4 rakaat of the obligatory Asr prayer facing the Qiblah, for the sake of Allah the Almighty.",
     mission_asr_prayer_niat_makmum_title: "Asr Intention (Congregation / Makmum)",
     mission_asr_prayer_niat_makmum_translation: "I intend to perform 4 rakaat of the obligatory Asr prayer facing the Qiblah as a follower, for the sake of Allah the Almighty.",
-    mission_asr_prayer_source: "Kitab Shahih Bukhari - Bab Fadhil Shalat al-Asr",
+    mission_asr_prayer_source: "HR. Bukhari No. 574 & Muslim No. 635 (al-Bardayn); HR. Muslim No. 830 (double reward)",
 
     mission_maghrib_prayer_title: "Maghrib Prayer",
     mission_maghrib_prayer_desc: "Perform Maghrib prayer on time",
@@ -163,7 +163,7 @@ export const missionsEN = {
     mission_maghrib_prayer_niat_munfarid_translation: "I intend to perform 3 rakaat of the obligatory Maghrib prayer facing the Qiblah, for the sake of Allah the Almighty.",
     mission_maghrib_prayer_niat_makmum_title: "Maghrib Intention (Congregation / Makmum)",
     mission_maghrib_prayer_niat_makmum_translation: "I intend to perform 3 rakaat of the obligatory Maghrib prayer facing the Qiblah as a follower, for the sake of Allah the Almighty.",
-    mission_maghrib_prayer_source: "Kitab Shahih Muslim - Bab Waktu al-Maghrib",
+    mission_maghrib_prayer_source: "HR. Abu Dawud no. 521 & Tirmidzi no. 212",
 
     mission_isha_prayer_title: "Isha Prayer",
     mission_isha_prayer_desc: "Perform Isha prayer on time",
@@ -182,7 +182,7 @@ export const missionsEN = {
     mission_isha_prayer_niat_munfarid_translation: "I intend to perform 4 rakaat of the obligatory Isha prayer facing the Qiblah, for the sake of Allah the Almighty.",
     mission_isha_prayer_niat_makmum_title: "Isha Intention (Congregation / Makmum)",
     mission_isha_prayer_niat_makmum_translation: "I intend to perform 4 rakaat of the obligatory Isha prayer facing the Qiblah as a follower, for the sake of Allah the Almighty.",
-    mission_isha_prayer_source: "Kitab Shahih Muslim - Bab Fadhil Shalat al-Isha",
+    mission_isha_prayer_source: "HR. Muslim no. 656; HR. Abu Dawud no. 561 & Tirmidzi no. 223",
 
     mission_friday_prayer_title: "Friday Prayer",
     mission_friday_prayer_desc: "Perform Friday prayer (Friday only)",
@@ -208,7 +208,7 @@ export const missionsEN = {
 
     mission_sunnah_qobliyah_dhuhr_title: "Qobliyah Dhuhr",
     mission_sunnah_qobliyah_dhuhr_desc: "Sunnah prayer before Dhuhr (After Dhuhr Adhan)",
-    mission_sunnah_qobliyah_dhuhr_dalil: "HR. Tirmidzi no. 417",
+    mission_sunnah_qobliyah_dhuhr_dalil: "HR. Tirmidzi no. 478",
     mission_sunnah_qobliyah_dhuhr_intro: "Opening the gates of heaven during the day with the Sunnah prayer before Dhuhr.",
     mission_sunnah_qobliyah_dhuhr_fadhilah: [
         "The gates of heaven are opened at this hour",
@@ -221,7 +221,7 @@ export const missionsEN = {
     ],
     mission_sunnah_qobliyah_dhuhr_niat_munfarid_title: "Qobliyah Dhuhr Intention",
     mission_sunnah_qobliyah_dhuhr_niat_munfarid_translation: "I intend to perform 2 rakaat of Sunnah prayer before Dhuhr, facing the Qiblah, for Allah the Almighty.",
-    mission_sunnah_qobliyah_dhuhr_source: "HR. Tirmidzi & Abu Dawud",
+    mission_sunnah_qobliyah_dhuhr_source: "HR. Tirmidzi no. 478 & Abu Dawud no. 1269",
 
     mission_sunnah_ba_diyah_dhuhr_title: "Ba'diyah Dhuhr",
     mission_sunnah_ba_diyah_dhuhr_desc: "Sunnah prayer after Dhuhr (After Dhuhr prayer)",
@@ -237,7 +237,7 @@ export const missionsEN = {
     ],
     mission_sunnah_ba_diyah_dhuhr_niat_munfarid_title: "Ba'diyah Dhuhr Intention",
     mission_sunnah_ba_diyah_dhuhr_niat_munfarid_translation: "I intend to perform 2 rakaat of Sunnah prayer after Dhuhr, facing the Qiblah, for Allah the Almighty.",
-    mission_sunnah_ba_diyah_dhuhr_source: "HR. Bukhari & Muslim",
+    mission_sunnah_ba_diyah_dhuhr_source: "HR. Bukhari no. 937 & Muslim no. 729; HR. Abu Dawud no. 1269 & Tirmidzi no. 428 (virtue of 4 rakaat)",
 
     mission_sunnah_ba_diyah_maghrib_title: "Ba'diyah Maghrib",
     mission_sunnah_ba_diyah_maghrib_desc: "Sunnah prayer after Maghrib (After Maghrib prayer)",
@@ -253,7 +253,7 @@ export const missionsEN = {
     ],
     mission_sunnah_ba_diyah_maghrib_niat_munfarid_title: "Ba'diyah Maghrib Intention",
     mission_sunnah_ba_diyah_maghrib_niat_munfarid_translation: "I intend to perform 2 rakaat of Sunnah prayer after Maghrib, facing the Qiblah, for Allah the Almighty.",
-    mission_sunnah_ba_diyah_maghrib_source: "HR. Bukhari & Muslim",
+    mission_sunnah_ba_diyah_maghrib_source: "HR. Bukhari no. 937 & Muslim no. 729; completing the obligatory prayer: HR. Abu Dawud no. 864 & Tirmidzi no. 413",
 
     mission_sunnah_ba_diyah_isha_title: "Ba'diyah Isha",
     mission_sunnah_ba_diyah_isha_desc: "Sunnah prayer after Isha (After Isha prayer)",
@@ -269,7 +269,7 @@ export const missionsEN = {
     ],
     mission_sunnah_ba_diyah_isha_niat_munfarid_title: "Ba'diyah Isha Intention",
     mission_sunnah_ba_diyah_isha_niat_munfarid_translation: "I intend to perform 2 rakaat of Sunnah prayer after Isha, facing the Qiblah, for Allah the Almighty.",
-    mission_sunnah_ba_diyah_isha_source: "HR. Bukhari & Muslim",
+    mission_sunnah_ba_diyah_isha_source: "HR. Bukhari no. 937 & Muslim no. 729; completing the obligatory prayer: HR. Abu Dawud no. 864 & Tirmidzi no. 413",
 
     mission_sunnah_dhuha_title: "Dhuha Prayer",
     mission_sunnah_dhuha_desc: "Perform Dhuha prayer (06:00-11:00)",
@@ -278,7 +278,6 @@ export const missionsEN = {
     mission_sunnah_dhuha_fadhilah: [
         "Charity for 360 joints in the human body",
         "Opens doors of sustenance and daytime blessings",
-        "A palace built in Paradise for performing 12 rakaat",
         "Brings peace of heart and radiant posture"
     ],
     mission_sunnah_dhuha_guides: [
@@ -288,7 +287,7 @@ export const missionsEN = {
     ],
     mission_sunnah_dhuha_niat_munfarid_title: "Dhuha Intention",
     mission_sunnah_dhuha_niat_munfarid_translation: "I intend to perform 2 rakaat of Sunnah Dhuha prayer, facing the Qiblah, for Allah the Almighty.",
-    mission_sunnah_dhuha_source: "Kitab Shahih Muslim - Bab Shalat ad-Dhuha",
+    mission_sunnah_dhuha_source: "HR. Muslim No. 720",
 
     mission_sunnah_witir_title: "Witr Prayer",
     mission_sunnah_witir_desc: "Odd-numbered night prayer (After Isha until Fajr)",
@@ -306,7 +305,7 @@ export const missionsEN = {
     ],
     mission_sunnah_witir_niat_munfarid_title: "Witr Intention (1 Rakaat)",
     mission_sunnah_witir_niat_munfarid_translation: "I intend to perform 1 rakaat of Sunnah Witr prayer, facing the Qiblah, for Allah the Almighty.",
-    mission_sunnah_witir_source: "HR. Bukhari & Muslim",
+    mission_sunnah_witir_source: "HR. Bukhari no. 6410 & Muslim no. 2677",
 
     mission_sunnah_tahajjud_title: "Tahajjud Prayer",
     mission_sunnah_tahajjud_desc: "Night prayer in the last third of the night (02:00-04:00)",
@@ -316,7 +315,7 @@ export const missionsEN = {
         "Elevated to a praised status (Maqaman Mahmuda)",
         "Passage into Paradise with peace",
         "The closest a servant gets to their Lord",
-        "Cleanses spiritual and physical ailments"
+        "Cleanses spiritual ailments"
     ],
     mission_sunnah_tahajjud_guides: [
         "Time: After Isha prayer until before Fajr (sleep required beforehand).",
@@ -325,7 +324,7 @@ export const missionsEN = {
     ],
     mission_sunnah_tahajjud_niat_munfarid_title: "Tahajjud Intention",
     mission_sunnah_tahajjud_niat_munfarid_translation: "I intend to perform 2 rakaat of Sunnah Tahajjud prayer, facing the Qiblah, for Allah the Almighty.",
-    mission_sunnah_tahajjud_source: "QS. Al-Isra: 79, HR. Tirmidzi",
+    mission_sunnah_tahajjud_source: "QS. Al-Isra: 79, HR. Tirmidzi no. 2485 & 3579",
 
     mission_sunnah_istikharah_title: "Istikharah Prayer",
     mission_sunnah_istikharah_desc: "Prayer for guidance in making choices (Anytime outside prohibited hours)",
@@ -343,14 +342,14 @@ export const missionsEN = {
     ],
     mission_sunnah_istikharah_niat_munfarid_title: "Istikharah Intention",
     mission_sunnah_istikharah_niat_munfarid_translation: "I intend to perform 2 rakaat of Sunnah Istikharah prayer, facing the Qiblah, for Allah the Almighty.",
-    mission_sunnah_istikharah_source: "HR. Bukhari",
+    mission_sunnah_istikharah_source: "HR. Bukhari no. 1166",
 
     mission_sunnah_hajat_title: "Hajat Prayer",
     mission_sunnah_hajat_desc: "Prayer when having a specific need or wish (Best in last 1/3 of night)",
-    mission_sunnah_hajat_dalil: "HR. Tirmidzi no. 479",
+    mission_sunnah_hajat_dalil: "QS. Al-Baqarah: 45",
     mission_sunnah_hajat_intro: "Prayer when you have a specific need or request from Allah SWT.",
     mission_sunnah_hajat_fadhilah: [
-        "Allah fulfills the servant's genuine needs",
+        "Seeking Allah's help through patience and prayer (QS. Al-Baqarah: 45)",
         "Total reliance and devotion during times of need",
         "Drawing closer during difficulty"
     ],
@@ -360,7 +359,7 @@ export const missionsEN = {
     ],
     mission_sunnah_hajat_niat_munfarid_title: "Hajat Intention",
     mission_sunnah_hajat_niat_munfarid_translation: "I intend to perform 2 rakaat of Sunnah Hajat prayer, facing the Qiblah, for Allah the Almighty.",
-    mission_sunnah_hajat_source: "HR. Tirmidzi & Ibnu Majah",
+    mission_sunnah_hajat_source: "QS. Al-Baqarah: 45",
 
     mission_sunnah_taubat_title: "Taubat Prayer",
     mission_sunnah_taubat_desc: "Prayer for seeking forgiveness for sins (Anytime outside prohibited hours)",
@@ -377,7 +376,7 @@ export const missionsEN = {
     ],
     mission_sunnah_taubat_niat_munfarid_title: "Taubat Intention",
     mission_sunnah_taubat_niat_munfarid_translation: "I intend to perform 2 rakaat of Sunnah Taubat prayer, facing the Qiblah, for Allah the Almighty.",
-    mission_sunnah_taubat_source: "HR. Abu Daud & Tirmidzi",
+    mission_sunnah_taubat_source: "HR. Abu Dawud no. 1521 & Tirmidzi no. 406",
 
     mission_sunnah_tarawih_title: "Tarawih Prayer",
     mission_sunnah_tarawih_desc: "Night prayer during Ramadan (After Isha until Fajr)",
@@ -395,7 +394,7 @@ export const missionsEN = {
     ],
     mission_sunnah_tarawih_niat_munfarid_title: "Tarawih Intention",
     mission_sunnah_tarawih_niat_munfarid_translation: "I intend to perform 2 rakaat of Sunnah Tarawih prayer, facing the Qiblah, for Allah the Almighty.",
-    mission_sunnah_tarawih_source: "HR. Bukhari & Muslim",
+    mission_sunnah_tarawih_source: "HR. Bukhari no. 37 & Muslim no. 759; HR. Abu Dawud no. 1375 & Tirmidzi no. 806",
 
     mission_sunnah_eid_fitri_title: "Eid Al-Fitr Prayer",
     mission_sunnah_eid_fitri_desc: "Festive morning prayer on 1st Shawwal (06:30-08:00)",
@@ -413,7 +412,7 @@ export const missionsEN = {
     ],
     mission_sunnah_eid_fitri_niat_munfarid_title: "Eid Al-Fitr Intention",
     mission_sunnah_eid_fitri_niat_munfarid_translation: "I intend to perform 2 rakaat of Sunnah Eid Al-Fitr prayer, facing the Qiblah, for Allah the Almighty.",
-    mission_sunnah_eid_fitri_source: "HR. Bukhari & Muslim",
+    mission_sunnah_eid_fitri_source: "HR. Abu Dawud no. 1149 & Tirmidzi no. 536 (takbirs); HR. Bukhari no. 953 (eating before Eid al-Fitr)",
 
     mission_sunnah_eid_adha_title: "Eid Al-Adha Prayer",
     mission_sunnah_eid_adha_desc: "Festive morning prayer on 10th Dhu al-Hijjah (06:30-08:00)",
@@ -431,7 +430,7 @@ export const missionsEN = {
     ],
     mission_sunnah_eid_adha_niat_munfarid_title: "Eid Al-Adha Intention",
     mission_sunnah_eid_adha_niat_munfarid_translation: "I intend to perform 2 rakaat of Sunnah Eid Al-Adha prayer, facing the Qiblah, for Allah the Almighty.",
-    mission_sunnah_eid_adha_source: "HR. Bukhari & Muslim",
+    mission_sunnah_eid_adha_source: "HR. Abu Dawud no. 1149 & Tirmidzi no. 536 (takbirs); HR. Tirmidzi no. 542 (not eating before the Eid al-Adha prayer)",
 
     mission_sunnah_gerhana_title: "Eclipse Prayer",
     mission_sunnah_gerhana_desc: "Sunnah prayer during solar or lunar eclipse (During eclipse duration)",
@@ -448,7 +447,7 @@ export const missionsEN = {
     ],
     mission_sunnah_gerhana_niat_munfarid_title: "Eclipse Prayer Intention",
     mission_sunnah_gerhana_niat_munfarid_translation: "I intend to perform 2 rakaat of Sunnah Eclipse prayer, facing the Qiblah, for Allah the Almighty.",
-    mission_sunnah_gerhana_source: "HR. Bukhari & Muslim",
+    mission_sunnah_gerhana_source: "HR. Bukhari no. 1044 & Muslim no. 901",
 
     mission_sunnah_istisqa_title: "Istisqa Prayer",
     mission_sunnah_istisqa_desc: "Prayer for rain during severe drought (Daytime in open field)",
@@ -465,19 +464,19 @@ export const missionsEN = {
     ],
     mission_sunnah_istisqa_niat_munfarid_title: "Istisqa Prayer Intention",
     mission_sunnah_istisqa_niat_munfarid_translation: "I intend to perform 2 rakaat of Sunnah Istisqa prayer, facing the Qiblah, for Allah the Almighty.",
-    mission_sunnah_istisqa_source: "HR. Bukhari & Muslim",
+    mission_sunnah_istisqa_source: "HR. Bukhari no. 1012 & Muslim no. 894",
 
     // Dhikr Missions (Cards & Detail Content)
     mission_tasbih_99_title: "Tasbih 99x",
     mission_tasbih_99_desc: "Recite 99x Tasbih, Tahmid, & Takbir after prayer",
-    mission_tasbih_99_dalil: "HR. Abu Dawud no. 5074",
+    mission_tasbih_99_dalil: "HR. Bukhari no. 843, Muslim no. 595",
     mission_tasbih_99_intro: "Tasbih 99x is a post-prayer dhikr consisting of 33x Subhanallah, 33x Alhamdulillah, and 33x Allahu Akbar. Light on the tongue, heavy on the scales of reward.",
     mission_tasbih_99_fadhilah: [
         "Forgiveness of sins even if as abundant as the foam of the sea",
         "Trees planted in Paradise for the reciter",
         "Calms the heart and mind"
     ],
-    mission_tasbih_99_source: "HR. Muslim no. 597",
+    mission_tasbih_99_source: "HR. Muslim no. 597; HR. Tirmidzi no. 3462 (trees of Paradise; graded hasan by Al-Albani, da'if by Darussalam)",
     mission_tasbih_99_reading_0_title: "Subhanallah (Tasbih)",
     mission_tasbih_99_reading_0_translation: "Glory be to Allah",
     mission_tasbih_99_reading_0_note: "33x",
@@ -590,7 +589,7 @@ export const missionsEN = {
         "Gains intercession (Syafa'at) on the Day of Judgment",
         "Answered supplications and relief of grief"
     ],
-    mission_salawat_100x_source: "HR. Muslim",
+    mission_salawat_100x_source: "HR. Muslim no. 408; HR. Tirmidzi no. 484; HR. Tirmidzi no. 2457 (graded hasan by Al-Albani, da'if by Darussalam)",
     mission_salawat_100x_reading_0_title: "Salawat Nabi",
     mission_salawat_100x_reading_0_translation: "O Allah, send blessings upon Muhammad and the family of Muhammad",
     mission_salawat_100x_reading_0_note: "100x",
@@ -610,7 +609,7 @@ export const missionsEN = {
     mission_sunnah_fasting_niat_munfarid_translation: "I intend to fast on Monday for the sake of Allah the Almighty.",
     mission_sunnah_fasting_niat_makmum_title: "Thursday Fasting Intention",
     mission_sunnah_fasting_niat_makmum_translation: "I intend to fast on Thursday for the sake of Allah the Almighty.",
-    mission_sunnah_fasting_source: "HR. Tirmidzi & Muslim",
+    mission_sunnah_fasting_source: "HR. Bukhari no. 1896, 1904, 2840 & Muslim no. 1152, 1151, 1153; HR. Tirmidzi no. 747; HR. Tirmidzi no. 3598 (graded hasan by Darussalam, da'if by Al-Albani)",
 
     mission_makeup_fasting_tracker_title: "Makeup Fasting Tracker",
     mission_makeup_fasting_tracker_desc: "Track and fulfill missed Ramadan fasts",
@@ -640,7 +639,7 @@ export const missionsEN = {
     ],
     mission_puasa_syaban_niat_munfarid_title: "Sha'ban Fasting Intention",
     mission_puasa_syaban_niat_munfarid_translation: "I intend to perform voluntary fasting in Sha'ban for the sake of Allah the Almighty.",
-    mission_puasa_syaban_source: "HR. An-Nasa'i no. 2357",
+    mission_puasa_syaban_source: "HR. Bukhari no. 1969 & Muslim no. 1156; HR. An-Nasa'i no. 2357",
 
     mission_quran_10_ayat_title: "Read 10 Quran Verses",
     mission_quran_10_ayat_desc: "Read at least 10 verses of the Quran daily",
@@ -658,7 +657,7 @@ export const missionsEN = {
         "Begin with Ta'awwudh and Basmalah",
         "Recite with Tartil (slow, clear pronunciation)"
     ],
-    mission_quran_10_ayat_source: "HR. Tirmidzi & Bukhari",
+    mission_quran_10_ayat_source: "HR. Tirmidzi no. 2910, Bukhari no. 5027, Muslim no. 804 & 2699",
 
     mission_read_surah_al_mulk_title: "Read Surah Al-Mulk",
     mission_read_surah_al_mulk_desc: "Recite Surah Al-Mulk (67) for protection from grave punishment",
@@ -674,30 +673,30 @@ export const missionsEN = {
         "Recite with tartil and reflect upon Allah's majesty",
         "Can be recited from the Quran mushaf or memory"
     ],
-    mission_read_surah_al_mulk_source: "HR. Tirmidzi no. 2891 & HR. Abu Dawud",
+    mission_read_surah_al_mulk_source: "HR. Tirmidzi no. 2891 & HR. Abu Dawud no. 1400",
 
     mission_read_surah_al_waqiah_title: "Read Surah Al-Waqi'ah",
-    mission_read_surah_al_waqiah_desc: "Recite Surah Al-Waqi'ah (56) for spiritual abundance & relief from hardship",
-    mission_read_surah_al_waqiah_dalil: "HR. Al-Baihaqi no. 2269",
-    mission_read_surah_al_waqiah_intro: "Surah Al-Waqi'ah (The Inevitable Event) is encouraged by scholars to be recited regularly for spiritual sustenance and relief from hardship.",
+    mission_read_surah_al_waqiah_desc: "Recite Surah Al-Waqi'ah (56), a reminder of the Day of Resurrection",
+    mission_read_surah_al_waqiah_dalil: "HR. Tirmidzi no. 3297",
+    mission_read_surah_al_waqiah_intro: "Surah Al-Waqi'ah (The Inevitable Event) depicts the Day of Resurrection and the three groups of people with their recompense. It is one of the surahs that turned Prophet Muhammad SAW's hair grey.",
     mission_read_surah_al_waqiah_fadhilah: [
-        "Shields the reciter from poverty and economic hardship",
         "Reminds of the Day of Resurrection and the rewards of the righteous",
-        "Brings peace of heart and spiritual abundance"
+        "One of the surahs that turned Prophet Muhammad SAW's hair grey, for the weight of its warning",
+        "Brings peace of heart"
     ],
     mission_read_surah_al_waqiah_guides: [
         "Best recited during the evening (after Maghrib or Isha)",
         "Pay attention to proper tajweed and pauses",
         "Combine with active seeking of lawful (halal) sustenance"
     ],
-    mission_read_surah_al_waqiah_source: "HR. Ibn Asakir & Shu'ab al-Iman",
+    mission_read_surah_al_waqiah_source: "HR. Tirmidzi no. 3297",
 
     mission_read_surah_ar_rahman_title: "Read Surah Ar-Rahman",
     mission_read_surah_ar_rahman_desc: "Recite Surah Ar-Rahman (55) reflecting on Allah's endless favors",
-    mission_read_surah_ar_rahman_dalil: "HR. Al-Baihaqi no. 2252",
-    mission_read_surah_ar_rahman_intro: "Surah Ar-Rahman (The Most Merciful) is known as the Bride of the Quran (Arus al-Quran), emphasizing Allah's vast mercy and blessings.",
+    mission_read_surah_ar_rahman_dalil: "HR. Tirmidzi no. 3291",
+    mission_read_surah_ar_rahman_intro: "Surah Ar-Rahman (The Most Merciful) emphasizes Allah's vast mercy and blessings. Prophet Muhammad SAW once recited it to his companions from beginning to end.",
     mission_read_surah_ar_rahman_fadhilah: [
-        "Honored as the Bride of the Quran (Arus al-Quran)",
+        "The jinn answered each 'Which of your Lord's favours will you deny?' with praise of Allah (HR. Tirmidzi no. 3291)",
         "Fosters deep gratitude for the Creator's bountiful blessings",
         "Purifies the heart from pride and ungratefulness"
     ],
@@ -706,39 +705,37 @@ export const missionsEN = {
         "Reflect deeply upon each repeated verse of divine favor",
         "Appreciate the sublime beauty and guidance of the Quran"
     ],
-    mission_read_surah_ar_rahman_source: "HR. Al-Baihaqi & HR. Tirmidzi",
+    mission_read_surah_ar_rahman_source: "HR. Tirmidzi no. 3291",
 
     mission_read_surah_al_kahf_title: "Read Surah Al-Kahf",
     mission_read_surah_al_kahf_desc: "Recite Surah Al-Kahf (18) for light between two Fridays",
-    mission_read_surah_al_kahf_dalil: "HR. Al-Hakim no. 3392",
+    mission_read_surah_al_kahf_dalil: "HR. Al-Hakim no. 3392 & HR. Al-Baihaqi no. 6209",
     mission_read_surah_al_kahf_intro: "Reciting Surah Al-Kahf on Friday eve or Friday illuminates light for the reciter from one Friday to the next and protects against the trials of Dajjal.",
     mission_read_surah_al_kahf_fadhilah: [
         "Illuminated by light between two Fridays",
-        "Main protection from the trials of the end times (Dajjal)",
-        "Forgives small sins committed between the two Fridays"
+        "Main protection from the trials of the end times (Dajjal)"
     ],
     mission_read_surah_al_kahf_guides: [
         "Time window starts Thursday evening (after Maghrib) until Friday sunset",
         "Can be read in portions if unable to finish in one sitting",
         "Recommended to memorize the first or last 10 verses"
     ],
-    mission_read_surah_al_kahf_source: "HR. Al-Hakim & Al-Baihaqi",
+    mission_read_surah_al_kahf_source: "HR. Al-Hakim no. 3392 & Al-Baihaqi no. 6209 (light; sahih per al-Albani, some scholars hold the stronger version mawquf on Abu Sa'id); HR. Muslim no. 809 (Dajjal)",
 
     mission_read_surah_yasin_title: "Read Surah Yasin",
-    mission_read_surah_yasin_desc: "Recite Surah Yasin (36) the heart of the Quran",
-    mission_read_surah_yasin_dalil: "HR. Tirmidzi no. 2887",
-    mission_read_surah_yasin_intro: "Surah Yasin is described as the heart of the Quran (Qalb al-Quran). Reciting it brings blessings, ease of affairs, and forgiveness.",
+    mission_read_surah_yasin_desc: "Recite Surah Yasin (36) and reflect on its meaning",
+    mission_read_surah_yasin_dalil: "HR. Tirmidzi no. 2910",
+    mission_read_surah_yasin_intro: "Surah Yasin invites reflection on the message of the messengers, the Resurrection, and the signs of Allah's power. Every letter of the Quran recited earns reward.",
     mission_read_surah_yasin_fadhilah: [
-        "Described as the Heart of the Quran (Qalb al-Quran)",
-        "Facilitates ease in good affairs and intentions",
-        "Multiplies reward for the reciter in the sight of Allah"
+        "Ten good deeds for every letter of the Quran recited (HR. Tirmidzi no. 2910)",
+        "Reminds of the Resurrection and the signs of Allah's power"
     ],
     mission_read_surah_yasin_guides: [
         "Recommended after Fajr morning or during the night",
         "Recite with humility and slow contemplation",
         "Conclude with sincere supplication for good in this life and the next"
     ],
-    mission_read_surah_yasin_source: "Kitab Sunan At-Tirmidzi & Sunan Ad-Darimi",
+    mission_read_surah_yasin_source: "HR. Tirmidzi no. 2910",
 
     mission_set_khatam_target_title: "Quran Recitation",
     mission_set_khatam_target_desc: "Read at least 1 page toward Quran Khatam",
@@ -754,7 +751,7 @@ export const missionsEN = {
         "Set a fixed daily routine (e.g., 2 pages after each obligatory prayer)",
         "Use the tracker to mark your latest page progress"
     ],
-    mission_set_khatam_target_source: "HR. Tirmidzi & Muslim",
+    mission_set_khatam_target_source: "HR. Tirmidzi no. 2910; HR. Abu Dawud no. 1453 (parents' crown; da'if per Al-Albani)",
 
     mission_syaban_quran_title: "Month of Quran Reciters",
     mission_syaban_quran_desc: "Increase Quran tilawah during Sha'ban (Shahrul Qurra)",
@@ -791,6 +788,7 @@ export const missionsEN = {
     mission_seek_forgiveness_desc: "Apologize to parents & friends",
     mission_mid_syaban_night_title: "Mid-Sha'ban Night",
     mission_mid_syaban_night_desc: "Increase prayers & worship in mid-Sha'ban",
+    mission_mid_syaban_night_dalil: "HR. Ibn Majah no. 1390 (weak chain; graded hasan by Al-Albani)",
     intention_suggestions: [
         "Focus on assignments without complaining",
         "Stay positive even when I'm tired",

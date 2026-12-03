@@ -244,7 +244,7 @@ export const SYABAN_MISSIONS: Mission[] = [
         validationType: 'manual',
         phase: 'ramadhan_prep',
         gender: null,
-        dalil: 'HR. Ibnu Majah no. 1390',
+        dalil: 'HR. Ibnu Majah no. 1390 (sanad dha\'if; dihasankan Al-Albani)',
         hadithId: 'hadith_nisfu_syaban'
     }
 ];
