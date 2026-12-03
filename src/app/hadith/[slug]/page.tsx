@@ -22,7 +22,7 @@ import { AnswerPageShell, AnswerSection, arabicText } from "@/components/answer/
 import { HADITH_PAGES, getHadithPage } from "@/data/answer-pages";
 import { hadeethEncUrl } from "@/data/history/chapters";
 import type { HadithItem } from "@/data/hadiths/types";
-import { formatHadithSource, hadithSourceLinks } from "@/lib/hadith/format";
+import { formatHadithGrade, formatHadithSource, hadithSourceLinks } from "@/lib/hadith/format";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -33,7 +33,7 @@ export function generateStaticParams() {
 
 function describe(item: HadithItem): string {
     const meaning = item.translation.length > 120 ? `${item.translation.slice(0, 117).trimEnd()}...` : item.translation;
-    return `Hadits ${item.title} (${formatHadithSource(item)}, ${item.authenticity}): "${meaning}"`;
+    return `Hadits ${item.title} (${formatHadithSource(item)}, ${formatHadithGrade(item)}): "${meaning}"`;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -60,7 +60,7 @@ export default async function HadithAnswerPage({ params }: { params: Promise<{ s
             path={`/hadith/${slug}`}
             title={item.title}
             description={describe(item)}
-            eyebrow={<>{formatHadithSource(item)} · {item.authenticity}{item.narrator && ` · Diriwayatkan oleh ${item.narrator}`}</>}
+            eyebrow={<>{formatHadithSource(item)} · {formatHadithGrade(item)}{item.narrator && ` · Diriwayatkan oleh ${item.narrator}`}</>}
             related={related}
             relatedTitle="Hadits lainnya"
         >
@@ -87,7 +87,7 @@ export default async function HadithAnswerPage({ params }: { params: Promise<{ s
             )}
             <AnswerSection title="Sumber">
                 <p>
-                    {formatHadithSource(item)}, derajat {item.authenticity}
+                    {formatHadithSource(item)}, derajat {formatHadithGrade(item)}
                     {item.bookName && `, ${item.bookName}`}
                     {item.chapterName && `, ${item.chapterName}`}.
                 </p>

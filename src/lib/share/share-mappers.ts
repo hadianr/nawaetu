@@ -7,7 +7,7 @@
 
 import { ShareableCardData } from "./story-card-renderer";
 import { sanitizePlainText } from "@/lib/sanitize";
-import { formatHadithSource } from "@/lib/hadith/format";
+import { formatHadithGrade, formatHadithSource } from "@/lib/hadith/format";
 
 export interface HadithLike {
     id: string;
@@ -22,6 +22,7 @@ export interface HadithLike {
     explanation?: string;
     explanationEn?: string;
     authenticity: string;
+    gradeDisputed?: boolean;
     secondCollection?: string;
 }
 
@@ -61,7 +62,7 @@ export function mapHadithToShareData(item: HadithLike, locale: string = "id"): S
         latin: item.latin,
         translation: isEn && item.translationEn ? item.translationEn : item.translation,
         explanation: isEn && item.explanationEn ? item.explanationEn : item.explanation,
-        sourceText: `${formatHadithSource(item)} (${item.authenticity})`,
+        sourceText: `${formatHadithSource(item)} (${formatHadithGrade(item, locale)})`,
     };
 }
 

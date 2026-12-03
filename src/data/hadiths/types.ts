@@ -71,6 +71,8 @@ export interface HadithItem {
     chapterName?: string;          // Bab title
     narrator?: string;             // e.g., "Abu Hurairah RA"
     authenticity: HadithAuthenticity;
+    /** Scholars differ on the grade; the explanation's grading note names each grader so readers can follow their own. */
+    gradeDisputed?: boolean;
     category: string;              // Character, Worship, Faith, Social, Knowledge, Lifestyle, Ramadhan
     title: string;
     titleEn?: string;

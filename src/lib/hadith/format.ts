@@ -20,6 +20,7 @@ export interface HadithSourceLike {
     collection: string;
     hadithNumber: string | number;
     authenticity: string;
+    gradeDisputed?: boolean;
     /** Book of the number after " / ". Muttafaq 'alaih entries filed under Bukhari need none: it is Muslim. */
     secondCollection?: string;
 }
@@ -37,6 +38,12 @@ export function formatHadithSource(item: HadithSourceLike, locale: string = "id"
         return `${prefix}${item.collection} No. ${parts[0]} & ${second} No. ${parts[1]}`;
     }
     return `${prefix}${item.collection} No. ${item.hadithNumber}`;
+}
+
+/** "Hasan", or "Hasan · diperselisihkan" when scholars differ, so no single grader's verdict reads as settled. */
+export function formatHadithGrade(item: Pick<HadithSourceLike, "authenticity" | "gradeDisputed">, locale: string = "id"): string {
+    if (!item.gradeDisputed) return item.authenticity;
+    return `${item.authenticity} · ${locale === "en" ? "disputed" : "diperselisihkan"}`;
 }
 
 // Ahmad and Abu Ya'la link to hadithunlocked.com: sunnah.com carries only part of Musnad Ahmad.

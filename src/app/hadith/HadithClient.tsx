@@ -8,7 +8,7 @@
  */
 
 import { useState, useMemo, useEffect, useCallback, Suspense, memo } from "react";
-import { formatHadithSource, hadithSourceLinks } from "@/lib/hadith/format";
+import { formatHadithGrade, formatHadithSource, hadithSourceLinks } from "@/lib/hadith/format";
 import TargetIdReader from "@/components/TargetIdReader";
 import dynamic from "next/dynamic";
 import { BookOpen, Quote, Copy, Check, ChevronDown, ChevronUp, ShieldCheck, User, Share2, ChevronDown as MoreIcon, Lightbulb } from "@/components/ui/icons";
@@ -76,7 +76,7 @@ const HadithCard = memo(function HadithCard({
         const credit = item.hadeethEncId ? `\n${(t.hadithTranslationCredit || "Teks & terjemahan: HadeethEnc.com")} (${hadeethEncUrl(item.hadeethEncId, locale)})` : "";
         const links = hadithSourceLinks(item).map((link) => link.url).join(" · ");
         const check = links ? `\n${t.hadithCheckSource || "Cek sumber"}: ${links}` : "";
-        const text = `${title}\n\n${item.arabic}${item.latin ? `\n${item.latin}` : ""}\n\n"${trans}"\n\n${sourcePrefix}: ${formatHadithSource(item)} (${item.authenticity})${item.narrator ? `\n${narratorPrefix}: ${item.narrator}` : ""}${credit}${check}`;
+        const text = `${title}\n\n${item.arabic}${item.latin ? `\n${item.latin}` : ""}\n\n"${trans}"\n\n${sourcePrefix}: ${formatHadithSource(item)} (${formatHadithGrade(item, locale)})${item.narrator ? `\n${narratorPrefix}: ${item.narrator}` : ""}${credit}${check}`;
         navigator.clipboard.writeText(text);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
@@ -120,7 +120,7 @@ const HadithCard = memo(function HadithCard({
                                     : "bg-[rgb(var(--color-warning))]/10 text-[rgb(var(--color-warning))] border-[rgb(var(--color-warning))]/25"
                         )}>
                             {item.authenticity !== "Da'if" && <ShieldCheck className="w-2.5 h-2.5" />}
-                            {item.authenticity}
+                            {formatHadithGrade(item, locale)}
                         </span>
                     </div>
 

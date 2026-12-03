@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { HADITH_LIBRARY } from "@/data/hadiths";
-import { formatHadithSource, hadithSourceLinks } from "./format";
+import { formatHadithGrade, formatHadithSource, hadithSourceLinks } from "./format";
 
 describe("formatHadithSource", () => {
     it("names both books for a hadith in Bukhari and Muslim", () => {
@@ -39,5 +39,24 @@ describe("hadithSourceLinks", () => {
 
     it("gives every library hadith at least one source to check", () => {
         expect(HADITH_LIBRARY.filter((item) => hadithSourceLinks(item).length === 0).map((item) => item.id)).toEqual([]);
+    });
+});
+
+describe("formatHadithGrade", () => {
+    it("names a disputed grade as disputed instead of settling it", () => {
+        expect(formatHadithGrade({ authenticity: "Hasan" })).toBe("Hasan");
+        expect(formatHadithGrade({ authenticity: "Hasan", gradeDisputed: true })).toBe("Hasan · diperselisihkan");
+        expect(formatHadithGrade({ authenticity: "Sahih", gradeDisputed: true }, "en")).toBe("Sahih · disputed");
+    });
+});
+
+describe("disputed grades", () => {
+    it("name every grader in both languages", () => {
+        const disputed = HADITH_LIBRARY.filter((h) => h.gradeDisputed);
+        expect(disputed.length).toBeGreaterThanOrEqual(8);
+        for (const h of disputed) {
+            expect(h.explanation, h.id).toContain("Catatan derajat:");
+            expect(h.explanationEn, h.id).toContain("Grading note:");
+        }
     });
 });
