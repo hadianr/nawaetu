@@ -23,9 +23,12 @@ export type HadithCollection =
     | "Abu Dawud"
     | "Nasa'i"
     | "Ibn Majah"
-    | "Ahmad";
+    | "Ahmad"
+    | "Bukhari (Al-Adab Al-Mufrad)"
+    | "Abu Ya'la";
 
-export type HadithAuthenticity = "Sahih" | "Hasan" | "Muttafaq 'Alaih";
+/** "Da'if" entries are mildly weak narrations kept with a grading note in their explanation. */
+export type HadithAuthenticity = "Sahih" | "Hasan" | "Muttafaq 'Alaih" | "Da'if";
 
 export type HadithTopic =
     | "emotional-wellbeing"

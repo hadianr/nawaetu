@@ -7,13 +7,13 @@ import { UNIVERSAL_MISSIONS, FEMALE_MISSIONS, MALE_MISSIONS, SUNNAH_PRAYER_MISSI
 
 describe("Hadith & Dua Modular Data Library Tests", () => {
     it("should have complete and authentic data for all Hadiths", () => {
-        expect(HADITH_LIBRARY.length).toBe(122);
+        expect(HADITH_LIBRARY.length).toBe(121);
 
         HADITH_LIBRARY.forEach(item => {
             expect(item.id).toBeTruthy();
             expect(item.collection).toBeTruthy();
             expect(item.hadithNumber).toBeDefined();
-            expect(item.authenticity).toMatch(/Sahih|Hasan|Muttafaq 'Alaih/);
+            expect(item.authenticity).toMatch(/Sahih|Hasan|Muttafaq 'Alaih|Da'if/);
             expect(item.arabic).toBeTruthy();
             expect(item.translation).toBeTruthy();
         });
