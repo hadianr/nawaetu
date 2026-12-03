@@ -29,6 +29,7 @@ const VERIFIED_ELSEWHERE: Record<string, string> = {
     hadith_syukur_nikmat_kecil: "https://hadithunlocked.com/ahmad:18449",
     hadith_patience: "https://hadithunlocked.com/muslim:223",
     hadith_tabayyun_hoax: "https://hadithunlocked.com/abudawud:4992",
+    hadith_civic_jangan_bantu_kezaliman: "https://hadithunlocked.com/ahmad:23260",
 };
 const OK = 0.6;
 const REVIEW = 0.35;
