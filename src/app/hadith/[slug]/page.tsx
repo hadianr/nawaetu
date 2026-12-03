@@ -22,7 +22,7 @@ import { AnswerPageShell, AnswerSection, arabicText } from "@/components/answer/
 import { HADITH_PAGES, getHadithPage } from "@/data/answer-pages";
 import { hadeethEncUrl } from "@/data/history/chapters";
 import type { HadithItem } from "@/data/hadiths/types";
-import { formatHadithSource } from "@/lib/hadith/format";
+import { formatHadithSource, hadithSourceLinks } from "@/lib/hadith/format";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -91,6 +91,24 @@ export default async function HadithAnswerPage({ params }: { params: Promise<{ s
                     {item.bookName && `, ${item.bookName}`}
                     {item.chapterName && `, ${item.chapterName}`}.
                 </p>
+                {hadithSourceLinks(item).length > 0 && (
+                    <p className="text-sm text-[rgb(var(--color-text-muted))]">
+                        Cek sumber:{" "}
+                        {hadithSourceLinks(item).map((link, i) => (
+                            <span key={link.url}>
+                                {i > 0 && " · "}
+                                <a
+                                    href={link.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="underline underline-offset-2 hover:text-[rgb(var(--color-primary-strong))]"
+                                >
+                                    {link.label} ({link.site})
+                                </a>
+                            </span>
+                        ))}
+                    </p>
+                )}
                 {item.hadeethEncId && (
                     <p className="text-sm text-[rgb(var(--color-text-muted))]">
                         <a
