@@ -167,7 +167,7 @@ export const missionsEN = {
 
     mission_isha_prayer_title: "Isha Prayer",
     mission_isha_prayer_desc: "Perform Isha prayer on time",
-    mission_isha_prayer_dalil: "HR. Muslim no. 656",
+    mission_isha_prayer_dalil: "HR. Muslim no. 656 & Bukhari no. 657",
     mission_isha_prayer_intro: "One of the most rewarding prayers, yielding perfect light on the Day of Resurrection.",
     mission_isha_prayer_fadhilah: ["Reward of praying half the night", "Perfect light on the Day of Judgment"],
     mission_isha_prayer_guides: [
@@ -208,7 +208,7 @@ export const missionsEN = {
 
     mission_sunnah_qobliyah_dhuhr_title: "Qobliyah Dhuhr",
     mission_sunnah_qobliyah_dhuhr_desc: "Sunnah prayer before Dhuhr (After Dhuhr Adhan)",
-    mission_sunnah_qobliyah_dhuhr_dalil: "HR. Tirmidzi no. 478",
+    mission_sunnah_qobliyah_dhuhr_dalil: "HR. Tirmidzi no. 478 & Tirmidzi no. 415",
     mission_sunnah_qobliyah_dhuhr_intro: "Opening the gates of heaven during the day with the Sunnah prayer before Dhuhr.",
     mission_sunnah_qobliyah_dhuhr_fadhilah: [
         "The gates of heaven are opened at this hour",
@@ -225,7 +225,7 @@ export const missionsEN = {
 
     mission_sunnah_ba_diyah_dhuhr_title: "Ba'diyah Dhuhr",
     mission_sunnah_ba_diyah_dhuhr_desc: "Sunnah prayer after Dhuhr (After Dhuhr prayer)",
-    mission_sunnah_ba_diyah_dhuhr_dalil: "HR. Tirmidzi no. 427",
+    mission_sunnah_ba_diyah_dhuhr_dalil: "HR. Tirmidzi no. 427 & Tirmidzi no. 415",
     mission_sunnah_ba_diyah_dhuhr_intro: "Concluding daytime worship with the blessing of Sunnah prayer after Dhuhr.",
     mission_sunnah_ba_diyah_dhuhr_fadhilah: [
         "Perfects the reward of the obligatory Dhuhr prayer",
@@ -257,7 +257,7 @@ export const missionsEN = {
 
     mission_sunnah_ba_diyah_isha_title: "Ba'diyah Isha",
     mission_sunnah_ba_diyah_isha_desc: "Sunnah prayer after Isha (After Isha prayer)",
-    mission_sunnah_ba_diyah_isha_dalil: "HR. Muslim no. 729",
+    mission_sunnah_ba_diyah_isha_dalil: "HR. Bukhari no. 1180 & Muslim no. 729",
     mission_sunnah_ba_diyah_isha_intro: "Concluding the daily obligatory prayer sequence with the Sunnah after Isha.",
     mission_sunnah_ba_diyah_isha_fadhilah: [
         "Great reward as a nighttime conclusion",
@@ -328,7 +328,7 @@ export const missionsEN = {
 
     mission_sunnah_istikharah_title: "Istikharah Prayer",
     mission_sunnah_istikharah_desc: "Prayer for guidance in making choices (Anytime outside prohibited hours)",
-    mission_sunnah_istikharah_dalil: "HR. Bukhari no. 1166",
+    mission_sunnah_istikharah_dalil: "HR. Bukhari no. 6382",
     mission_sunnah_istikharah_intro: "Prayer to seek the best choice from Allah SWT in all matters.",
     mission_sunnah_istikharah_fadhilah: [
         "Gains confidence and peace in decision making",
@@ -342,7 +342,7 @@ export const missionsEN = {
     ],
     mission_sunnah_istikharah_niat_munfarid_title: "Istikharah Intention",
     mission_sunnah_istikharah_niat_munfarid_translation: "I intend to perform 2 rakaat of Sunnah Istikharah prayer, facing the Qiblah, for Allah the Almighty.",
-    mission_sunnah_istikharah_source: "HR. Bukhari no. 1166",
+    mission_sunnah_istikharah_source: "HR. Bukhari no. 6382",
 
     mission_sunnah_hajat_title: "Hajat Prayer",
     mission_sunnah_hajat_desc: "Prayer when having a specific need or wish (Best in last 1/3 of night)",
@@ -398,7 +398,7 @@ export const missionsEN = {
 
     mission_sunnah_eid_fitri_title: "Eid Al-Fitr Prayer",
     mission_sunnah_eid_fitri_desc: "Festive morning prayer on 1st Shawwal (06:30-08:00)",
-    mission_sunnah_eid_fitri_dalil: "HR. Bukhari no. 958",
+    mission_sunnah_eid_fitri_dalil: "HR. Bukhari no. 978 & Muslim no. 885",
     mission_sunnah_eid_fitri_intro: "Festive victory prayer after completing a full month of Ramadan fasting.",
     mission_sunnah_eid_fitri_fadhilah: [
         "Symbol of joy and gratitude to the Creator",
@@ -416,7 +416,7 @@ export const missionsEN = {
 
     mission_sunnah_eid_adha_title: "Eid Al-Adha Prayer",
     mission_sunnah_eid_adha_desc: "Festive morning prayer on 10th Dhu al-Hijjah (06:30-08:00)",
-    mission_sunnah_eid_adha_dalil: "HR. Bukhari no. 951",
+    mission_sunnah_eid_adha_dalil: "HR. Bukhari no. 985 & Muslim no. 1960",
     mission_sunnah_eid_adha_intro: "Sacrifice festive prayer commemorating Prophet Ibrahim's monotheism and devotion.",
     mission_sunnah_eid_adha_fadhilah: [
         "Commemorating total devotion of Prophet Ibrahim & Ismail",
@@ -489,7 +489,7 @@ export const missionsEN = {
 
     mission_doa_pagi_title: "Morning Dhikr",
     mission_doa_pagi_desc: "Recite morning supplications (04:00-10:00)",
-    mission_doa_pagi_dalil: "HR. Abu Dawud no. 5074",
+    mission_doa_pagi_dalil: "HR. Abu Dawud no. 5088 & Tirmidzi no. 3388",
     mission_doa_pagi_intro: "Morning Dhikr opens the doors of sustenance and protects oneself until evening.",
     mission_doa_pagi_fadhilah: [
         "Protected by Allah from all harm until evening",
@@ -510,7 +510,7 @@ export const missionsEN = {
 
     mission_doa_sore_title: "Evening Dhikr",
     mission_doa_sore_desc: "Recite evening supplications (15:00-18:00)",
-    mission_doa_sore_dalil: "HR. Abu Dawud no. 5074",
+    mission_doa_sore_dalil: "HR. Abu Dawud no. 5088 & Tirmidzi no. 3388",
     mission_doa_sore_intro: "Evening Dhikr concludes daily activities with divine protection and gratitude.",
     mission_doa_sore_fadhilah: [
         "Protected from satanic harm during the night",
@@ -597,7 +597,7 @@ export const missionsEN = {
     // Fasting & Quran Missions (Cards & Detail Content)
     mission_sunnah_fasting_title: "Voluntary Fasting",
     mission_sunnah_fasting_desc: "Monday & Thursday voluntary fasting",
-    mission_sunnah_fasting_dalil: "HR. Muslim no. 1162",
+    mission_sunnah_fasting_dalil: "HR. Tirmidzi no. 747 & Muslim no. 1162",
     mission_sunnah_fasting_intro: "Fasting on Mondays and Thursdays is a confirmed practice of Prophet Muhammad SAW, when deeds are presented to Allah.",
     mission_sunnah_fasting_fadhilah: [
         "Special gate in Paradise (Ar-Rayyan) reserved for those who fast",
@@ -709,7 +709,7 @@ export const missionsEN = {
 
     mission_read_surah_al_kahf_title: "Read Surah Al-Kahf",
     mission_read_surah_al_kahf_desc: "Recite Surah Al-Kahf (18) for light between two Fridays",
-    mission_read_surah_al_kahf_dalil: "HR. Al-Hakim no. 3392 & HR. Al-Baihaqi no. 6209",
+    mission_read_surah_al_kahf_dalil: "HR. Al-Hakim no. 3392 & HR. Al-Baihaqi no. 6209 & HR. Muslim no. 809",
     mission_read_surah_al_kahf_intro: "Reciting Surah Al-Kahf on Friday eve or Friday illuminates light for the reciter from one Friday to the next and protects against the trials of Dajjal.",
     mission_read_surah_al_kahf_fadhilah: [
         "Illuminated by light between two Fridays",
@@ -755,7 +755,7 @@ export const missionsEN = {
 
     mission_syaban_quran_title: "Month of Quran Reciters",
     mission_syaban_quran_desc: "Increase Quran tilawah during Sha'ban (Shahrul Qurra)",
-    mission_syaban_quran_dalil: "HR. Ibn Rajab no. 385",
+    mission_syaban_quran_dalil: "Saying of Salamah ibn Kuhail (Lata'if al-Ma'arif, Ibn Rajab)",
     mission_syaban_quran_intro: "Sha'ban was called by early scholars as Shahrul Qurra (Month of Reciters) to prepare for Ramadan.",
     mission_syaban_quran_fadhilah: [
         "Follows early righteous predecessors (Salafus Shalih)",
@@ -788,7 +788,7 @@ export const missionsEN = {
     mission_seek_forgiveness_desc: "Apologize to parents & friends",
     mission_mid_syaban_night_title: "Mid-Sha'ban Night",
     mission_mid_syaban_night_desc: "Increase prayers & worship in mid-Sha'ban",
-    mission_mid_syaban_night_dalil: "HR. Ibn Majah no. 1390 (weak chain; graded hasan by Al-Albani)",
+    mission_mid_syaban_night_dalil: "HR. Ibn Majah no. 1390 (weak chain, graded hasan by Al-Albani)",
     intention_suggestions: [
         "Focus on assignments without complaining",
         "Stay positive even when I'm tired",

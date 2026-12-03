@@ -93,6 +93,7 @@ export const missionsID = {
     mission_maghrib_prayer_source: "HR. Abu Dawud no. 521 & Tirmidzi no. 212",
     mission_isha_prayer_title: "Sholat Isya",
     mission_isha_prayer_desc: "Tunaikan sholat Isya tepat waktu",
+    mission_isha_prayer_dalil: "HR. Muslim no. 656 & Bukhari no. 657",
     mission_isha_prayer_source: "HR. Muslim no. 656; HR. Abu Dawud no. 561 & Tirmidzi no. 223",
     mission_friday_prayer_title: "Sholat Jumat",
     mission_friday_prayer_desc: "Tunaikan sholat Jumat (hanya Jumat)",
@@ -120,7 +121,7 @@ export const missionsID = {
 
     mission_sunnah_qobliyah_dhuhr_title: "Qobliyah Dzuhur",
     mission_sunnah_qobliyah_dhuhr_desc: "Sholat sunnah sebelum Dzuhur (setelah adzan Dzuhur)",
-    mission_sunnah_qobliyah_dhuhr_dalil: "HR. Tirmidzi no. 478",
+    mission_sunnah_qobliyah_dhuhr_dalil: "HR. Tirmidzi no. 478 & Tirmidzi no. 415",
     mission_sunnah_qobliyah_dhuhr_intro: "Membuka pintu langit di siang hari dengan sunnah sebelum Dzuhur.",
     mission_sunnah_qobliyah_dhuhr_fadhilah: [
         "Pintu-pintu langit dibuka pada waktu ini",
@@ -137,7 +138,7 @@ export const missionsID = {
 
     mission_sunnah_ba_diyah_dhuhr_title: "Ba'diyah Dzuhur",
     mission_sunnah_ba_diyah_dhuhr_desc: "Sholat sunnah sesudah Dzuhur (setelah sholat Dzuhur)",
-    mission_sunnah_ba_diyah_dhuhr_dalil: "HR. Tirmidzi no. 427",
+    mission_sunnah_ba_diyah_dhuhr_dalil: "HR. Tirmidzi no. 427 & Tirmidzi no. 415",
     mission_sunnah_ba_diyah_dhuhr_intro: "Menutup ibadah siang dengan keberkahan sunnah sesudah Dzuhur.",
     mission_sunnah_ba_diyah_dhuhr_fadhilah: [
         "Menyempurnakan pahala sholat Dzuhur",
@@ -169,7 +170,7 @@ export const missionsID = {
 
     mission_sunnah_ba_diyah_isha_title: "Ba'diyah Isya",
     mission_sunnah_ba_diyah_isha_desc: "Sholat sunnah sesudah Isya (setelah sholat Isya)",
-    mission_sunnah_ba_diyah_isha_dalil: "HR. Muslim no. 729",
+    mission_sunnah_ba_diyah_isha_dalil: "HR. Bukhari no. 1180 & Muslim no. 729",
     mission_sunnah_ba_diyah_isha_intro: "Menutup rangkaian sholat fardhu harian dengan sunnah Isya.",
     mission_sunnah_ba_diyah_isha_fadhilah: [
         "Pahala yang besar sebagai penutup malam",
@@ -240,7 +241,7 @@ export const missionsID = {
 
     mission_sunnah_istikharah_title: "Sholat Istikharah",
     mission_sunnah_istikharah_desc: "Sholat memohon petunjuk pilihan (kapan saja di luar waktu terlarang)",
-    mission_sunnah_istikharah_dalil: "HR. Bukhari no. 1166",
+    mission_sunnah_istikharah_dalil: "HR. Bukhari no. 6382",
     mission_sunnah_istikharah_intro: "Sholat untuk meminta pilihan terbaik dari Allah SWT dalam setiap urusan.",
     mission_sunnah_istikharah_fadhilah: [
         "Mendapatkan ketetapan hati dalam mengambil keputusan",
@@ -254,7 +255,7 @@ export const missionsID = {
     ],
     mission_sunnah_istikharah_niat_munfarid_title: "Niat Sholat Istikharah",
     mission_sunnah_istikharah_niat_munfarid_translation: "Aku niat melakukan shalat sunat istikharah 2 rakaat karena Allah ta'ala.",
-    mission_sunnah_istikharah_source: "HR. Bukhari no. 1166",
+    mission_sunnah_istikharah_source: "HR. Bukhari no. 6382",
 
     mission_sunnah_hajat_title: "Sholat Hajat",
     mission_sunnah_hajat_desc: "Sholat saat memiliki hajat (utama sepertiga malam)",
@@ -310,7 +311,7 @@ export const missionsID = {
 
     mission_sunnah_eid_fitri_title: "Sholat Idul Fitri",
     mission_sunnah_eid_fitri_desc: "Sholat hari raya 1 Syawal (jam 06:30-08:00)",
-    mission_sunnah_eid_fitri_dalil: "HR. Bukhari no. 958",
+    mission_sunnah_eid_fitri_dalil: "HR. Bukhari no. 978 & Muslim no. 885",
     mission_sunnah_eid_fitri_intro: "Sholat hari raya kemenangan setelah sebulan penuh berpuasa.",
     mission_sunnah_eid_fitri_fadhilah: [
         "Simbol kegembiraan dan syukur hamba kepada Penciptanya",
@@ -328,7 +329,7 @@ export const missionsID = {
 
     mission_sunnah_eid_adha_title: "Sholat Idul Adha",
     mission_sunnah_eid_adha_desc: "Sholat hari raya 10 Dzulhijjah (jam 06:30-08:00)",
-    mission_sunnah_eid_adha_dalil: "HR. Bukhari no. 951",
+    mission_sunnah_eid_adha_dalil: "HR. Bukhari no. 985 & Muslim no. 1960",
     mission_sunnah_eid_adha_intro: "Sholat hari raya kurban sebagai peringatan ketauhidan Nabi Ibrahim AS.",
     mission_sunnah_eid_adha_fadhilah: [
         "Mengingat pengabdian total Nabi Ibrahim & Ismail kepada Allah",
@@ -401,7 +402,7 @@ export const missionsID = {
 
     mission_doa_pagi_title: "Dzikir Pagi",
     mission_doa_pagi_desc: "Baca dzikir pagi (jam 04:00-10:00)",
-    mission_doa_pagi_dalil: "HR. Abu Dawud no. 5074",
+    mission_doa_pagi_dalil: "HR. Abu Dawud no. 5088 & Tirmidzi no. 3388",
     mission_doa_pagi_intro: "Dzikir pagi adalah pembuka pintu rezeki dan pelindung diri hingga sore hari.",
     mission_doa_pagi_fadhilah: [
         "Dilindungi Allah dari segala marabahaya hingga sore",
@@ -422,7 +423,7 @@ export const missionsID = {
 
     mission_doa_sore_title: "Dzikir Sore",
     mission_doa_sore_desc: "Baca dzikir sore (jam 15:00-18:00)",
-    mission_doa_sore_dalil: "HR. Abu Dawud no. 5074",
+    mission_doa_sore_dalil: "HR. Abu Dawud no. 5088 & Tirmidzi no. 3388",
     mission_doa_sore_intro: "Dzikir sore menutup aktivitas harian dengan perlindungan dan rasa syukur.",
     mission_doa_sore_fadhilah: [
         "Dilindungi dari gangguan setan di malam hari",
@@ -509,7 +510,7 @@ export const missionsID = {
     // Fasting & Quran Missions (Cards & Detail Content)
     mission_sunnah_fasting_title: "Puasa Sunnah",
     mission_sunnah_fasting_desc: "Puasa sunnah Senin & Kamis",
-    mission_sunnah_fasting_dalil: "HR. Muslim no. 1162",
+    mission_sunnah_fasting_dalil: "HR. Tirmidzi no. 747 & Muslim no. 1162",
     mission_sunnah_fasting_intro: "Puasa Senin dan Kamis adalah kebiasaan Rasulullah SAW, di mana amal perbuatan manusia dilaporkan kepada Allah.",
     mission_sunnah_fasting_fadhilah: [
         "Pintu Surga khusus (Ar-Rayyan) bagi orang yang berpuasa",
@@ -621,7 +622,7 @@ export const missionsID = {
 
     mission_read_surah_al_kahf_title: "Baca Surah Al-Kahf",
     mission_read_surah_al_kahf_desc: "Membaca Surah Al-Kahf (18) penerang di hari Jumat",
-    mission_read_surah_al_kahf_dalil: "HR. Al-Hakim no. 3392 & HR. Al-Baihaqi no. 6209",
+    mission_read_surah_al_kahf_dalil: "HR. Al-Hakim no. 3392 & HR. Al-Baihaqi no. 6209 & HR. Muslim no. 809",
     mission_read_surah_al_kahf_intro: "Membaca Surah Al-Kahf pada malam Jumat atau hari Jumat menyinarkan cahaya petunjuk dan benteng keselamatan dari fitnah Dajjal.",
     mission_read_surah_al_kahf_fadhilah: [
         "Dipancarkan cahaya di antara dua Jumat",
@@ -667,7 +668,7 @@ export const missionsID = {
 
     mission_syaban_quran_title: "Bulan Para Pembaca Al-Quran",
     mission_syaban_quran_desc: "Tingkatkan tilawah Al-Quran (Shahrul Qurra)",
-    mission_syaban_quran_dalil: "HR. Ibn Rajab no. 385",
+    mission_syaban_quran_dalil: "Atsar Salamah bin Kuhail (Lathaif Al-Ma'arif, Ibnu Rajab)",
     mission_syaban_quran_intro: "Sya'ban dijuluki oleh para ulama salaf sebagai Shahrul Qurra (Bulan Para Pembaca Quran) sebagai persiapan menyambut Ramadhan.",
     mission_syaban_quran_fadhilah: [
         "Mengikuti jejak para ulama salafus shalih",
@@ -700,7 +701,7 @@ export const missionsID = {
     mission_seek_forgiveness_desc: "Minta maaf kepada orang tua & teman",
     mission_mid_syaban_night_title: "Malam Nisfu Sya'ban",
     mission_mid_syaban_night_desc: "Perbanyak doa & amalan di pertengahan Sya'ban",
-    mission_mid_syaban_night_dalil: "HR. Ibnu Majah no. 1390 (sanad dha'if; dihasankan Al-Albani)",
+    mission_mid_syaban_night_dalil: "HR. Ibnu Majah no. 1390 (sanad dha'if, dihasankan Al-Albani)",
     intention_suggestions: [
         "Fokus ngerjain tugas tanpa ngeluh",
         "Stay positive walau lagi capek",
