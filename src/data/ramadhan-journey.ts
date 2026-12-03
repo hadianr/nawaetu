@@ -1,11 +1,12 @@
 import { getHadithById, type HadithItem } from "@/data/hadiths";
+import { formatHadithGrade } from "@/lib/hadith/format";
 import { FAQ_DATA, FASTING_EVIDENCE, type EvidenceData } from "@/data/ramadhan";
 import type { JourneyPhase } from "@/lib/ramadhan-journey";
 
 /** Reuse the hadith library through the same shape the Ramadhan hub's dalil dialog already renders. */
 export function hadithToEvidence(item: HadithItem): EvidenceData {
     const ref = `${item.collection} No. ${item.hadithNumber}`;
-    const via = `${item.narrator ? ` — ${item.narrator}` : ""} (${item.authenticity})`;
+    const via = (locale: string) => `${item.narrator ? ` — ${item.narrator}` : ""} (${formatHadithGrade(item, locale)})`;
     return {
         id: item.id,
         shortRef: `HR. ${ref}`,
@@ -14,8 +15,8 @@ export function hadithToEvidence(item: HadithItem): EvidenceData {
         latin: item.latin,
         translation: item.translation,
         translation_en: item.translationEn,
-        source: `HR. ${ref}${via}`,
-        source_en: `${ref}${via}`,
+        source: `HR. ${ref}${via("id")}`,
+        source_en: `${ref}${via("en")}`,
     };
 }
 
