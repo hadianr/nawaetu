@@ -25,7 +25,7 @@ import { Clock, MapPin, Navigation } from "@/components/ui/icons";
 import { AppIcon } from "@/components/ui/AppIcon";
 import type { AppIconName } from "@/lib/icon-names";
 import { cn } from "@/lib/utils";
-import PrayerTimeCard from "@/components/PrayerTimeCard";
+import PrayerTimeCard, { useIsMaleFriday } from "@/components/PrayerTimeCard";
 import PrayerCardSkeleton from "@/components/skeleton/PrayerCardSkeleton";
 import PrayerCountdown from "@/components/PrayerCountdown";
 
@@ -56,6 +56,7 @@ const QUICK_LINK_CLASS = cn(
 
 export default function PrayerTimesDisplay() {
     const { data, loading, error, refreshLocation } = usePrayerTimesContext();
+    const isMaleFriday = useIsMaleFriday(data?.gregorianDate ?? "");
     const { t } = useLocale();
     const [showMosqueFinder, setShowMosqueFinder] = useState(false);
 
@@ -125,9 +126,11 @@ export default function PrayerTimesDisplay() {
     const nextPrayerTime = data.nextPrayer === "Imsak"
         ? (data.prayerTimes?.Fajr ?? data.nextPrayerTime)
         : data.nextPrayerTime;
-    const nextPrayerLabel = nextPrayer
-        ? (t as Record<string, string>)[`prayer${nextPrayer}`] || nextPrayer
-        : "";
+    const nextPrayerLabel = nextPrayer === "Dhuhr" && isMaleFriday
+        ? t.prayerJumuah
+        : nextPrayer
+            ? (t as Record<string, string>)[`prayer${nextPrayer}`] || nextPrayer
+            : "";
 
     return (
         <div className="relative flex w-full max-w-none flex-col gap-2 xl:max-w-md">

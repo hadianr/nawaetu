@@ -31,24 +31,22 @@ interface PrayerTimeCardProps {
     nextPrayer?: string;
 }
 
+/** Men pray Jumat in place of Dhuhr on Friday; the list and the countdown both name it that way. */
+export function useIsMaleFriday(gregorianDate: string): boolean {
+    const { data: session } = useSession();
+    const gender = (getStorageService().getOptional(STORAGE_KEYS.USER_GENDER) || session?.user?.gender) as Gender;
+    if (gender !== "male" || !gregorianDate) return false;
+    const d = new Date(gregorianDate);
+    return !isNaN(d.getTime()) && d.getDay() === 5;
+}
+
 export default function PrayerTimeCard({
     gregorianDate,
     prayerTimes,
     nextPrayer,
 }: PrayerTimeCardProps) {
     const { t } = useLocale();
-    const { data: session } = useSession();
-    const storage = getStorageService();
-    const gender = (storage.getOptional(STORAGE_KEYS.USER_GENDER) || session?.user?.gender) as Gender;
-
-    // Check if gregorianDate or today is Friday (getDay() === 5)
-    const isFriday = (() => {
-        if (!gregorianDate) return false;
-        const d = new Date(gregorianDate);
-        return !isNaN(d.getTime()) && d.getDay() === 5;
-    })();
-
-    const isMaleFriday = gender === "male" && isFriday;
+    const isMaleFriday = useIsMaleFriday(gregorianDate);
 
     // Only show formal prayer times + Imsak as a fasting reference
     const prayers: { key: string; label: string; isReference?: boolean }[] = [
