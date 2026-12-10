@@ -25,6 +25,7 @@ import { isAutoHabitDone } from "@/lib/journey-auto";
 import { parseHijriAdjustment } from "@/lib/hijri-date";
 import { getPhaseProgress, getRamadhanJourney, JOURNEY_DAYS } from "@/lib/ramadhan-journey";
 import { DateUtils } from "@/lib/utils/date";
+import { queueHasanahEvent } from "@/lib/sync/award";
 
 const StreakDetails = dynamic(() => import("@/components/StreakBadge"), { ssr: false });
 
@@ -118,6 +119,8 @@ export default function JourneyCard() {
         setPressed(true);
         // One streak, one set of freezes: the journey counts as a qualifying day like any mission.
         getStreakRepository().updateStreak();
+        // Without server evidence the next pull would replace today's local streak day and un-check the card.
+        queueHasanahEvent("journey", "daily", 0);
     };
 
     const progress = getPhaseProgress(journey.phase, journey.daysLeft);

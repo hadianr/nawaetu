@@ -39,7 +39,11 @@ export function useStreakDates() {
 
   const activeDates = useMemo(() => {
     if (canonicalDays) {
-      return new Set(canonicalDays.filter(day => day.status !== "frozen").map(day => day.localDate.slice(0, 10)));
+      const dates = new Set(canonicalDays.filter(day => day.status !== "frozen").map(day => day.localDate.slice(0, 10)));
+      // useStreak already prefers a local day made since the last sync; keep it here too until the server has it.
+      const latest = [...dates].sort().at(-1) ?? "";
+      if (streak.lastActiveDate > latest) dates.add(streak.lastActiveDate);
+      return dates;
     }
     return consecutiveDates(streak.lastActiveDate, streak.currentStreak, excusedDates);
   }, [canonicalDays, streak.currentStreak, streak.lastActiveDate, excusedDates]);

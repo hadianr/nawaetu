@@ -35,9 +35,17 @@ describe("useStreakDates", () => {
                 { localDate: "2026-11-09", status: "frozen" },
             ] },
         });
+        mockStreak.mockReturnValue({ streak: { currentStreak: 1, lastActiveDate: "2026-11-08", protectedDates: [] } });
         const { result } = renderHook(() => useStreakDates());
         expect([...result.current.activeDates]).toEqual(["2026-11-08"]);
         expect([...result.current.protectedDates]).toEqual(["2026-11-09"]);
+    });
+
+    it("signed in: keeps a local day made since the last sync, as the streak badge does", () => {
+        mockSession.mockReturnValue({ data: { user: { id: "u1" } }, status: "authenticated" });
+        mockGetOptional.mockReturnValue({ userId: "u1", streak: { days: [{ localDate: "2026-11-08", status: "qualified" }] } });
+        const { result } = renderHook(() => useStreakDates());
+        expect([...result.current.activeDates].sort()).toEqual(["2026-11-08", "2026-11-10"]);
     });
 
     it("ignores cached data that belongs to another account", () => {
