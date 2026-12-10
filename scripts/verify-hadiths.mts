@@ -22,6 +22,7 @@ const SLUGS: Partial<Record<HadithCollection, string>> = {
 /** Checked by hand against a trusted source the sunnah.com API lacks (Dec 2026). Re-check when the text changes. */
 const VERIFIED_ELSEWHERE: Record<string, string> = {
     hadith_mendoakan_saudara_gaib: "https://hadithunlocked.com/muslim:2733",
+    hadith_jumat_penghapus_dosa: "https://hadithunlocked.com/muslim:233",
     hadith_pertolongan_nasai: "https://hadithunlocked.com/ahmad:2803",
     hadith_akhlak_ahmad: "https://hadithunlocked.com/ahmad:8952",
     hadith_profesionalisme_itqan: "https://hadithunlocked.com/abuyaala:4386",

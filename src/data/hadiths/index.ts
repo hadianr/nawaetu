@@ -10,6 +10,7 @@ import { CIVIC_LIFE_HADITHS } from "./civic-life";
 import { UDZUR_HADITHS } from "./women-udzur";
 import { YOUTH_LIFE_HADITHS } from "./youth-life";
 import { WORSHIP_PRACTICE_HADITHS } from "./worship-practice";
+import { FRIDAY_HADITHS, JUMUAH_HADITHS, WOMEN_FRIDAY_HADITHS } from "./friday";
 
 export * from "./types";
 
@@ -1797,7 +1798,10 @@ const RAW_HADITH_LIBRARY: HadithItem[] = [
     ...CIVIC_LIFE_HADITHS,
     ...UDZUR_HADITHS,
     ...YOUTH_LIFE_HADITHS,
-    ...WORSHIP_PRACTICE_HADITHS
+    ...WORSHIP_PRACTICE_HADITHS,
+    ...FRIDAY_HADITHS,
+    ...JUMUAH_HADITHS,
+    ...WOMEN_FRIDAY_HADITHS
 ];
 
 const HADITH_CATEGORY_TOPIC_FALLBACKS: Record<string, HadithTopic[]> = {

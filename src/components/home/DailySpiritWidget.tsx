@@ -23,6 +23,7 @@ import dynamic from "next/dynamic";
 import { BookOpen, Quote, Copy, Check, ChevronRight, Share2 } from "@/components/ui/icons";
 import { getSpiritualItemOfDay, SpiritualItem, getLocalizedContent } from "@/data/spiritual-content";
 import { useLocale } from "@/context/LocaleContext";
+import { useUdzur } from "@/hooks/useUdzur";
 import type { TranslationTree } from "@/context/LocaleContext";
 import Link from "next/link";
 import { mapDailySpiritToShareData } from "@/lib/share/share-mappers";
@@ -38,9 +39,12 @@ export default function DailySpiritWidget() {
     const [isCopied, setIsCopied] = useState(false);
     const [showShareModal, setShowShareModal] = useState(false);
 
+    // `available` is true only for women: the udzur feature already owns the gender check.
+    const { available: isFemale } = useUdzur();
+
     useEffect(() => {
-        queueMicrotask(() => setItem(getSpiritualItemOfDay()));
-    }, []);
+        queueMicrotask(() => setItem(getSpiritualItemOfDay(isFemale ? "female" : null)));
+    }, [isFemale]);
 
     const handleCopy = () => {
         if (!item) return;
