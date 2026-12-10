@@ -7,6 +7,9 @@
 
 import { HADITH_LIBRARY, HadithItem } from "./hadiths";
 import { DUA_LIBRARY, DuaItem } from "./duas";
+import { FRIDAY_HADITHS, JUMUAH_HADITHS, WOMEN_FRIDAY_HADITHS } from "./hadiths/friday";
+import type { HadithTopic } from "./hadiths/types";
+import type { Gender } from "./missions/types";
 
 export interface Reading {
     title?: string;
@@ -22,6 +25,7 @@ export interface SpiritualItem {
     id: string;
     type: "dua" | "hadith";
     category: string;
+    topics?: HadithTopic[];
     content: Reading;
 }
 
@@ -46,6 +50,7 @@ function adaptHadith(item: HadithItem): SpiritualItem {
         id: item.id,
         type: "hadith",
         category: normalizeSpiritualCategory(item.category),
+        topics: item.topics,
         content: {
             title: item.title,
             titleEn: item.titleEn,
@@ -89,14 +94,32 @@ export function getLocalizedContent(content: Reading, locale: string) {
     };
 }
 
-export function getSpiritualItemOfDay(): SpiritualItem {
-    const now = new Date();
+/** Friday readings, kept out of the weekday rotation: a Friday reading on another day reads as off-key. */
+const FRIDAY_IDS = ["hadith_kahfi_cahaya_jumat", ...FRIDAY_HADITHS.map(item => item.id)];
+/** Jumu'ah is obligatory on men, so its adab (khutbah, going early, ghusl) is shown to men only. */
+const JUMUAH_IDS = JUMUAH_HADITHS.map(item => item.id);
+/** Jumu'ah as it applies to women: shown to women only. */
+const WOMEN_FRIDAY_IDS = WOMEN_FRIDAY_HADITHS.map(item => item.id);
+
+/** Women's fiqh (haid, istihadah) is shown only to women; Friday gets a Friday reading. */
+export function getSpiritualItemOfDay(gender: Gender | null = null, now: Date = new Date()): SpiritualItem {
     const start = new Date(now.getFullYear(), 0, 0);
     const diff = now.getTime() - start.getTime();
     const oneDay = 1000 * 60 * 60 * 24;
     const dayOfYear = Math.floor(diff / oneDay);
 
-    return SPIRITUAL_CONTENT[dayOfYear % SPIRITUAL_CONTENT.length];
+    const pool = SPIRITUAL_CONTENT.filter(item => gender === "female" || !item.topics?.includes("women"));
+    const isFriday = now.getDay() === 5;
+    if (isFriday) {
+        const fridayIds = gender === "male" ? [...FRIDAY_IDS, ...JUMUAH_IDS]
+            : gender === "female" ? [...FRIDAY_IDS, ...WOMEN_FRIDAY_IDS]
+                : FRIDAY_IDS;
+        const friday = pool.filter(item => fridayIds.includes(item.id));
+        // One step per week, so each Friday brings the next reading.
+        return friday[Math.floor(dayOfYear / 7) % friday.length];
+    }
+    const weekday = pool.filter(item => ![...FRIDAY_IDS, ...JUMUAH_IDS, ...WOMEN_FRIDAY_IDS].includes(item.id));
+    return weekday[dayOfYear % weekday.length];
 }
 
 export function getHadithOnly(): SpiritualItem[] {
