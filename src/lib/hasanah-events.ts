@@ -45,6 +45,8 @@ export function validateHasanahEvent(input: HasanahEventInput): ValidatedHasanah
         case "sirah_quiz": return daily("mission", key === "daily" && amount > 0 && amount % 10 === 0 && amount <= 50);
         // Reflection on the day's intention: 50 on the day itself, 25 when written for an earlier day.
         case "reflection": return daily("mission", key === "daily" && (amount === 25 || amount === 50));
+        // The 100-day journey habit pays nothing; it only makes the day count for the streak.
+        case "journey": return daily("mission", key === "daily" && amount === 0);
         case "dhikr_completion": return daily("dhikr", /^(?:[1-9]|1\d|20)$/.test(key) && amount === 50);
         // Reading time is reported by the device and cannot be checked here, so the day is bounded instead: more than
         // ten hours is paid as ten hours. Refusing it would leave an entry that can never be sent.

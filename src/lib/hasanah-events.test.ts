@@ -33,6 +33,11 @@ describe("validateHasanahEvent", () => {
         expect(ok("reflection", "daily", 500)).toBeNull();
     });
 
+    it("counts a journey day for the streak without paying points", () => {
+        expect(ok("journey", "daily", 0)).toMatchObject({ sourceId: "journey:daily:2026-11-11", hasanah: 0, countsForStreak: true });
+        expect(ok("journey", "daily", 10)).toBeNull();
+    });
+
     it("rejects unknown kinds, malformed keys, bad dates and fractions", () => {
         expect(ok("jackpot", "x", 100)).toBeNull();
         expect(ok("taraweh", "1447-31", 15)).toBeNull();
