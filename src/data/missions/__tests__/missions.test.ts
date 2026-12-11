@@ -5,6 +5,7 @@ import { describe, it, expect } from "vitest";
 import { createMission } from "../types";
 import { resolveRitualForGender, BASE_PRAYER_MISSIONS, UNIVERSAL_MISSIONS } from "../daily";
 import { getMissionsForGender, getLocalizedMissionContent, getLocalizedMission, findMissionDefinition, missionRewardOptions } from "../index";
+import * as Missions from "../index";
 
 describe("Missions Architecture & Filtering Unit Tests", () => {
 
@@ -405,5 +406,15 @@ describe("mission dalil links", () => {
                 .filter((dalil) => citesHadith.test(dalil) && !resolveReferenceForMission({ ...mission, dalil }))
                 .map((dalil) => `${mission.id}: ${dalil}`));
         expect(unlinked).toEqual([]);
+    });
+});
+
+describe("mission detail content", () => {
+    it("gives every mission in the catalog detail content in both languages", () => {
+        const catalog = Object.values(Missions).filter(Array.isArray).flat() as Array<{ id?: string }>;
+        const ids = [...new Set(catalog.map((mission) => mission.id).filter((id): id is string => typeof id === "string"))];
+        expect(ids.length).toBeGreaterThan(50);
+        const missing = ids.filter((id) => !getLocalizedMissionContent(id, "id")?.fadhilah.length || !getLocalizedMissionContent(id, "en")?.fadhilah.length);
+        expect(missing).toEqual([]);
     });
 });
