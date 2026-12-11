@@ -14,7 +14,7 @@ Al-Qur'an, sholat, hadits, dan Sirah yang bisa dicek sumbernya, dalam kebiasaan 
 </p>
 
 <p align="center">
-  <a href="https://github.com/hadianr/nawaetu/releases"><img src="https://img.shields.io/badge/Version-v1.16.0-158057" alt="Versi"></a>
+  <a href="https://github.com/hadianr/nawaetu/releases"><img src="https://img.shields.io/badge/Version-v1.17.0-158057" alt="Versi"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL_v3-blue.svg" alt="Lisensi: AGPL v3"></a>
   <a href="https://nawaetu.com"><img src="https://img.shields.io/badge/Live-nawaetu.com-158057" alt="Live di nawaetu.com"></a>
   <img src="https://img.shields.io/badge/Harga-Gratis%2C_tanpa_iklan-D6AC56" alt="Gratis, tanpa iklan">

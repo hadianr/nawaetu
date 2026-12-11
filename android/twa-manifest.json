@@ -20,7 +20,7 @@
     "path": "./android.keystore",
     "alias": "android"
   },
-  "appVersionName": "1.16.0",
+  "appVersionName": "1.17.0",
   "appVersionCode": 4,
   "shortcuts": [
     {
@@ -71,5 +71,5 @@
   "fileHandlers": [],
   "launchHandlerClientMode": "",
   "displayOverride": [],
-  "appVersion": "1.16.0"
+  "appVersion": "1.17.0"
 }
