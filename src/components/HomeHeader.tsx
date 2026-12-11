@@ -67,7 +67,7 @@ export default function HomeHeader() {
                 )}>
                     {greeting}
                 </p>
-                <h1 className="mt-1 min-h-8 truncate text-xl font-bold leading-none tracking-tight text-[rgb(var(--color-text-strong))] sm:text-2xl">
+                <h1 className="mt-1 min-h-8 truncate text-xl font-bold leading-tight tracking-tight text-[rgb(var(--color-text-strong))] sm:text-2xl">
                     {isMounted ? userName : <span className="inline-block h-6 w-32 animate-pulse rounded bg-[rgb(var(--color-surface-subtle))]" />}
                 </h1>
             </div>

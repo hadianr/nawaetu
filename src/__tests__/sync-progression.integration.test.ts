@@ -245,4 +245,21 @@ describe.skipIf(!integrationEnabled)('sync and progression (integration)', () =>
             await db.delete(s.pushSubscriptions).where(orm.eq(s.pushSubscriptions.token, token));
         });
     });
+
+    describe('push subscription muadzin', () => {
+        it('stores the muadzin for a guest subscription and reads it back with the whole-row select the cron uses', async () => {
+            const token = `it-muadzin-${stamp}`;
+            await db.insert(s.pushSubscriptions).values({ token, userId: null, active: 1, muadzin: 'dasupremo' });
+
+            // The prayer-alert job selects every column; this fails if migration 0024 has not been applied.
+            const [row] = await db.select().from(s.pushSubscriptions).where(orm.eq(s.pushSubscriptions.token, token));
+            expect(row.muadzin).toBe('dasupremo');
+
+            await db.update(s.pushSubscriptions).set({ active: 1, updatedAt: new Date() }).where(orm.eq(s.pushSubscriptions.token, token));
+            const [after] = await db.select().from(s.pushSubscriptions).where(orm.eq(s.pushSubscriptions.token, token));
+            expect(after.muadzin).toBe('dasupremo');
+
+            await db.delete(s.pushSubscriptions).where(orm.eq(s.pushSubscriptions.token, token));
+        });
+    });
 });

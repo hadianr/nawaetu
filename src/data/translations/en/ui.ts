@@ -74,5 +74,6 @@ export const uiEN = {
     a11yPlaySurah: "Play surah {name}",
     a11yClose: "Close",
     a11yPlayPreview: "Play preview",
+    audioSourceLabel: "Recording source",
     a11yZenCount: "Count one dhikr",
 };

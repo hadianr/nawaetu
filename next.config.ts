@@ -29,6 +29,13 @@ const withPWA = withPWAInit({
           sameOrigin && /^\/api\/(user|intentions|ramadhan|payment|mentor-ai|notifications|rewards)\//.test(url.pathname),
         handler: "NetworkOnly" as const,
       },
+      {
+        // Audio and video use Range requests. The default cross-origin rule can answer them from its
+        // cache with a full 200 response, which iOS refuses to play (the adhan preview failed so).
+        urlPattern: ({ request }: { request: Request }) =>
+          request.destination === "audio" || request.destination === "video" || request.headers.has("range"),
+        handler: "NetworkOnly" as const,
+      },
     ],
     disableDevLogs: true,
     // Keep the Workbox runtime inside /sw.js so deployment cannot leave the
@@ -138,7 +145,7 @@ const nextConfig: NextConfig = {
           "img-src 'self' data: https://*.google.com https://*.googleapis.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://avatar.vercel.sh https://lh3.googleusercontent.com https://cdn.islamic.network",
           "font-src 'self' data: https://fonts.gstatic.com",
           "connect-src 'self' https://www.googletagmanager.com https://*.googleapis.com https://*.firebaseio.com https://api.aladhan.com https://*.sentry.io https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://lh3.googleusercontent.com https://quran-api-id.vercel.app https://api.quran.gading.dev https://api.quran.com https://api.bigdatacloud.net https://openrouter.ai https://cdn.islamic.network",
-          "media-src 'self' https://raw.githubusercontent.com https://www.ayouby.com https://cdn.islamic.network",
+          "media-src 'self' https://cdn.islamic.network",
           "frame-src 'self' https://*.google.com https://vercel.live",
           "frame-ancestors 'self' chrome-extension://* edge-extension://* moz-extension://* chrome-extension: edge-extension: moz-extension:",
           "object-src 'none'",

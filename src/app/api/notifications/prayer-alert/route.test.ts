@@ -527,4 +527,28 @@ describe('POST /api/notifications/prayer-alert', () => {
             expect(mocks.setNextAlerts).not.toHaveBeenCalled();
         });
     });
+
+    it("tags each alert with the muadzin: the account's choice first, then the guest device's", async () => {
+        const localTime = new Date().toLocaleTimeString('en-US', {
+            timeZone: 'Asia/Jakarta', hourCycle: 'h23', hour: '2-digit', minute: '2-digit',
+        });
+        global.fetch = vi.fn().mockResolvedValue({
+            ok: true,
+            json: async () => ({ data: { timings: { Fajr: localTime } } }),
+        } as Response);
+        const place = { latitude: -6.2, longitude: 106.8, timezone: 'Asia/Jakarta', active: 1 };
+        mockDatabase([
+            { id: 'guest-id', userId: null, token: 'guest-token', muadzin: 'bagustris', ...place },
+            { id: 'user-id', userId: 'user-9', token: 'account-token', muadzin: 'bagustris', ...place },
+            { id: 'plain-id', userId: null, token: 'plain-token', ...place },
+        ], [{ id: 'user-9', settings: { muadzin: 'dasupremo' } }]);
+
+        await POST(authorizedRequest('http://localhost/api/notifications/prayer-alert?mode=alert'));
+
+        const sent = mocks.messagingSendEach.mock.calls.flatMap((call) => call[0]);
+        const tagOf = (token: string) => sent.find((message) => message.token === token)?.webpush.notification.tag;
+        expect(tagOf('guest-token')).toBe('prayer-fajr@bagustris');
+        expect(tagOf('account-token')).toBe('prayer-fajr@dasupremo');
+        expect(tagOf('plain-token')).toBe('prayer-fajr@aaqib_azeez');
+    });
 });

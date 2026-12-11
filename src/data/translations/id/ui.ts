@@ -74,5 +74,6 @@ export const uiID = {
     a11yPlaySurah: "Putar surah {name}",
     a11yClose: "Tutup",
     a11yPlayPreview: "Putar contoh suara",
+    audioSourceLabel: "Sumber rekaman",
     a11yZenCount: "Hitung satu dzikir",
 };

@@ -62,6 +62,7 @@ import ShareAppCard from "./sections/ShareAppCard";
 import CommunityCard from "./sections/CommunityCard";
 import UdzurCard from "./sections/UdzurCard";
 import BrandIcon from "@/components/BrandIcon";
+import { saveDeviceMuadzin } from "@/lib/notifications/prayer-preferences";
 
 const storage = getStorageService();
 
@@ -214,6 +215,7 @@ export default function SettingsPageContent() {
         setMuadzin(value);
         storage.set(STORAGE_KEYS.SETTINGS_MUADZIN, value);
         saveSettingsToCloud('muadzin', value);
+        void saveDeviceMuadzin(value);
     };
 
     const handleCalculationMethodChange = (value: string) => {
@@ -333,7 +335,7 @@ export default function SettingsPageContent() {
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                             </svg>
                         </div>
-                        <p className="text-xs text-[rgb(var(--color-text-strong))] font-medium line-clamp-1 leading-none mb-0.5">
+                        <p className="text-xs text-[rgb(var(--color-text-strong))] font-medium line-clamp-1 leading-snug mb-0.5">
                             {(isRefreshing || locationLoading) ? t.locationUpdating : (data?.locationName?.split(',')[0] || t.locationDetecting)}
                         </p>
                     </button>
@@ -348,7 +350,7 @@ export default function SettingsPageContent() {
                                 </div>
                                 <ChevronDown className="w-3 h-3 text-[rgb(var(--color-text-muted))] group-hover:text-[rgb(var(--color-primary-strong))] transition-colors" />
                             </div>
-                            <p className="text-xs text-[rgb(var(--color-text-strong))] font-medium line-clamp-1 leading-none mb-0.5">
+                            <p className="text-xs text-[rgb(var(--color-text-strong))] font-medium line-clamp-1 leading-snug mb-0.5">
                                 {currentMethod?.label || "Kemenag RI"}
                             </p>
                         </div>
@@ -387,7 +389,7 @@ export default function SettingsPageContent() {
                                 <ChevronDown className="w-3 h-3 text-[rgb(var(--color-text-muted))] group-hover:text-[rgb(var(--color-primary-strong))] transition-colors" />
                             </div>
                             <div>
-                                <p className="text-xs text-[rgb(var(--color-text-strong))] font-medium line-clamp-1 leading-none mb-1">
+                                <p className="text-xs text-[rgb(var(--color-text-strong))] font-medium line-clamp-1 leading-snug mb-1">
                                     {hijriAdjustment === "0" ? t.adjustmentStandard :
                                         hijriAdjustment === "-1" ? t.adjustmentMuhammadiyah :
                                             `${t.adjustmentManual} (${hijriAdjustment})`}

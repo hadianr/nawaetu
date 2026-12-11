@@ -27,13 +27,14 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
-import { MUADZIN_OPTIONS } from "@/data/settings-data";
+import { MUADZIN_OPTIONS, getMuadzin } from "@/data/settings-data";
 
 interface AudioCardProps {
     t: {
         audioTitle: string;
         muadzinLabel: string;
         a11yPlayPreview: string;
+        audioSourceLabel: string;
     };
     muadzin: string;
     onMuadzinChange: (value: string) => void;
@@ -47,7 +48,10 @@ export default function AudioCard({ t, muadzin, onMuadzinChange }: AudioCardProp
     const audioRequestRef = useRef(0);
     const isMountedRef = useRef(true);
 
-    const currentMuadzin = MUADZIN_OPTIONS.find(m => m.id === muadzin);
+    const currentMuadzin = getMuadzin(muadzin);
+    // A saved choice that is no longer offered falls back to the first recording.
+    const activeId = currentMuadzin.id;
+    const canChoose = MUADZIN_OPTIONS.length > 1;
 
     const stopCurrentAudio = (bumpRequest: boolean = true) => {
         if (bumpRequest) {
@@ -95,7 +99,7 @@ export default function AudioCard({ t, muadzin, onMuadzinChange }: AudioCardProp
         setIsLoading(true);
         setPlayingId(id);
 
-        const selectedMuadzin = MUADZIN_OPTIONS.find(m => m.id === id);
+        const selectedMuadzin = getMuadzin(id);
         if (!selectedMuadzin || !selectedMuadzin.audio_url) {
             stopCurrentAudio();
             return;
@@ -142,24 +146,7 @@ export default function AudioCard({ t, muadzin, onMuadzinChange }: AudioCardProp
         newAudio.onplaying = markPlaying;
         newAudio.onplay = markPlaying;
 
-        newAudio.oncanplaythrough = () => {
-            if (audioRequestRef.current !== requestId) return;
-            if (!isMountedRef.current) return;
-            clearLoadingTimeout();
-            setIsLoading(false);
-            const playPromise = newAudio.play();
-            if (playPromise) {
-                playPromise.catch(err => {
-                    const message = err instanceof Error ? err.message : "";
-                    if (err?.name === "AbortError" || message.includes("interrupted by a call to pause")) {
-                        return;
-                    }
-                    if (!isMountedRef.current) return;
-                    setIsPlaying(false);
-                    setIsLoading(false);
-                });
-            }
-        };
+        newAudio.oncanplaythrough = markPlayable;
 
         newAudio.onpause = () => {
             if (audioRequestRef.current !== requestId) return;
@@ -187,8 +174,17 @@ export default function AudioCard({ t, muadzin, onMuadzinChange }: AudioCardProp
             }
         };
 
-        newAudio.load();
         audioRef.current = newAudio;
+        // iOS allows sound only from play() called inside the tap itself, and it will not load the file before that.
+        newAudio.play().catch(err => {
+            const message = err instanceof Error ? err.message : "";
+            if (err?.name === "AbortError" || message.includes("interrupted by a call to pause")) return;
+            if (audioRequestRef.current !== requestId || !isMountedRef.current) return;
+            clearLoadingTimeout();
+            setIsPlaying(false);
+            setIsLoading(false);
+            setPlayingId(null);
+        });
     };
 
     const handleMuadzinChange = (value: string) => {
@@ -226,7 +222,8 @@ export default function AudioCard({ t, muadzin, onMuadzinChange }: AudioCardProp
                             <p className={cn(
                                 "text-sm font-medium truncate",
                                 "text-[rgb(var(--color-text-strong))]"
-                            )}>{currentMuadzin?.label || "Makkah"}</p>
+                            )}>{currentMuadzin.label}</p>
+                            <p className="text-[11px] truncate text-[rgb(var(--color-text-muted))]">{currentMuadzin.description}</p>
                         </div>
                     </div>
 
@@ -237,7 +234,7 @@ export default function AudioCard({ t, muadzin, onMuadzinChange }: AudioCardProp
                             size="icon"
                             className={cn(
                                 "h-8 w-8 rounded-full shrink-0 transition-all duration-300 relative z-20 border flex items-center justify-center",
-                                isPlaying && playingId === muadzin
+                                isPlaying && playingId === activeId
                                     ? "bg-[rgb(var(--color-primary))] border-[rgb(var(--color-primary))] text-[rgb(var(--color-primary-foreground))] scale-110 shadow-[var(--shadow-card)]"
                                     : "bg-[rgb(var(--color-surface))] text-[rgb(var(--color-text-muted))] border-[rgb(var(--color-border))] hover:bg-[rgb(var(--color-surface-subtle))] hover:text-[rgb(var(--color-text-strong))] hover:border-[rgb(var(--color-primary))]/30 hover:scale-105"
                             )}
@@ -245,34 +242,50 @@ export default function AudioCard({ t, muadzin, onMuadzinChange }: AudioCardProp
                             onPointerDown={(e) => e.stopPropagation()}
                             onClick={(e) => {
                                 e.stopPropagation();
-                                toggleAudioPreview(muadzin);
+                                toggleAudioPreview(activeId);
                             }}
-                            disabled={isLoading || !currentMuadzin?.audio_url}
+                            disabled={isLoading || !currentMuadzin.audio_url}
                         >
-                            {isLoading && playingId === muadzin ? (
+                            {isLoading && playingId === activeId ? (
                                 <div className="w-3 h-3 border-2 border-[rgb(var(--color-primary))] border-t-transparent rounded-full animate-spin" />
-                            ) : isPlaying && playingId === muadzin ? (
+                            ) : isPlaying && playingId === activeId ? (
                                 <Pause className="w-3 h-3 fill-current" />
                             ) : (
                                 <Play className="w-3 h-3 ml-0.5" />
                             )}
                         </Button>
-                        <ChevronDown className="w-4 h-4 text-[rgb(var(--color-text-muted))] group-hover:text-[rgb(var(--color-primary-strong))] transition-colors" />
+                        {canChoose && (
+                            <ChevronDown className="w-4 h-4 text-[rgb(var(--color-text-muted))] group-hover:text-[rgb(var(--color-primary-strong))] transition-colors" />
+                        )}
                     </div>
 
-                    <Select value={muadzin} onValueChange={handleMuadzinChange}>
+                    {canChoose && (
+                    <Select value={activeId} onValueChange={handleMuadzinChange}>
                         <SelectTrigger aria-label={t.muadzinLabel} className="w-full h-full absolute inset-0 opacity-0 cursor-pointer [&>svg]:hidden z-10">
                             <SelectValue />
                         </SelectTrigger>
                         <SelectContent className="bg-[rgb(var(--color-surface))] border-[rgb(var(--color-border))]/20">
                             {MUADZIN_OPTIONS.map((option) => (
                                 <SelectItem key={option.id} value={option.id} className="text-[rgb(var(--color-text))] text-xs hover:bg-[rgb(var(--color-surface-subtle))] focus:bg-[rgb(var(--color-surface-subtle))] focus:text-[rgb(var(--color-text-strong))] cursor-pointer transition-colors">
-                                    <span>{option.label}</span>
+                                    <span className="flex flex-col">
+                                        <span>{option.label}</span>
+                                        <span className="text-[11px] text-[rgb(var(--color-text-muted))]">{option.description}</span>
+                                    </span>
                                 </SelectItem>
                             ))}
                         </SelectContent>
                     </Select>
+                    )}
                 </div>
+                {/* Outside the card: the invisible select trigger covers it, so a link inside could not be tapped. */}
+                <a
+                    href={currentMuadzin.source_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center px-1 text-[11px] text-[rgb(var(--color-text-muted))] underline underline-offset-2 hover:text-[rgb(var(--color-primary-strong))]"
+                >
+                    {t.audioSourceLabel}: {currentMuadzin.description}
+                </a>
             </div>
         </div>
     );

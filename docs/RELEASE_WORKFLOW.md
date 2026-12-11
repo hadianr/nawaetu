@@ -41,6 +41,8 @@ Execute the release script with your target version:
 
 The Android app in [`android/`](../android/) is a Trusted Web Activity that opens nawaetu.com, so most changes ship through the web release above. Build a new bundle only when the Android wrapper itself changes: icons, colours, shortcuts or SDK levels.
 
+`DelegationService.java` is customised: a prayer alert tagged `prayer-<prayer>@<muadzin>` goes to that muadzin's "Adzan" channel, which plays the full adhan in `res/raw/adzan_<muadzin>.m4a`, the same file as the web preview `public/audio/adzan-<muadzin>.m4a` (credits in [`android/AUDIO_CREDITS.md`](../android/AUDIO_CREDITS.md)). `bubblewrap update` regenerates that file from its template, so re-apply the change after running it. Android keeps a channel's sound once it exists, so a changed recording needs a new channel id (`_v2`).
+
 1. Raise `versionCode` (it must be higher than every bundle already uploaded) and `versionName` in `android/app/build.gradle`, and `appVersionCode` and `appVersion` in `android/twa-manifest.json`.
 2. Build a bundle signed with the upload key. The keystore and its password are kept outside the repository; set their paths in the environment:
    ```bash
