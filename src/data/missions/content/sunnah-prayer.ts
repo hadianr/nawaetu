@@ -363,5 +363,35 @@ export const SUNNAH_PRAYER_CONTENTS: Record<string, MissionContent> = {
             'Dilakukan 2 rakaat diikuti dengan khutbah dan doa membalikkan selendang/baju.'
         ],
         source: 'HR. Bukhari no. 1012 & Muslim no. 894'
+    },
+    'sunnah_tahiyyatul_masjid': {
+        id: 'sunnah_tahiyyatul_masjid',
+        intro: "Dua rakaat penghormatan saat memasuki rumah Allah, sebelum duduk.",
+        fadhilah: ["Perintah Nabi Muhammad SAW: jika masuk masjid, jangan duduk sebelum sholat dua rakaat (HR. Bukhari no. 444)", "Bentuk penghormatan kepada rumah Allah", "Tetap dianjurkan saat khutbah Jumat berlangsung, dengan rakaat yang ringan (HR. Muslim no. 875)"],
+        niat: {
+            munfarid: { title: "Niat Tahiyyatul Masjid", arabic: "أُصَلِّي سُنَّةَ تَحِيَّةِ الْمَسْجِدِ رَكْعَتَيْنِ لِلهِ تَعَالَى", latin: "Ushalli sunnata tahiyyatil-masjidi rak'ataini lillaahi ta'aalaa", translation: "Aku niat sholat sunnah Tahiyyatul Masjid dua rakaat karena Allah ta'ala." },
+        },
+        guides: ["Waktu: begitu masuk masjid, sebelum duduk.", "Dua rakaat ringan, ditutup salam seperti sholat biasa.", "Jika langsung ikut sholat fardhu atau qobliyah, itu sudah mencukupi."],
+        source: "HR. Bukhari no. 444 & Muslim no. 714"
+    },
+    'sunnah_syuruq': {
+        id: 'sunnah_syuruq',
+        intro: "Dua rakaat setelah matahari naik, bagi yang duduk berdzikir sejak sholat Subuh.",
+        fadhilah: ["Pahala seperti haji dan umrah yang sempurna (HR. Tirmidzi no. 586; dihasankan Al-Albani, dinilai dha'if dalam tahqiq Darussalam)", "Menghidupkan pagi dengan dzikir setelah Subuh"],
+        niat: {
+            munfarid: { title: "Niat Sholat Syuruq", arabic: "أُصَلِّي سُنَّةَ الإِشْرَاقِ رَكْعَتَيْنِ لِلهِ تَعَالَى", latin: "Ushalli sunnatal-isyraaqi rak'ataini lillaahi ta'aalaa", translation: "Aku niat sholat sunnah Isyraq dua rakaat karena Allah ta'ala." },
+        },
+        guides: ["Sholat Subuh berjamaah, lalu tetap duduk berdzikir atau tilawah.", "Tunggu matahari naik setinggi tombak, sekitar 15–20 menit setelah terbit.", "Sholat dua rakaat."],
+        source: "HR. Tirmidzi no. 586"
+    },
+    'sunnah_wudhu': {
+        id: 'sunnah_wudhu',
+        intro: "Dua rakaat setelah wudhu yang sempurna, amalan yang membuat langkah Bilal RA terdengar di surga.",
+        fadhilah: ["Siapa yang berwudhu dengan sempurna lalu sholat dua rakaat dengan khusyuk, diampuni dosanya yang telah lalu (HR. Bukhari no. 159)", "Amalan Bilal RA yang membuat langkahnya terdengar di surga (HR. Bukhari no. 1149)"],
+        niat: {
+            munfarid: { title: "Niat Sholat Sunnah Wudhu", arabic: "أُصَلِّي سُنَّةَ الْوُضُوْءِ رَكْعَتَيْنِ لِلهِ تَعَالَى", latin: "Ushalli sunnatal-wudhuu'i rak'ataini lillaahi ta'aalaa", translation: "Aku niat sholat sunnah Wudhu dua rakaat karena Allah ta'ala." },
+        },
+        guides: ["Kerjakan setelah selesai berwudhu.", "Dua rakaat; usahakan fokus tanpa memikirkan urusan dunia.", "Boleh dikerjakan kapan saja di luar waktu terlarang."],
+        source: "HR. Bukhari no. 159"
     }
 };

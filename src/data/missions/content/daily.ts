@@ -610,4 +610,32 @@ export const DAILY_MISSION_CONTENTS: Record<string, MissionContent> = {
         ],
         source: 'Ijma Ulama'
     },
+    'daily_intention': {
+        id: 'daily_intention',
+        intro: "Setiap amal bergantung pada niatnya. Luruskan niat sebelum memulai hari.",
+        fadhilah: ["Amal dinilai sesuai niatnya (HR. Bukhari no. 1)", "Bekerja, belajar, dan mengurus keluarga bisa bernilai ibadah dengan niat yang benar", "Niat yang lurus menjaga amal dari riya'"],
+        guides: ["Tulis satu niat kebaikan untuk hari ini di Jurnal Niat.", "Buat spesifik: apa yang akan dilakukan, untuk siapa, dan kapan.", "Malam hari, cek lagi apakah niat itu sudah dijalankan."],
+        source: "HR. Bukhari no. 1"
+    },
+    'doa_pemimpin_negeri': {
+        id: 'doa_pemimpin_negeri',
+        intro: "Pemimpin terbaik adalah yang saling mendoakan kebaikan dengan rakyatnya.",
+        fadhilah: ["Saling mendoakan antara pemimpin dan rakyat adalah ciri pemimpin terbaik (HR. Muslim no. 1855)", "Doa untuk kebaikan bersama ikut menjaga keamanan dan keberkahan negeri", "Melatih hati tetap menginginkan kebaikan, termasuk saat tidak setuju"],
+        guides: ["Doakan dengan bahasa sendiri: petunjuk, keadilan, dan amanah bagi para pemimpin.", "Doakan keamanan dan rezeki negeri, seperti doa Nabi Ibrahim AS dalam QS. Al-Baqarah: 126.", "Waktu yang baik: setelah sholat fardhu, saat sujud, atau di sepertiga malam terakhir."],
+        source: "HR. Muslim no. 1855"
+    },
+    'daily_reflection': {
+        id: 'daily_reflection',
+        intro: "Muhasabah adalah menghitung diri sebelum dihitung: apa yang sudah disiapkan untuk hari esok.",
+        fadhilah: ["Menjalankan perintah Allah untuk memperhatikan bekal hari esok (QS. Al-Hasyr: 18)", "Menyadari kekurangan sebelum terlambat", "Membuka jalan taubat dan perbaikan untuk esok hari"],
+        guides: ["Luangkan 3–5 menit sebelum tidur.", "Tanyakan: sholat mana yang terjaga hari ini, dan apa yang perlu diperbaiki?", "Tutup dengan istighfar dan satu niat untuk besok."],
+        source: "QS. Al-Hasyr: 18"
+    },
+    'makeup_fasting_tracker': {
+        id: 'makeup_fasting_tracker',
+        intro: "Puasa Ramadhan yang terlewat karena uzur wajib diganti di hari lain.",
+        fadhilah: ["Menunaikan kewajiban yang Allah tetapkan dalam QS. Al-Baqarah: 184", "Utang kepada Allah lebih berhak untuk ditunaikan (HR. Bukhari no. 1953)", "Lebih tenang menyambut Ramadhan tanpa utang puasa"],
+        guides: ["Hitung jumlah hari yang perlu diganti.", "Pasang niat qadha sejak malam, sebelum Subuh.", "Boleh dicicil dan tidak harus berturut-turut. Usahakan selesai sebelum Ramadhan berikutnya; Aisyah RA mengqadha sampai bulan Sya'ban (HR. Bukhari no. 1950)."],
+        source: "QS. Al-Baqarah: 184"
+    }
 };
