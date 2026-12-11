@@ -29,7 +29,7 @@ import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from "next/link";
-import { Check, Lock, BookOpen, Info, ChevronRight, ChevronLeft, AlertCircle, X, ExternalLink, Clock } from "@/components/ui/icons";
+import { Check, Lock, BookOpen, ChevronRight, ChevronLeft, AlertCircle, X, ExternalLink, Clock } from "@/components/ui/icons";
 import { Mission } from "@/data/missions";
 import { getLocalizedMissionContent } from "@/data/missions";
 import { cn } from "@/lib/utils";
@@ -97,43 +97,44 @@ export default function MissionDetailDialog({
                     ""
                 )}
             >
-                <DialogHeader className="p-6 pb-2 relative">
-                    {/* Custom Close Button */}
-                    <button
-                        onClick={onClose}
-                        aria-label={String(t.a11yClose)}
-                        className={cn(
-                            "absolute right-4 top-4 w-8 h-8 flex items-center justify-center rounded-full transition-colors z-20",
-                            "bg-[rgb(var(--color-surface-subtle))] hover:bg-[rgb(var(--color-primary))]/10"
-                        )}
-                    >
-                        <X className={cn("w-4 h-4", muted)} aria-hidden="true" />
-                    </button>
-                    <div className="flex items-center gap-3">
+                <DialogHeader className="p-4 pb-3 sm:p-6 sm:pb-3 text-left">
+                    {/* Close sits in the row, not on top of it, so it can never cover the reward. */}
+                    <div className="flex items-start gap-3">
                         <div className={cn(
-                            "text-3xl w-12 h-12 rounded-xl flex items-center justify-center border transition-colors shadow-[var(--shadow-card)]",
+                            "size-10 shrink-0 rounded-xl flex items-center justify-center border transition-colors",
                             "bg-[rgb(var(--color-primary))]/10 border-[rgb(var(--color-border))]"
                         )}>
-                            <AppIcon name={mission.iconKey ?? resolveAppIconName(mission.icon)} size="xl" tone="primary" />
+                            <AppIcon name={mission.iconKey ?? resolveAppIconName(mission.icon)} size="lg" tone="primary" />
                         </div>
-                        <div>
-                            <div className="flex items-center gap-2">
-                                <DialogTitle className="text-xl font-bold font-sans">{mission.title}</DialogTitle>
+                        <div className="min-w-0 flex-1">
+                            <DialogTitle className="text-lg font-bold font-sans leading-tight">{mission.title}</DialogTitle>
+                            <p className={cn("text-xs mt-0.5 font-medium", muted)}>{mission.description}</p>
+                            <div className="mt-2 flex flex-wrap items-center gap-1.5">
                                 <span className={cn(
-                                    "text-xs px-1.5 py-0.5 rounded font-bold uppercase tracking-wider shrink-0",
+                                    "text-[11px] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider",
                                     getRulingBadgeClass(mission.ruling)
                                 )}>
                                     {getRulingLabel(mission.ruling, t)}
                                 </span>
+                                <span className={cn(
+                                    "text-[11px] px-2 py-0.5 rounded-full border font-bold text-[rgb(var(--color-accent-strong))]",
+                                    "bg-[rgb(var(--color-accent))]/10 border-[rgb(var(--color-accent))]/20"
+                                )}>
+                                    +{mission.hasanahReward} Hasanah
+                                </span>
                             </div>
-                            <p className={cn("text-xs mt-1 font-medium", muted)}>{mission.description}</p>
                         </div>
-                        <div className={cn(
-                            "ml-auto flex items-center gap-1 px-2 py-1 rounded-full border transition-colors",
-                            "bg-[rgb(var(--color-accent))]/10 border-[rgb(var(--color-accent))]/20"
-                        )}>
-                            <span className="text-xs font-bold text-[rgb(var(--color-accent-strong))]">+{mission.hasanahReward} Hasanah</span>
-                        </div>
+                        <button
+                            type="button"
+                            onClick={onClose}
+                            aria-label={String(t.a11yClose)}
+                            className={cn(
+                                "-mr-2 -mt-2 size-11 shrink-0 flex items-center justify-center rounded-full transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--color-primary))]",
+                                "hover:bg-[rgb(var(--color-primary))]/10"
+                            )}
+                        >
+                            <X className={cn("w-5 h-5", muted)} aria-hidden="true" />
+                        </button>
                     </div>
                 </DialogHeader>
 
@@ -145,10 +146,10 @@ export default function MissionDetailDialog({
                     ) : content ? (
                         <Tabs defaultValue="guide" className="flex-1 flex flex-col">
                             <div className={cn(
-                                "px-6 border-b",
+                                "px-4 sm:px-6 border-b",
                                 "border-[rgb(var(--color-border))] bg-[rgb(var(--color-surface-subtle))]/50"
                             )}>
-                                <TabsList variant="line" className="w-full bg-transparent p-0 h-12 justify-start gap-8 border-none">
+                                <TabsList variant="line" className="w-full bg-transparent p-0 h-10 justify-start gap-6 border-none">
                                     <TabsTrigger
                                         value="guide"
                                         className={cn(
@@ -172,7 +173,7 @@ export default function MissionDetailDialog({
 
                             <TabsContent value="guide" className="flex-1 overflow-hidden m-0 p-0 relative">
                                 <ScrollArea className="h-[300px] sm:h-[400px]">
-                                    <div className="p-6 space-y-6 pb-8">
+                                    <div className="p-4 sm:p-6 space-y-5 pb-6">
                                         {content.intro && (
                                             <p className={cn(
                                                 "text-sm italic p-3 rounded-lg border transition-colors",
@@ -193,17 +194,18 @@ export default function MissionDetailDialog({
                                                 {/* CONDITIONAL RENDERING: Tabs only if Munfarid AND Makmum exist */}
                                                 {content.niat.makmum ? (
                                                     <Tabs defaultValue="sendiri" className="w-full">
+                                                        {/* Height follows the text, so the active segment stays inside the track at any font size. */}
                                                         <TabsList className={cn(
-                                                            "border w-full justify-start h-8 p-1 mb-2",
+                                                            "border w-full h-auto p-0.5 mb-2 rounded-lg gap-0.5",
                                                             "bg-[rgb(var(--color-surface-subtle))] border-[rgb(var(--color-border))]"
                                                         )}>
                                                             <TabsTrigger value="sendiri" className={cn(
-                                                                "text-xs h-6 px-3 transition-colors",
-                                                                "data-[state=active]:bg-[rgb(var(--color-surface))] data-[state=active]:text-[rgb(var(--color-primary-strong))] text-[rgb(var(--color-text-muted))]"
+                                                                "h-auto min-h-9 flex-1 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors",
+                                                                "text-[rgb(var(--color-text-muted))] data-[state=active]:bg-[rgb(var(--color-primary))]/15 data-[state=active]:text-[rgb(var(--color-primary-strong))] data-[state=active]:shadow-none"
                                                             )}>{t.mission_dialog_sholat_sendiri}</TabsTrigger>
                                                             <TabsTrigger value="makmum" className={cn(
-                                                                "text-xs h-6 px-3 transition-colors",
-                                                                "data-[state=active]:bg-[rgb(var(--color-surface))] data-[state=active]:text-[rgb(var(--color-primary-strong))] text-[rgb(var(--color-text-muted))]"
+                                                                "h-auto min-h-9 flex-1 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors",
+                                                                "text-[rgb(var(--color-text-muted))] data-[state=active]:bg-[rgb(var(--color-primary))]/15 data-[state=active]:text-[rgb(var(--color-primary-strong))] data-[state=active]:shadow-none"
                                                             )}>{t.mission_dialog_sholat_makmum}</TabsTrigger>
                                                         </TabsList>
                                                         <TabsContent value="sendiri" className="mt-0">
@@ -342,19 +344,19 @@ export default function MissionDetailDialog({
 
                             <TabsContent value="info" className="flex-1 overflow-hidden m-0 p-0">
                                 <ScrollArea className="h-[300px] sm:h-[400px]">
-                                    <div className="p-6 space-y-6">
+                                    <div className="p-4 sm:p-6 space-y-5">
                                         {content.fadhilah && (
                                             <div className="space-y-3">
                                                 <h3 className="flex items-center gap-2 text-sm font-bold text-[rgb(var(--color-accent-strong))]">
                                                     <SparklesIcon className="w-4 h-4" /> {t.mission_dialog_fadhilah}
                                                 </h3>
-                                                <ul className="space-y-2">
+                                                <ul className={cn(
+                                                    "divide-y rounded-lg border text-sm",
+                                                    "bg-[rgb(var(--color-accent))]/5 border-[rgb(var(--color-accent))]/20 divide-[rgb(var(--color-accent))]/15 text-[rgb(var(--color-text))]"
+                                                )}>
                                                     {content.fadhilah.map((item: string, idx: number) => (
-                                                        <li key={idx} className={cn(
-                                                            "flex gap-2 text-sm p-3 rounded-lg border transition-colors",
-                                                            "bg-[rgb(var(--color-accent))]/10 border-[rgb(var(--color-accent))]/20 text-[rgb(var(--color-text-muted))]"
-                                                        )}>
-                                                            <span className="text-[rgb(var(--color-accent-strong))]">|</span>
+                                                        <li key={idx} className="flex gap-2 px-3 py-2 leading-snug">
+                                                            <span aria-hidden="true" className="mt-[0.45em] size-1.5 shrink-0 rounded-full bg-[rgb(var(--color-accent-strong))]" />
                                                             {item}
                                                         </li>
                                                     ))}
@@ -451,20 +453,20 @@ export default function MissionDetailDialog({
                         </Tabs>
                     ) : (
                         // Fallback purely for missions without extended content
-                        <div className="p-6 flex flex-col items-center justify-center flex-1 text-center space-y-4">
-                            <Info className="w-12 h-12 text-[rgb(var(--color-text-muted))]" />
-                            <p className="text-sm max-w-[200px] text-[rgb(var(--color-text-muted))]">
-                                {t.mission_dialog_no_content}
-                            </p>
+                        // Without detail content the header already says what to do; only the dalil is left to show.
+                        <div className="px-4 pb-4 sm:px-6">
+                            {!mission.dalil && (
+                                <p className="text-sm text-[rgb(var(--color-text-muted))]">{t.mission_dialog_no_content}</p>
+                            )}
                             {mission.dalil && (() => {
                                 const resolvedSpiritual = resolveReferenceForMission(mission);
                                 const targetUrl = resolvedSpiritual?.targetUrl;
                                 return (
                                     <div className={cn(
-                                        "mt-4 p-4 rounded-xl border w-full text-center shadow-[var(--shadow-card)]",
+                                        "flex flex-wrap items-baseline gap-x-2 gap-y-1 px-3 py-2.5 rounded-lg border",
                                         "bg-[rgb(var(--color-surface-subtle))] border-[rgb(var(--color-border))]"
                                     )}>
-                                        <p className="text-xs font-bold mb-1 text-[rgb(var(--color-primary-strong))]">{t.mission_dialog_dalil_label}</p>
+                                        <p className="text-xs font-bold text-[rgb(var(--color-primary-strong))]">{t.mission_dialog_dalil_label}</p>
                                         {targetUrl ? (
                                             <Link
                                                 href={targetUrl}
