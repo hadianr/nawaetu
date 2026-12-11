@@ -14,7 +14,7 @@ Quran, prayer, hadith and Sirah you can check, and a daily habit built around <i
 </p>
 
 <p align="center">
-  <a href="https://github.com/hadianr/nawaetu/releases"><img src="https://img.shields.io/badge/Version-v1.16.0-158057" alt="Version"></a>
+  <a href="https://github.com/hadianr/nawaetu/releases"><img src="https://img.shields.io/badge/Version-v1.17.0-158057" alt="Version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL_v3-blue.svg" alt="License: AGPL v3"></a>
   <a href="https://nawaetu.com"><img src="https://img.shields.io/badge/Live-nawaetu.com-158057" alt="Live at nawaetu.com"></a>
   <img src="https://img.shields.io/badge/Price-Free%2C_no_ads-D6AC56" alt="Free, no ads">

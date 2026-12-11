@@ -6,6 +6,189 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [1.17.0] - 2026-12-11
+
+### Added
+- **Licensed adhan recordings, same in web preview and Android alerts**
+- **Add detail content for the 19 missions without it**
+- **Personalize Daily Reflection by gender and Friday**
+- **Show disputed grades as disputed**
+- **Link every mission hadith to the library**
+- **Add hadith and dua shortcuts to quick access**
+- **Link every hadith to a source readers can check**
+- **Add hadiths on bullying, privacy, quarter life crisis and disasters**
+- **Add five civic hadiths on public money and accountable leadership**
+- **Show the book source under every sirah section**
+- **Give every dua and hadith its own page**
+- **Link the Chrome extension and GitHub repo as Nawaetu profiles**
+- **Submit changed URLs to IndexNow**
+- **Serve qibla, dhikr and mentor pages to crawlers with FAQs**
+- **Give the profile dialog an identity and one account card**
+- **Summarise the journey in one row and leave detail to stats**
+- **Name levels by journey stage on stats and profile**
+- **Turn global impact into worship together**
+- **Add last-ten-nights guidance during haid or nifas**
+- **Add udzur mode to prayer check-in, missions and stats**
+- **Add hadiths on haid, nifas and istihadah**
+- **Add missions for days of haid and nifas**
+- **Add flower, shower head, calendar heart and headphones**
+- **Pause prayer alerts and streak reminders during udzur**
+- **Sync excused dates and rebuild the server streak**
+- **Add user_excused_days table**
+- **Let excused days bridge the streak**
+- **Add haid and nifas period logic**
+- **Animate the check mark on check-in**
+- **Use Muslim and hijab icons for gender choices**
+- **Add an Islamic icon set and remap mission icons**
+- **Ramadan-aware markers, month card and day notes**
+- **Fasting cautions for late Sya'ban and Friday alone**
+- **Theme colour slots and a hilal animation**
+- **Track sign-up, login and infaq conversions**
+- **Add an English About page at /en/about**
+- **Tag push notification links with UTM**
+- **Replace the social card with a 1200x630 brand card**
+- **Generate all icons from one flat vector mark**
+- **Load a two-font system with next/font**
+- **Default new users to a warm Daylight theme**
+
+### Performance
+- **Load the animation player after first paint**
+
+### Improved
+- **Bump protobufjs from 7.6.5 to 7.6.6 (#357)**
+- **Bump framer-motion from 14.14.0 to 15.0.1**
+- **Bump eslint-config-next**
+- **Bump the production-dependencies group with 17 updates**
+- **Bump minimatch from 11.0.8 to 11.0.10**
+- **Replace the CLA bot with a pull request checkbox**
+- **Add hadith:verify to check the library against sunnah.com**
+- **Bump the production-dependencies group with 6 updates**
+- **Bump websocket-driver from 0.7.5 to 0.8.3**
+- **Bump fast-xml-parser from 5.12.0 to 5.12.1**
+- **Bump terser from 5.49.2 to 5.51.4**
+- **Bump the development-dependencies group with 7 updates**
+- **Keep the CLA check out of the maintainer's way**
+- **Add contributor license agreement**
+- **Bump cross-spawn from 7.0.6 to 7.1.2**
+- **Bump glob from 14.0.5 to 14.0.7**
+- **Sign release bundles from environment variables**
+- **Prepare release 1.16.0 with versionCode 3 and assetlinks**
+- **Drop the old title feature leftovers**
+- **Bump the production-dependencies group with 5 updates**
+- **Bump @testing-library/jest-dom from 7.0.1 to 8.0.0**
+- **Bump the development-dependencies group with 2 updates**
+- **Drop hasanah previews from prayer check-in tiles**
+- **Drop the reward chip from mission list rows**
+- **Release 1.10.0 and correct the README**
+- **Remove dead and duplicated rules from globals.css**
+- **Route every Lucide import through one reviewed list**
+- **Bump the production-dependencies group across 1 directory with 11 updates**
+- **Bump jsdom from 30.1.3 to 31.0.1**
+- **Bump the development-dependencies group across 1 directory with 2 updates**
+- **Remove the unused journey_done_dates key**
+- **Update the README version badge whatever its colour**
+- **Move switch, select and mission styling into components**
+- **One card radius and one label letter-spacing**
+- **One elevation scale, no decorative glows or pulses**
+- **Remove decorative glow blobs and gradient headings**
+- **Stop repainting text in daylight and use the real app icon**
+- **Drop daylight overrides for classes no longer used**
+- **Match TWA colours to the light default theme**
+
+### Fixed
+- **Compact mission dialog on mobile**
+- **Keep the 100-day habit checked after a sync**
+- **Name the next prayer Jumat on Friday for men**
+- **Link mission dalil to the hadith library**
+- **Pair each book with its own number when linking a dalil**
+- **Add verified numbers to remaining hadith citations**
+- **Correct Ramadhan evidence and remove munkar hadith**
+- **Match dua citations to their sources**
+- **Correct library citations, grades and weak entries**
+- **Cite verified hadith and drop fabricated virtues**
+- **Give long dhikr room and a full-text view on small phones**
+- **Stack the journey action under its text on narrow cards**
+- **Keep the journey action beside its text on small phones**
+- **Show surahs as one-row list items on phones**
+- **Compact surah and journey cards on small screens**
+- **Stop cutting off journey and surah text at large font sizes**
+- **Show chat date and time in the app language**
+- **Raise minSdk to 24 and trust the Play app signing key**
+- **Put the period-ended action in the banner's title row**
+- **Translate the Qibla note, load-more and Zen Mode labels**
+- **Fit small phones (320 px) without cutting content off**
+- **Call donors Pendukung Nawaetu instead of Muhsinin**
+- **Count udzur days fairly and say what the numbers mean**
+- **Correct hadith number for Tirmidzi collection and update tests**
+- **Name both books for hadiths in two collections**
+- **Cite the haid hadith as Bukhari 304**
+- **Let tab callers set the selected colour in dark mode**
+- **Use one theme colour scheme for ruling badges**
+- **Size the counter to tablet screens**
+- **Load the whole month when navigating past the loaded window**
+- **Keep bottom nav labels on one line**
+- **One completion signal instead of check then sparkles**
+- **Show long dhikr in full and let it scroll**
+- **Fix dialog issues found by clicking through every dialog**
+- **Localize the dhikr stats dialog and fix its contrast**
+- **Name the journey ring and streak milestone progress bars**
+- **Raise text contrast flagged by the axe re-sweep**
+- **Show mission lock reasons in the user's language**
+- **Remove leftover em dashes, tracked uppercase and decorative Sparkles**
+- **Replace class-matching CSS patches with card shadow classes**
+- **Translate leftover single-language messages**
+- **Translate the donation and payment-success dialogs**
+- **Stop replacing page titles with the home title**
+- **Translate the credits label, intro and name fallback**
+- **Recover settings encoded by the old storage adapter**
+- **Label the edit controls and keep focus on logout confirm**
+- **Name icon buttons and make chat history a dialog**
+- **Accept only id or en as the stored locale**
+- **Drop the unused storage permission and dead options call**
+- **Make surah rows and category cards real buttons**
+- **Expose which range toggle is selected**
+- **Show a wait cursor only while the form is sending**
+- **Make the story share sheet a real dialog**
+- **Let one Escape close Jump to Verse and Display Settings**
+- **Ask for location instead of retrying without one**
+- **Match the manifest theme color to the app canvas**
+- **Name glyph buttons and follow the language toggle**
+- **Use the app palette, a 12px floor and no looping motion**
+- **Translate the daily prayer tracker and name its toggles**
+- **Translate the Sirah context banner and correct its text**
+- **Give native selects the strong control border**
+- **Set the document language before first paint**
+- **Name the action on generic "Start now" buttons**
+- **Drop decorative emoji from toasts, greetings and push titles**
+- **Stop restyling components by theme name in globals.css**
+- **Use normal case for labels, keep caps for metadata chips**
+- **Reserve the Sparkles icon for virtue and reward**
+- **Remove decorative backdrop blur**
+- **Name icon controls and make focus and keyboard use work**
+- **Make settings labels and the closing line readable**
+- **Give every route a main landmark and one h1**
+- **Keep header and rank row readable at 320px**
+- **Replace em dashes in interface text**
+- **Replace off-palette and invalid color values with tokens**
+- **Meet AA in every theme and repair the dark variant**
+- **Raise small text to 12px and use opaque strong text colors**
+- **Build when the last deployed commit is outside Vercel's clone**
+- **Give the manifest a stable id and a tagged start URL**
+- **Link a dalil only to the hadith or dua it cites**
+- **Label the Quran recitation dalil as Muslim 804**
+- **State AGPLv3 as the only licence**
+- **Shorter link-preview description for the home page**
+- **Skip Vercel builds only when nothing but docs changed since the last deploy**
+- **Keep the counter inside its space on short screens**
+- **Visible keyboard focus in light themes**
+- **No Emerald frame for unonboarded users with a legacy theme**
+- **Escape values serialised into the pre-paint script**
+- **Use primary-strong for primary-light text**
+- **Repair invalid colour syntax and accent text on tints**
+- **Add accentStrong so accent text passes AA in light themes**
+- **Readable text on primary fills and in light status colours**
+
+
 ## [1.16.0] - 2026-10-16
 
 ### Added
