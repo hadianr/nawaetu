@@ -103,6 +103,7 @@ export function useFCM() {
                             deviceType: "web",
                             timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
                             locale: localStorage.getItem(STORAGE_KEYS.SETTINGS_LOCALE as string),
+                            muadzin: localStorage.getItem(STORAGE_KEYS.SETTINGS_MUADZIN),
                             userLocation,
                             prayerPreferences,
                         }),

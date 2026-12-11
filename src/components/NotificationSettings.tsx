@@ -93,6 +93,7 @@ export default function NotificationSettings() {
                     prayerPreferences: preferences,
                     userLocation: getAlertLocation(),
                     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                    muadzin: localStorage.getItem(STORAGE_KEYS.SETTINGS_MUADZIN),
                 }),
             });
             if (response.ok) {
@@ -125,6 +126,7 @@ export default function NotificationSettings() {
                         userLocation: getAlertLocation(),
                         timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
                         locale,
+                        muadzin: localStorage.getItem(STORAGE_KEYS.SETTINGS_MUADZIN),
                     }),
                 });
                 if (!subscription.ok) throw new Error("Unable to re-register notification device");
@@ -220,6 +222,7 @@ export default function NotificationSettings() {
                                 userLocation,
                                 timezone,
                                 locale,
+                                muadzin: localStorage.getItem(STORAGE_KEYS.SETTINGS_MUADZIN),
                             }),
                         });
                         if (!response.ok) {

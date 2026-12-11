@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="adzanChannelName">Prayer time adhan (%1$s)</string>
+  <string name="adzanChannelDescription">Plays the full adhan when a prayer time begins.</string>
+</resources>

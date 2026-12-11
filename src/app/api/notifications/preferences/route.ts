@@ -21,6 +21,7 @@ import { db } from "@/db";
 import { pushSubscriptions } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { getServerSession } from "@/lib/auth";
+import { isMuadzinId } from "@/data/settings-data";
 
 export const maxDuration = 30;
 
@@ -68,6 +69,41 @@ export async function POST(req: NextRequest) {
         } else {
             return NextResponse.json({ error: "Subscription not found" }, { status: 404 });
         }
+    } catch {
+        return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
+    }
+}
+
+/**
+ * Changes only the muadzin of one device, so the Android app plays the newly chosen adhan. Location,
+ * timezone and prayer choices are left as they are.
+ */
+export async function PATCH(req: NextRequest) {
+    try {
+        const { token, muadzin } = await req.json();
+        if (!token) return NextResponse.json({ error: "Token is required" }, { status: 400 });
+        if (!isMuadzinId(muadzin)) return NextResponse.json({ error: "Unknown muadzin" }, { status: 400 });
+
+        const [existing] = await db
+            .select({ userId: pushSubscriptions.userId })
+            .from(pushSubscriptions)
+            .where(eq(pushSubscriptions.token, token))
+            .limit(1);
+        if (!existing) return NextResponse.json({ error: "Subscription not found" }, { status: 404 });
+
+        // Same rule as POST: an account's subscription only by that account, a guest's with its token.
+        if (existing.userId) {
+            const session = await getServerSession();
+            if (session?.user?.id !== existing.userId) {
+                return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+            }
+        }
+
+        await db
+            .update(pushSubscriptions)
+            .set({ muadzin, updatedAt: new Date() })
+            .where(eq(pushSubscriptions.token, token));
+        return NextResponse.json({ success: true });
     } catch {
         return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
     }

@@ -17,12 +17,25 @@
  */
 
 // Muadzin / Adzan Sound Options
+// Only recordings whose license allows bundling: the Android app plays the same files as its prayer
+// alert sounds (android/app/src/main/res/raw/adzan_<id>.m4a, credits in android/AUDIO_CREDITS.md).
+// Adding one also needs its raw file and an entry in DelegationService.ADZAN_SOUNDS.
 export const MUADZIN_OPTIONS = [
-    { id: "makkah", label: "Makkah", description: "Sheikh Ali Mullah", audio_url: "https://raw.githubusercontent.com/achaudhry/adhan/master/Adhan-Makkah.mp3" },
-    { id: "madinah", label: "Madinah", description: "Sheikh Abdul Rahman", audio_url: "https://raw.githubusercontent.com/achaudhry/adhan/master/Adhan-Madinah.mp3" },
-    { id: "egypt", label: "Mesir", description: "Sheikh Abdul Basit", audio_url: "https://www.ayouby.com/multimedia/Call_of_Prayer/Athan_AB.mp3" },
-    { id: "mishary", label: "Mishary Rashid", description: "Kuwait", audio_url: "https://raw.githubusercontent.com/achaudhry/adhan/master/Adhan-Mishary-Rashid-Al-Afasy.mp3" },
+    { id: "aaqib_azeez", label: "Aaqib Azeez", description: "CC0 · Wikimedia Commons", audio_url: "/audio/adzan-aaqib-azeez.m4a", source_url: "https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3" },
+    // CC BY-SA 4.0: the author, source and license must stay visible wherever it is offered.
+    { id: "dasupremo", label: "daSupremo", description: "daSupremo · CC BY-SA 4.0 · Wikimedia Commons", audio_url: "/audio/adzan-dasupremo.m4a", source_url: "https://commons.wikimedia.org/wiki/File:Athan_during_Ramadan_2.wav" },
+    { id: "bagustris", label: "bagustris", description: "CC0 · Freesound", audio_url: "/audio/adzan-bagustris.m4a", source_url: "https://freesound.org/s/508441/" },
 ];
+
+/** True for an id that is offered now; anything else is not stored. */
+export function isMuadzinId(id: unknown): id is string {
+    return typeof id === "string" && MUADZIN_OPTIONS.some(m => m.id === id);
+}
+
+/** The chosen muadzin, or the first one when the saved choice is no longer offered. */
+export function getMuadzin(id: string | null | undefined) {
+    return MUADZIN_OPTIONS.find(m => m.id === id) ?? MUADZIN_OPTIONS[0];
+}
 
 // Quran Reciter Options (using quran.com API identifiers)
 export const QURAN_RECITER_OPTIONS = [
@@ -51,7 +64,7 @@ export const LANGUAGE_OPTIONS = [
 
 // Default Settings
 export const DEFAULT_SETTINGS = {
-    muadzin: "makkah",
+    muadzin: "aaqib_azeez",
     reciter: 7, // Mishary Rashid
     calculationMethod: 20, // Kemenag RI
     versesPerPage: 25,

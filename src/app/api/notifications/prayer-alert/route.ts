@@ -145,13 +145,14 @@ export async function POST(req: NextRequest) {
 
         // Lazy: this cron fires every minute and most runs send nothing, so only
         // query users once a prayer is actually due (and never in sync mode).
-        let localeByUserPromise: Promise<Map<string, unknown>> | null = null;
-        const getLocaleByUser = () => (localeByUserPromise ??= (async () => {
+        // Account settings give the notification language and the muadzin whose adhan the Android app plays.
+        let settingsByUserPromise: Promise<Map<string, Record<string, unknown> | null>> | null = null;
+        const getSettingsByUser = () => (settingsByUserPromise ??= (async () => {
             const userIds = [...new Set(subscriptions.map((sub) => sub.userId).filter((id): id is string => Boolean(id)))];
             const userRows = userIds.length
                 ? await db.select({ id: users.id, settings: users.settings }).from(users).where(inArray(users.id, userIds))
                 : [];
-            return new Map(userRows.map((user) => [user.id, (user.settings as Record<string, unknown> | null)?.locale]));
+            return new Map(userRows.map((user) => [user.id, user.settings as Record<string, unknown> | null]));
         })());
 
         if (subscriptions.length === 0) {
@@ -315,7 +316,7 @@ export async function POST(req: NextRequest) {
                     // database write: slow with a few hundred subscribers in one place, since they all fall due in the same minute.
                     const due: Array<{ id: string; message: Message }> = [];
                     const settled = new Set<string>(); // nothing more to do for these this prayer: deduplicated or switched off
-                    const localeByUser = await getLocaleByUser();
+                    const settingsByUser = await getSettingsByUser();
                     for (const sub of subs) {
                         // 5. Deduplication (DB-based for precision)
                         const lastSentMap = parseJsonField<Record<string, string>>(sub.lastNotificationSent) ?? {};
@@ -334,8 +335,9 @@ export async function POST(req: NextRequest) {
                         }
 
                         // 7. Prepare the notification
-                        const copy = getPrayerNotificationCopy(localeByUser.get(sub.userId ?? "") ?? sub.locale, activePrayer);
-                        due.push({ id: sub.id, message: buildPrayerMessage(sub.token, activePrayer, copy, req.url) });
+                        const settings = settingsByUser.get(sub.userId ?? "");
+                        const copy = getPrayerNotificationCopy(settings?.locale ?? sub.locale, activePrayer);
+                        due.push({ id: sub.id, message: buildPrayerMessage(sub.token, activePrayer, copy, req.url, settings?.muadzin ?? sub.muadzin) });
                     }
 
                     const outcome = due.length > 0 ? await sendAlerts(messagingAdmin, due) : { sent: [], failed: [], invalid: [] };

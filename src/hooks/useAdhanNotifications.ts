@@ -20,7 +20,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePrayerTimesContext } from "@/context/PrayerTimesContext";
-import { MUADZIN_OPTIONS } from "@/data/settings-data";
+import { getMuadzin } from "@/data/settings-data";
 import { getStorageService } from "@/core/infrastructure/storage";
 import { STORAGE_KEYS } from "@/lib/constants/storage-keys";
 import type { PrayerPreferences } from "@/types/notifications";
@@ -61,11 +61,7 @@ export function useAdhanNotifications() {
         }
 
         // Get selected Muadzin
-        const muadzinId = storage.getOptional<string>(STORAGE_KEYS.SETTINGS_MUADZIN) || "makkah";
-        const selectedMuadzin = MUADZIN_OPTIONS.find(m => m.id === muadzinId);
-
-        // If Muzammil (no audio) or not found, fallback to Makkah or silent
-        if (!selectedMuadzin || !selectedMuadzin.audio_url) return;
+        const selectedMuadzin = getMuadzin(storage.getOptional<string>(STORAGE_KEYS.SETTINGS_MUADZIN));
 
         try {
             const newAudio = new Audio(selectedMuadzin.audio_url);

@@ -57,7 +57,7 @@ android {
         applicationId "com.nawaetu.app"
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 3
+        versionCode 4
         versionName "1.16.0"
 
         // The name for the application

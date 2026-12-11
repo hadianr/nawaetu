@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
-import { POST } from "./route";
+import { PATCH, POST } from "./route";
 import { db } from "@/db";
 import { getServerSession } from "@/lib/auth";
 
@@ -58,5 +58,30 @@ describe("POST /api/notifications/preferences", () => {
         await POST(request());
         expect(written).toHaveLength(1);
         expect(written[0]).toHaveProperty("nextAlertAt", null);
+    });
+});
+
+describe("PATCH /api/notifications/preferences", () => {
+    beforeEach(() => { vi.clearAllMocks(); written.length = 0; });
+
+    const patch = (body: Record<string, unknown>) =>
+        PATCH(new NextRequest("https://nawaetu.app/api/notifications/preferences", { method: "PATCH", body: JSON.stringify(body) }));
+
+    it("changes only the muadzin of a guest device, so its alerts play the chosen adhan", async () => {
+        stubSubscription(null);
+        vi.mocked(getServerSession).mockResolvedValue(null as never);
+        expect((await patch({ token: "device-token", muadzin: "dasupremo" })).status).toBe(200);
+        expect(written).toHaveLength(1);
+        expect(written[0]).toMatchObject({ muadzin: "dasupremo" });
+        // Location, timezone and prayer choices are not touched.
+        expect(Object.keys(written[0]).sort()).toEqual(["muadzin", "updatedAt"]);
+    });
+
+    it("refuses an unknown muadzin and a stranger changing an account's device", async () => {
+        const where = stubSubscription("user-1");
+        vi.mocked(getServerSession).mockResolvedValue(null as never);
+        expect((await patch({ token: "device-token", muadzin: "makkah" })).status).toBe(400);
+        expect((await patch({ token: "device-token", muadzin: "dasupremo" })).status).toBe(401);
+        expect(where).not.toHaveBeenCalled();
     });
 });

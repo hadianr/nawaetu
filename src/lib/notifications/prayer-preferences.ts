@@ -84,3 +84,22 @@ export function setPrayerAlertPause(pausedUntil: string | null): Promise<void> {
     }
     return savePrayerPreferences(token, { ...readPrayerPreferences(), pausedUntil });
 }
+
+/**
+ * Tells this device's subscription which muadzin to use, so the Android app's prayer alert plays the adhan the
+ * user just chose. A guest has no account settings, so this is the only place the server learns it. A device
+ * without notifications has nothing to update.
+ */
+export async function saveDeviceMuadzin(muadzin: string): Promise<void> {
+    const token = localStorage.getItem("fcm_token");
+    if (!token) return;
+    try {
+        await fetch("/api/notifications/preferences", {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ token, muadzin }),
+        });
+    } catch {
+        // Offline: the next subscription refresh sends the stored choice with it.
+    }
+}

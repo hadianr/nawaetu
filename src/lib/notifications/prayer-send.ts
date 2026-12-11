@@ -3,6 +3,7 @@ import type { Message, Messaging } from "firebase-admin/messaging";
 import { db } from "@/db";
 import { pushSubscriptions } from "@/db/schema";
 import { logger } from "@/lib/logger";
+import { getMuadzin } from "@/data/settings-data";
 
 /** FCM accepts at most 500 messages in one sendEach call, and 500 ids keeps the SQL lists short. */
 export const BATCH_SIZE = 500;
@@ -12,7 +13,15 @@ const PRAYER_ALERT_PATH = "/?utm_source=push&utm_medium=notification&utm_campaig
 
 const INVALID_TOKEN_CODES = new Set(["messaging/invalid-registration-token", "messaging/registration-token-not-registered"]);
 
-export function buildPrayerMessage(token: string, prayer: string, copy: { title: string; body: string }, origin: string): Message {
+/**
+ * The Android app reads the tag to pick the adhan: "prayer-<prayer>@<muadzin>" plays that muadzin's recording,
+ * the same file as the web preview. An unknown or missing choice falls back to the first recording.
+ */
+export function prayerTag(prayer: string, muadzin?: unknown): string {
+    return `prayer-${prayer.toLowerCase()}@${getMuadzin(typeof muadzin === "string" ? muadzin : null).id}`;
+}
+
+export function buildPrayerMessage(token: string, prayer: string, copy: { title: string; body: string }, origin: string, muadzin?: unknown): Message {
     const { title, body } = copy;
     return {
         token,
@@ -31,7 +40,7 @@ export function buildPrayerMessage(token: string, prayer: string, copy: { title:
                 body,
                 icon: "/icon-192x192.png?v=1.5.7",
                 badge: "/icon-192x192.png?v=1.5.7",
-                tag: `prayer-${prayer.toLowerCase()}`,
+                tag: prayerTag(prayer, muadzin),
                 requireInteraction: true,
                 renotify: true,
                 vibrate: [200, 100, 200],

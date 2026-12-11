@@ -132,6 +132,7 @@ is left alone, because it may be one being created.
 The engine listens for `sync_login_settled` until it has started, not once: a failed login attempt announces it too.
 
 Guest push subscriptions store the language the device chose (`push_subscription.locale`, migration 0020); the prayer-alert job uses an account's own language first.
+They also store the muadzin the device chose (`push_subscription.muadzin`, migration 0024), sent when the device subscribes and by `PATCH /api/notifications/preferences` when the choice changes; the job uses an account's own `settings.muadzin` first and tags the alert `prayer-<prayer>@<muadzin>`, which the Android app reads to play that muadzin's adhan.
 
 The old full-state upload (the whole local state in one body) is gone. `api/user/sync/route.ts` answers it with 410
 `outdated_client`; the app reloads itself onto the new version and the data on the device is untouched.

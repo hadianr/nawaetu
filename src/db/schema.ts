@@ -405,6 +405,9 @@ export const pushSubscriptions = pgTable("push_subscription", {
     // Notification language chosen on the device ("id" | "en"). Guests have no account settings to read it from.
     locale: text("locale"),
 
+    // Muadzin whose adhan this device plays (an id from MUADZIN_OPTIONS). Guests have no account settings to read it from.
+    muadzin: text("muadzin"),
+
     // Track last sent notification for each prayer to prevent duplicates (JSON: { fajr: "2024-02-11", dhuhr: "2024-02-11" })
     lastNotificationSent: jsonb("last_notification_sent"),
 

@@ -39,4 +39,7 @@
     }]
     
   </string>  
+  <!-- Notification channel for prayer time alerts (DelegationService). -->
+  <string name="adzanChannelName">Adzan waktu sholat (%1$s)</string>
+  <string name="adzanChannelDescription">Adzan lengkap saat masuk waktu sholat.</string>
 </resources>

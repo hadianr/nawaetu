@@ -17,6 +17,7 @@
  */
 
 import { NextRequest, NextResponse } from "next/server";
+import { isMuadzinId } from "@/data/settings-data";
 import { getServerSession } from "@/lib/auth";
 import { db } from "@/db";
 import { pushSubscriptions, users } from "@/db/schema";
@@ -75,7 +76,7 @@ export async function POST(req: NextRequest) {
         const userId = session?.user?.id ?? null;
         const sessionEmail = session?.user?.email ?? null;
 
-        const { token, deviceType, timezone, userLocation, prayerPreferences, locale } = await req.json();
+        const { token, deviceType, timezone, userLocation, prayerPreferences, locale, muadzin } = await req.json();
 
         if (!token) {
             return NextResponse.json({ error: "Token is required" }, { status: 400 });
@@ -109,6 +110,8 @@ export async function POST(req: NextRequest) {
             nextAlertAt: null,
             // Only a known language is stored, and a request that does not say keeps what is already there.
             ...(locale === "id" || locale === "en" ? { locale } : {}),
+            // The same for the muadzin: only an offered id, and silence keeps the stored one.
+            ...(isMuadzinId(muadzin) ? { muadzin } : {}),
         };
 
         let validUserId: string | null = null;
