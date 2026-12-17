@@ -28,6 +28,27 @@ import { escapeHtml } from "@/lib/sanitize";
 const MAX_FEEDBACK_PER_HOUR = 5;
 const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
 const MAX_IMAGES_COUNT = 3;
+const TELEGRAM_CAPTION_LIMIT = 1024; // Telegram rejects longer photo captions (Sentry JAVASCRIPT-NEXTJS-2S)
+
+async function sendTelegramText(botToken: string, chatId: string, text: string, parseMode: string) {
+    const tgRes = await fetchWithTimeout(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            chat_id: chatId,
+            text,
+            parse_mode: parseMode,
+        }),
+    }, { timeoutMs: 10_000 });
+
+    if (!tgRes.ok) {
+        const errText = await tgRes.text();
+        logger.error("Telegram sendMessage API failed", new Error(errText), { route: "/api/feedback" });
+        throw new Error("Gagal mengirim pesan ke Telegram.");
+    }
+}
 
 export const maxDuration = 30;
 
@@ -165,25 +186,18 @@ export async function POST(req: NextRequest) {
 
         if (botToken && chatId) {
             try {
+                // A long report does not fit a photo caption: send the full text first, then the photos with a short caption.
+                const captionFits = captionText.length <= TELEGRAM_CAPTION_LIMIT;
+                const photoCaption = captionFits
+                    ? captionText
+                    : `<b>${reportTitle}</b>\n<i>Detail lengkap ada di pesan sebelumnya.</i>`;
+                if (screenshots.length > 0 && !captionFits) {
+                    await sendTelegramText(botToken, chatId, captionText, parseMode);
+                }
+
                 if (screenshots.length === 0) {
                     // Send text message only
-                    const tgRes = await fetchWithTimeout(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                        },
-                        body: JSON.stringify({
-                            chat_id: chatId,
-                            text: captionText,
-                            parse_mode: parseMode,
-                        }),
-                    }, { timeoutMs: 10_000 });
-
-                    if (!tgRes.ok) {
-                        const errText = await tgRes.text();
-                        logger.error("Telegram sendMessage API failed", new Error(errText), { route: "/api/feedback" });
-                        throw new Error("Gagal mengirim pesan ke Telegram.");
-                    }
+                    await sendTelegramText(botToken, chatId, captionText, parseMode);
                 } else if (screenshots.length === 1) {
                     // Send single photo
                     const file = screenshots[0];
@@ -191,7 +205,7 @@ export async function POST(req: NextRequest) {
                     tgFormData.append("chat_id", chatId);
                     const blob = new Blob([await file.arrayBuffer()], { type: file.type });
                     tgFormData.append("photo", blob, file.name);
-                    tgFormData.append("caption", captionText);
+                    tgFormData.append("caption", photoCaption);
                     tgFormData.append("parse_mode", parseMode);
 
                     const tgRes = await fetchWithTimeout(`https://api.telegram.org/bot${botToken}/sendPhoto`, {
@@ -212,7 +226,7 @@ export async function POST(req: NextRequest) {
                     const media = screenshots.map((file, index) => ({
                         type: "photo",
                         media: `attach://photo_${index}`,
-                        caption: index === 0 ? captionText : undefined,
+                        caption: index === 0 ? photoCaption : undefined,
                         parse_mode: index === 0 ? parseMode : undefined,
                     }));
 
