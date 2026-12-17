@@ -31,23 +31,31 @@ describe('DbSyncRepository mission day', () => {
         captured.rows = [];
         captured.evidence = [];
     });
+    // Dates must stay inside the 30-day sync window, so derive them from today.
+    const dayOffset = (offset: number) => {
+        const d = new Date(`${new Date().toISOString().slice(0, 10)}T00:00:00Z`);
+        d.setUTCDate(d.getUTCDate() + offset);
+        return d.toISOString().slice(0, 10);
+    };
 
     it('files a 04:30 WIB completion under the user\'s local day using the timezone', async () => {
-        const completedAt = new Date('2026-11-11T04:30:00+07:00').toISOString();
+        const day = dayOffset(-1);
+        const completedAt = new Date(`${day}T04:30:00+07:00`).toISOString();
         await new DbSyncRepository('u1').syncMissionsBatch([
             { id: 'tasbih_99', completedAt, hasanahEarned: 30, timezone: 'Asia/Jakarta' },
         ]);
 
-        expect(captured.rows[0]).toMatchObject({ completedDate: '2026-11-11' });
-        expect(captured.evidence[0]).toMatchObject({ sourceId: 'tasbih_99:2026-11-11', localDate: '2026-11-11', timezone: 'Asia/Jakarta' });
+        expect(captured.rows[0]).toMatchObject({ completedDate: day });
+        expect(captured.evidence[0]).toMatchObject({ sourceId: `tasbih_99:${day}`, localDate: day, timezone: 'Asia/Jakarta' });
     });
 
     it('prefers the date the client sends over any guess from the timestamp', async () => {
+        const day = dayOffset(0);
         await new DbSyncRepository('u1').syncMissionsBatch([
-            { id: 'tasbih_99', completedAt: '2026-11-10T21:30:00.000Z', completedDate: '2026-11-11', hasanahEarned: 30 },
+            { id: 'tasbih_99', completedAt: `${dayOffset(-1)}T21:30:00.000Z`, completedDate: day, hasanahEarned: 30 },
         ]);
 
-        expect(captured.rows[0]).toMatchObject({ completedDate: '2026-11-11' });
+        expect(captured.rows[0]).toMatchObject({ completedDate: day });
     });
 });
 
