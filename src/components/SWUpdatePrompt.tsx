@@ -104,7 +104,7 @@ export default function SWUpdatePrompt() {
                     }
                 });
             });
-        });
+        }).catch(() => undefined); // Restricted browsers deny Service Worker access; updates are optional.
 
         // 3. AGGRESSIVE CHECK: Force update check on mount, interval, and visibility change
         const checkUpdate = async () => {
@@ -113,7 +113,7 @@ export default function SWUpdatePrompt() {
             navigator.serviceWorker.ready.then((registration) => {
                 // Force update check
                     registration.update().catch(() => { });
-                });
+                }).catch(() => undefined);
             }
 
             // B. "Nuclear" Version Check
@@ -125,7 +125,7 @@ export default function SWUpdatePrompt() {
                             regs.forEach(() => {
                                 // Logic to ensure we catch reverts could go here
                             });
-                        });
+                        }).catch(() => undefined);
                     }
                 }
             } catch {
