@@ -139,7 +139,7 @@
     "jsdom": "31.3.0",
     "tailwindcss": "^4.3.3",
     "tailwindcss-animate": "^1.0.7",
-    "typescript": "5.9.3",
+    "typescript": "7.1.2",
     "vitest": "^5.0.0"
   }
 }
