@@ -4,7 +4,7 @@
 
 Roadmap ini menjelaskan visi kami untuk menjadikan Nawaetu sebagai **Islamic habit tracker paling bermakna** di dunia. Kami membangun secara transparan, dan dukungan Anda membantu kami bergerak lebih cepat. 🚀
 
-[🌟 Dukung Misi Kami](README.id.md#-dukung-misi-nawaetu) | [💼 Model Bisnis](README.id.md#model-bisnis) | [📖 Read in English](ROADMAP.md)
+[🌟 Dukung Misi Kami](README.id.md#-dukung-misi-nawaetu) | [💼 Model Bisnis](README.id.md#model-bisnis-dan-keberlanjutan) | [📖 Read in English](ROADMAP.md)
 
 ---
 
@@ -14,18 +14,18 @@ Roadmap ini menjelaskan visi kami untuk menjadikan Nawaetu sebagai **Islamic hab
 
 ---
 
-## 📍 Posisi Saat Ini (v1.16.0)
+## 📍 Posisi Saat Ini (v1.17.0)
 
 **Keterangan status:** ✅ Sudah rilis · 🔨 Dalam pengerjaan · 📋 Direncanakan · 💡 Konsep · 🧪 Eksperimental
 
-> Dicek terhadap kode pada 23 Nov 2026 (`main`, commit `1ca675f`). Item bertanda ✅ ada di kode; item "Dalam pengerjaan" sudah punya sebagian kode.
+> Ditinjau pada 1 Januari 2027 berdasarkan `main` di commit `1cf0607f`. ✅ berarti fitur sudah ada di kode. Ketersediaan di toko aplikasi dicatat terpisah.
 
 ### ✅ Sudah Rilis
 
-- **Jadwal Sholat, Kiblat & Notifikasi Push** - Pengingat sholat dan streak, termasuk untuk tamu
+- **Jadwal sholat, kiblat, dan notifikasi** — Tamu juga bisa menerima pengingat sholat dan streak. Pratinjau web dan notifikasi Android memakai [dua rekaman adzan](android/AUDIO_CREDITS.md), Aaqib Azeez dan bagustris. Jika rekaman pilihan sudah dihapus, aplikasi memakai suara Aaqib Azeez.
 - **Al-Quran Digital** - Audio per ayat, dukungan Tajwid, mode Mushaf
 - **Jurnal Niat** - Niat pagi, refleksi malam dengan ayat Al-Qur'an, dan Niat Streak; refleksi hanya bisa dilihat pemilik akun
-- **Hadits & Doa** - Perawi dan derajat ditampilkan bersama teksnya, termasuk topik Amanah & Kepemimpinan dari HadeethEnc
+- **Hadits dan doa** — Setiap halaman hadits dan doa memuat tautan sumber. Hadits yang derajatnya diperselisihkan diberi tanda. Kedua koleksi tersedia di Akses Cepat. Topiknya mencakup amanah dan kepemimpinan.
 - **Sirah dalam Tiga Format** - Ringkasan Sirah karya Syaikh Haitsam Sarhan (Indonesia dan Inggris, dengan izin tertulis beliau), Sirah Lengkap, dan Lini Masa Peristiwa
 - **Kalender Hijriah** - Hari puasa sunnah dan peristiwa sirah di bulan berjalan
 - **100 Hari Menuju Ramadhan** - Kartu perjalanan dengan panduan puasa, dalil, dan streak
@@ -36,17 +36,17 @@ Roadmap ini menjelaskan visi kami untuk menjadikan Nawaetu sebagai **Islamic hab
 - **Mode Tamu & Sinkronisasi** - Bisa dipakai tanpa akun; data ikut saat masuk akun dan antarperangkat
 - **Lima Tema, Semua Gratis** - Daylight sebagai bawaan, Emerald sebagai tema gelap
 - **Infaq** - Donasi sukarela di dalam aplikasi; tidak membuka fitur apa pun, jadi tidak ada yang dikunci
-- **Pencarian & Pencarian AI** - Halaman konten dirender di server, data terstruktur, dan `llms.txt`
+- **Pencarian** — Halaman yang dirender di server, data terstruktur, `llms.txt`, dan pengiriman URL yang berubah ke IndexNow.
 - **Multi-bahasa** - Bahasa Indonesia & English
 
-**Pengguna Saat Ini:** 286 akun terdaftar (27 Nov 2026)
+**Akun terdaftar pada 27 November 2026** · 286<br>
 **Tech Stack:** Next.js 16, React 19, PostgreSQL dengan Drizzle ORM (lihat [README](README.id.md#️-tech-stack))
 
 ---
 
 ## 💼 Bagaimana Nawaetu Didanai
 
-Ibadah tetap gratis; Nawaetu hanya menarik biaya atas layanan dan jasa; dukungan tetap sukarela. Prinsipnya dan hal yang tidak akan dilakukan Nawaetu ada di [README](README.id.md#model-bisnis). Singkatnya: tanpa iklan, tanpa jual data, tanpa menjual pahala, dan tanpa versi white-label.
+Ibadah tetap gratis; Nawaetu hanya menarik biaya atas layanan dan jasa; dukungan tetap sukarela. Prinsipnya dan hal yang tidak akan dilakukan Nawaetu ada di [README](README.id.md#model-bisnis-dan-keberlanjutan). Singkatnya: tanpa iklan, tanpa jual data, tanpa menjual pahala, dan tanpa versi white-label.
 
 ---
 
@@ -83,9 +83,10 @@ Program co-branded ("Nawaetu × organisasi Anda") untuk perusahaan, sekolah Isla
 #### 🛠️ Fondasi
 **Status:** 📋 Direncanakan kecuali disebut lain
 
-- **Toko aplikasi:** menerbitkan aplikasi Android (wrapper-nya ada di [`android/`](android/)), merilis di Apple App Store, dan menulis deskripsi toko.
-- **Verifikasi hadits:** 🔨 mengecek nomor hadits terhadap [Sunnah.com](https://sunnah.com); menunggu akses API.
-- **Kecepatan:** memuat pemutar animasi setelah tampilan pertama agar beranda lebih cepat di HP ([#299](https://github.com/hadianr/nawaetu/issues/299)).
+- **Android** 🔨 Per 31 Desember 2026, halaman toko sudah tayang dan pengujian tertutup sedang berlangsung. [Aplikasi Android](android/) di repositori memakai versionCode 5. Rilis pengujian terakhir yang terverifikasi memakai versionCode 4. Akses dan peluncuran produksi masih menunggu.
+- **iOS** 📋 Siapkan halaman dan rilis aplikasi di Apple App Store.
+- **Verifikasi hadits:** 🔨 mengecek nomor hadits terhadap [Sunnah.com](https://sunnah.com/); menunggu akses API.
+- **Performa** ✅ [Pemutar animasi](src/components/ui/LottieMoment.tsx) dimuat setelah tampilan pertama muncul ([#299](https://github.com/hadianr/nawaetu/issues/299)).
 - **Pengingat niat waktu Subuh:** pengingat niat pagi yang mengikuti waktu Subuh setempat.
 - **Pengukuran:** tandai pendaftaran, pemasangan niat, dan check-in sholat sebagai key event di Google Analytics, cari asal sesi "general / (not set)" yang tidak bertag, dan tetapkan baseline retensi di bawah.
 
@@ -101,7 +102,7 @@ Program co-branded ("Nawaetu × organisasi Anda") untuk perusahaan, sekolah Isla
 Belum ada pesan proaktif, check-in terjadwal, atau insight personal di kode.
 
 **Cakupan, berurutan:**
-1. Ringkasan mingguan dari data kebiasaan pengguna sendiri (job terjadwal, tanpa perlu chat).
+1. Ringkasan mingguan di aplikasi bagi pengguna yang mengaktifkannya. Ringkasan hanya memakai jumlah aktivitas, tanpa teks jurnal.
 2. Check-in lembut yang bisa dipilih (notifikasi push, maksimal 1 per hari, bisa dimatikan).
 3. Insight personal (misalnya, "kamu lebih konsisten sholat Subuh kalau tidur sebelum jam 11 malam"), hanya setelah datanya cukup.
 
@@ -172,15 +173,15 @@ Cerita nyata dari Muslim nyata, diterbitkan dengan persetujuan pengguna: "Bagaim
 ### 🌐 Ekspansi & Aksesibilitas
 
 #### 🧩 Ekstensi Browser Nawaetu (Chrome/Edge)
-**Status:** 🧪 Eksperimental (v1.9.4 di repositori; status publikasi di toko belum dipastikan)
+**Status:** ✅ Tersedia di [Chrome Web Store](https://chromewebstore.google.com/detail/nawaetu/elddliccajcidlimekafehldjjkdjima) · Publikasi di Edge belum terkonfirmasi
 
-Wrapper sidebar untuk aplikasi web yang sedang live.
+Versi di [manifest ekstensi](extension/manifest.json) adalah v1.10.0. Rilis ekstensi memakai penomoran versi terpisah dari aplikasi web.
 
-- **Pendamping Sidebar:** baca Al-Qur'an dan cek jadwal sholat tanpa meninggalkan tab.
+- **Panel samping** ✅ Cek jadwal sholat, lihat hitung mundur adzan, baca Al-Qur’an, dan berdzikir tanpa meninggalkan tab aktif.
 - **Mode Fokus:** blokir situs yang mengganggu saat waktu sholat (opsional). *Belum dibuat.*
 - **Niat Instan:** pasang niat untuk sesi browsing ("Belajar", "Kerja", "Riset"). *Belum dibuat.*
 
-**Strategi teknis:** aplikasi web yang sama ditanam di ekstensi (iframe ke nawaetu.com). Tanpa pelacakan. Catatan arsitektur: `extension/README.md`.
+[Panel mandiri](extension/README.md) mengakses API publik secara langsung. Perubahan tersedia bagi pengguna setelah ekstensi versi baru dirilis.
 
 ---
 
@@ -235,7 +236,7 @@ Wrapper sidebar untuk aplikasi web yang sedang live.
 
 Kami ukur sukses dari **dampak**, bukan cuma jumlah unduhan.
 
-| Metrik | Saat ini (Nov 2026) | Target berikutnya |
+| Metrik | Data November 2026 | Target berikutnya |
 |--------|---------------------|-------------------|
 | **Pengguna aktif (Google Analytics)** | 889 sepanjang 2026 (pelacakan andal sejak pertengahan Agustus) | - |
 | **Akun terdaftar** | 286 | - |
@@ -298,5 +299,5 @@ Mari kita bangun sesuatu yang bermakna bersama. 🌙✨
 
 ---
 
-*Terakhir diperbarui: 23 November 2026 (dicek terhadap `main` @ 1ca675f)*
+*Terakhir ditinjau pada 1 Januari 2027 berdasarkan `main` di commit `1cf0607f`.*
 *Pertanyaan? Email: roadmap@nawaetu.com*

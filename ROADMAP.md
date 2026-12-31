@@ -4,7 +4,7 @@
 
 This roadmap outlines our vision for making Nawaetu the **most meaningful Islamic habit tracker** in the world. We're building in public, and your support helps us move faster. 🚀
 
-[🌟 Support the Mission](README.md#-support-the-mission) | [💼 Business Model](README.md#business-model) | [📖 Read in Indonesian](ROADMAP.id.md)
+[🌟 Support the Mission](README.md#-support-the-mission) | [💼 Business Model](README.md#business-model-and-sustainability) | [📖 Read in Indonesian](ROADMAP.id.md)
 
 ---
 
@@ -14,18 +14,18 @@ This roadmap outlines our vision for making Nawaetu the **most meaningful Islami
 
 ---
 
-## 📍 Where We Are Now (v1.16.0)
+## 📍 Where We Are Now (v1.17.0)
 
 **Status key:** ✅ Shipped · 🔨 In progress · 📋 Planned · 💡 Concept · 🧪 Experimental
 
-> Verified against the codebase on 23 Nov 2026 (`main`, commit `1ca675f`). Items marked ✅ exist in code; "In progress" items have partial code.
+> Checked against `main` at `1cf0607f` on 1 January 2027. ✅ means implemented in the repository. Store availability is listed separately.
 
 ### ✅ Shipped
 
-- **Prayer Times, Qibla & Push Notifications** - Prayer alerts and streak reminders, for guests too
+- **Prayer times, Qibla and notifications** — Prayer alerts and streak reminders also work for guests. Web previews and Android alerts share [two adhan recordings](android/AUDIO_CREDITS.md), Aaqib Azeez and bagustris. Retired selections fall back to Aaqib Azeez.
 - **Digital Quran** - Verse-by-verse audio, Tajweed support, Mushaf mode
 - **Intention Journal** - Morning intention, evening reflection with Quran verses, and a Niat Streak; reflections are private to the account
-- **Hadith & Dua** - Attribution and grade shown with each text, including a civic life topic from HadeethEnc
+- **Hadith and dua** — Individual pages link to sources. Hadith entries flag disputed grades. Quick access includes shortcuts to both collections. Topics include civic life and accountable leadership.
 - **Sirah in Three Formats** - Shaykh Haytham Sarhan's concise sirah (English and Indonesian, with his written permission), the complete sirah, and a timeline of events
 - **Hijri Calendar** - Recommended fasting days and sirah events for the month
 - **100 Days to Ramadan** - A journey card with a fasting guide, dalil and streak
@@ -36,17 +36,17 @@ This roadmap outlines our vision for making Nawaetu the **most meaningful Islami
 - **Guest Mode & Sync** - Use the app without an account; data follows the user on sign-in and across devices
 - **Five Themes, All Free** - Daylight by default, Emerald as the dark theme
 - **Infaq** - Voluntary in-app donation; it unlocks no features, so nothing is paywalled
-- **Search & AI Search** - Server-rendered content pages, structured data and `llms.txt`
+- **Search** — Server-rendered pages, structured data, `llms.txt` and IndexNow submissions for changed URLs.
 - **Multi-language** - English & Indonesian
 
-**Current Users:** 286 registered accounts (27 Nov 2026)
+**Registered accounts on 27 November 2026** · 286<br>
 **Tech Stack:** Next.js 16, React 19, PostgreSQL with Drizzle ORM (see the [README](README.md#️-tech-stack))
 
 ---
 
 ## 💼 How Nawaetu Is Funded
 
-Worship stays free; Nawaetu charges only for services and work; support stays voluntary. The principle and what Nawaetu will not do are in the [README](README.md#business-model). In short: no ads, no data sales, no paid spiritual reward, and no white-label versions.
+Worship stays free; Nawaetu charges only for services and work; support stays voluntary. The principle and what Nawaetu will not do are in the [README](README.md#business-model-and-sustainability). In short: no ads, no data sales, no paid spiritual reward, and no white-label versions.
 
 ---
 
@@ -83,9 +83,10 @@ Co-branded programmes ("Nawaetu × your organisation") for companies, Islamic sc
 #### 🛠️ Foundations
 **Status:** 📋 Planned unless noted
 
-- **App stores:** publish the Android app (the wrapper is in [`android/`](android/)), release on the Apple App Store, and write store listings.
-- **Hadith verification:** 🔨 check hadith numbers against [Sunnah.com](https://sunnah.com); waiting for API access.
-- **Speed:** load the animation player after the first paint to cut mobile load time on the home page ([#299](https://github.com/hadianr/nawaetu/issues/299)).
+- **Android** 🔨 As of 31 December 2026, the store listing is live and closed testing is underway. The [Android wrapper](android/) is at versionCode 5. The last verified testing release used versionCode 4. Production access and rollout remain pending.
+- **iOS** 📋 Prepare the Apple App Store listing and release.
+- **Hadith verification:** 🔨 check hadith numbers against [Sunnah.com](https://sunnah.com/); waiting for API access.
+- **Performance** ✅ The [animation player](src/components/ui/LottieMoment.tsx) loads after the first paint ([#299](https://github.com/hadianr/nawaetu/issues/299)).
 - **Fajr-time intention reminder:** a morning intention reminder aligned with local Fajr time.
 - **Measurement:** mark sign-up, intention set and prayer check-in as Google Analytics key events, find the source of untagged "general / (not set)" sessions, and set the retention baselines below.
 
@@ -101,7 +102,7 @@ Co-branded programmes ("Nawaetu × your organisation") for companies, Islamic sc
 There is no proactive messaging, scheduled check-in, or personalised insight pipeline in the code yet.
 
 **Scope, in order:**
-1. Weekly summary generated from the user's own habit data (scheduled job, no chat required).
+1. An opt-in weekly summary in the app, generated from activity counts only. Journal text stays private.
 2. Opt-in gentle check-in (push notification, max 1 per day, user can disable).
 3. Personalised insight (for example, "you pray Fajr more consistently after sleeping before 11pm"), shown only after enough data.
 
@@ -172,15 +173,15 @@ Real stories from real Muslims, published with the user's consent: "How I Finall
 ### 🌐 Expansion & Accessibility
 
 #### 🧩 Nawaetu Browser Extension (Chrome/Edge)
-**Status:** 🧪 Experimental (v1.9.4 in repository; store publication status to be confirmed)
+**Status:** ✅ Available in the [Chrome Web Store](https://chromewebstore.google.com/detail/nawaetu/elddliccajcidlimekafehldjjkdjima) · Edge listing unconfirmed
 
-Sidebar wrapper around the live web app.
+The [extension manifest](extension/manifest.json) is at v1.10.0. Store releases are versioned separately from the web app.
 
-- **Sidebar Companion:** read Quran & check prayer times without leaving your current tab.
+- **Side panel** ✅ Check prayer times, follow the adhan countdown, read the Quran and practise dhikr without leaving the current tab.
 - **Focus Mode:** block distracting sites during prayer times (optional). *Not yet implemented.*
 - **Instant Niat:** set an intention for browsing sessions ("Study", "Work", "Research"). *Not yet implemented.*
 
-**Technical strategy:** the same web app is embedded in the extension (iframe to nawaetu.com). No tracking. Architecture notes: `extension/README.md`.
+The [standalone panel](extension/README.md) calls public APIs directly. Changes reach users through a new extension release.
 
 ---
 
@@ -235,7 +236,7 @@ Sidebar wrapper around the live web app.
 
 We measure success by **impact**, not just downloads.
 
-| Metric | Current (Nov 2026) | Next goal |
+| Metric | November 2026 snapshot | Next goal |
 |--------|--------------------|-----------|
 | **Active users (Google Analytics)** | 889 in 2026 (tracking reliable from mid-August) | - |
 | **Registered users** | 286 | - |
@@ -298,5 +299,5 @@ Let's build something meaningful together. 🌙✨
 
 ---
 
-*Last updated: November 23, 2026 (audited against `main` @ 1ca675f)*
+*Last reviewed on 1 January 2027 against `main` at `1cf0607f`.*
 *Questions? Email: roadmap@nawaetu.com*
