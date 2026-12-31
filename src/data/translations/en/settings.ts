@@ -19,7 +19,7 @@
 export const settingsEN = {
     // Audio Settings
     audioTitle: "Audio Settings",
-    muadzinLabel: "Adhan Voice",
+    muadzinLabel: "Muadhin",
 
     // Language Settings
     languageTitle: "Language",

@@ -34,7 +34,9 @@ describe("muadzin recordings", () => {
 
 describe("prayerTag", () => {
     it("carries the user's muadzin for the Android app to pick the adhan", () => {
-        expect(prayerTag("Fajr", "dasupremo")).toBe("prayer-fajr@dasupremo");
+        expect(prayerTag("Fajr", "bagustris")).toBe("prayer-fajr@bagustris");
+        // A recording that was removed (daSupremo, Dec 2026) falls back to the default.
+        expect(prayerTag("Fajr", "dasupremo")).toBe(`prayer-fajr@${MUADZIN_OPTIONS[0].id}`);
         expect(prayerTag("Isha", "makkah")).toBe(`prayer-isha@${MUADZIN_OPTIONS[0].id}`);
         expect(prayerTag("Asr", { injected: true })).toBe(`prayer-asr@${MUADZIN_OPTIONS[0].id}`);
     });

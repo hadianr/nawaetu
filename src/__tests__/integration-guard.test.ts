@@ -16,7 +16,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { assertLocalDatabase } from './integration-guard';
 
 describe('assertLocalDatabase', () => {
@@ -30,6 +30,12 @@ describe('assertLocalDatabase', () => {
     });
 
     it('refuses missing or invalid URLs', () => {
-        expect(() => assertLocalDatabase(undefined)).toThrow(/missing or invalid/);
+        vi.stubEnv('DATABASE_URL', undefined);
+        try {
+            expect(() => assertLocalDatabase()).toThrow(/missing or invalid/);
+            expect(() => assertLocalDatabase('invalid')).toThrow(/missing or invalid/);
+        } finally {
+            vi.unstubAllEnvs();
+        }
     });
 });
