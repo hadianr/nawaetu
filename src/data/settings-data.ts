@@ -21,10 +21,10 @@
 // alert sounds (android/app/src/main/res/raw/adzan_<id>.m4a, credits in android/AUDIO_CREDITS.md).
 // Adding one also needs its raw file and an entry in DelegationService.ADZAN_SOUNDS.
 export const MUADZIN_OPTIONS = [
+    // label is the muadzin; description says where the recording comes from and under which license.
     { id: "aaqib_azeez", label: "Aaqib Azeez", description: "CC0 · Wikimedia Commons", audio_url: "/audio/adzan-aaqib-azeez.m4a", source_url: "https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3" },
-    // CC BY-SA 4.0: the author, source and license must stay visible wherever it is offered.
-    { id: "dasupremo", label: "daSupremo", description: "daSupremo · CC BY-SA 4.0 · Wikimedia Commons", audio_url: "/audio/adzan-dasupremo.m4a", source_url: "https://commons.wikimedia.org/wiki/File:Athan_during_Ramadan_2.wav" },
-    { id: "bagustris", label: "bagustris", description: "CC0 · Freesound", audio_url: "/audio/adzan-bagustris.m4a", source_url: "https://freesound.org/s/508441/" },
+    // Freesound shows only the username of the muadzin, who recorded his own adhan.
+    { id: "bagustris", label: "bagustris", description: "Kaga, Jepang · CC0 · Freesound", audio_url: "/audio/adzan-bagustris.m4a", source_url: "https://freesound.org/s/508441/" },
 ];
 
 /** True for an id that is offered now; anything else is not stored. */

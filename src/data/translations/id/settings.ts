@@ -19,7 +19,7 @@
 export const settingsID = {
     // Audio Settings
     audioTitle: "Pengaturan Audio",
-    muadzinLabel: "Suara Adzan",
+    muadzinLabel: "Muadzin",
 
     // Language Settings
     languageTitle: "Bahasa",

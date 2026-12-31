@@ -541,14 +541,15 @@ describe('POST /api/notifications/prayer-alert', () => {
             { id: 'guest-id', userId: null, token: 'guest-token', muadzin: 'bagustris', ...place },
             { id: 'user-id', userId: 'user-9', token: 'account-token', muadzin: 'bagustris', ...place },
             { id: 'plain-id', userId: null, token: 'plain-token', ...place },
-        ], [{ id: 'user-9', settings: { muadzin: 'dasupremo' } }]);
+        ], [{ id: 'user-9', settings: { muadzin: 'aaqib_azeez' } }]);
 
         await POST(authorizedRequest('http://localhost/api/notifications/prayer-alert?mode=alert'));
 
         const sent = mocks.messagingSendEach.mock.calls.flatMap((call) => call[0]);
         const tagOf = (token: string) => sent.find((message) => message.token === token)?.webpush.notification.tag;
         expect(tagOf('guest-token')).toBe('prayer-fajr@bagustris');
-        expect(tagOf('account-token')).toBe('prayer-fajr@dasupremo');
+        // The account's choice wins over the device's (bagustris).
+        expect(tagOf('account-token')).toBe('prayer-fajr@aaqib_azeez');
         expect(tagOf('plain-token')).toBe('prayer-fajr@aaqib_azeez');
     });
 });
