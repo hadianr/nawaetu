@@ -68,7 +68,8 @@ describe("IntentionJournalWidget loading", () => {
 describe("IntentionJournalWidget saving", () => {
     const answer = (data: object) =>
         mockFetchWithTimeout.mockResolvedValue({ ok: true, json: () => Promise.resolve({ success: true, data }) });
-    const post = (body: object) => vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ json: () => Promise.resolve(body) }));
+    const post = (body: object, status = 200) =>
+        vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(body, { status })));
 
     beforeEach(() => {
         vi.clearAllMocks();
@@ -76,23 +77,34 @@ describe("IntentionJournalWidget saving", () => {
     });
     afterEach(() => vi.unstubAllGlobals());
 
-    it("saves a new intention and awards Hasanah", async () => {
+    it("confirms the intention and awards Hasanah only after the server responds", async () => {
         answer({ has_intention: false, has_reflection: false, streak: 0 });
-        post({ success: true, data: { id: "i1", intention_text: "Be patient today", intention_date: "2026-11-10", current_streak: 1, intention_points_earned: 10 } });
+        let confirmSave!: (response: Response) => void;
+        const pendingSave = new Promise<Response>((resolve) => { confirmSave = resolve; });
+        const submit = vi.fn().mockReturnValue(pendingSave);
+        vi.stubGlobal("fetch", submit);
         render(<IntentionJournalWidget />);
 
         fireEvent.click(await screen.findByText(BASE_SETTINGS_EN.intention_set_btn));
         fireEvent.click(await screen.findByText("submit-intention"));
 
+        expect(submit).toHaveBeenCalledWith("/api/intentions/daily", expect.objectContaining({ method: "POST" }));
+        expect(mockToast.success).not.toHaveBeenCalled();
+        expect(mockAddHasanah).not.toHaveBeenCalled();
+
+        confirmSave(Response.json({
+            success: true,
+            data: { id: "i1", intention_text: "Be patient today", intention_date: "2026-11-10", current_streak: 1, intention_points_earned: 10 },
+        }));
         await waitFor(() => expect(mockAddHasanah).toHaveBeenCalledWith(10, expect.any(String)));
-        expect(mockToast.success).toHaveBeenCalled();
+        expect(mockToast.success).toHaveBeenCalledExactlyOnceWith("Intention saved successfully");
         // The "set intention" call to action is replaced by the saved intention.
         await waitFor(() => expect(screen.queryByText(BASE_SETTINGS_EN.intention_set_btn)).toBeNull());
     });
 
     it("explains a failed save and brings the form back", async () => {
         answer({ has_intention: false, has_reflection: false, streak: 0 });
-        post({ success: false, error: "Could not save" });
+        post({ success: false, error: "Could not save" }, 503);
         render(<IntentionJournalWidget />);
 
         fireEvent.click(await screen.findByText(BASE_SETTINGS_EN.intention_set_btn));
@@ -100,6 +112,7 @@ describe("IntentionJournalWidget saving", () => {
 
         await waitFor(() => expect(mockToast.error).toHaveBeenCalledWith("Could not save"));
         expect(await screen.findByText("submit-intention")).toBeTruthy();
+        expect(mockToast.success).not.toHaveBeenCalled();
         expect(mockAddHasanah).not.toHaveBeenCalled();
     });
 
