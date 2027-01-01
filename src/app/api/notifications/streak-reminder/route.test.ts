@@ -31,6 +31,8 @@ vi.mock("@/db/schema", () => ({
   users: { settings: "settings", id: "id" },
 }));
 
+vi.mock("@/lib/notifications/prayer-send", () => ({ markSent: vi.fn() }));
+
 vi.mock("@/lib/notifications/firebase-admin", () => ({
   getMessaging: vi.fn(),
 }));

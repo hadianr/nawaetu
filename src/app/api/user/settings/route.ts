@@ -64,13 +64,14 @@ export async function GET() {
         ]);
 
         const currentSettings = (user?.settings || {}) as Record<string, unknown>;
-        const allowedSettings = ['theme', 'reciter', 'muadzin', 'calculationMethod', 'locale', 'hijriAdjustment', 'adhanPreferences', 'streakReminderEnabled'];
+        const allowedSettings = ['theme', 'reciter', 'muadzin', 'calculationMethod', 'locale', 'hijriAdjustment', 'adhanPreferences', 'streakReminderEnabled', 'fajrIntentionReminderEnabled'];
         const sanitized: Record<string, unknown> = {};
 
         for (const key of allowedSettings) {
             if (key in currentSettings) {
                 const val = unwrapSetting(currentSettings[key]);
                 if (key === 'locale' && !isLocale(val)) continue;
+                if (key === 'fajrIntentionReminderEnabled' && typeof val !== 'boolean') continue;
                 if ((typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean') && val.toString().length < 500) {
                     sanitized[key] = val;
                 } else if (key === 'adhanPreferences' && typeof val === 'object' && val !== null && Object.keys(val).length < 20) {
@@ -119,13 +120,14 @@ export async function PATCH(req: NextRequest) {
         }
 
         // --- Server-Side Sanitization (Final Defense) ---
-        const allowedSettings = ['theme', 'reciter', 'muadzin', 'calculationMethod', 'locale', 'hijriAdjustment', 'adhanPreferences', 'streakReminderEnabled'];
+        const allowedSettings = ['theme', 'reciter', 'muadzin', 'calculationMethod', 'locale', 'hijriAdjustment', 'adhanPreferences', 'streakReminderEnabled', 'fajrIntentionReminderEnabled'];
         const sanitizedIncoming: Record<string, unknown> = {};
 
         for (const key of allowedSettings) {
             if (key in incomingSettings) {
                 const val = unwrapSetting(incomingSettings[key]);
                 if (key === 'locale' && !isLocale(val)) continue;
+                if (key === 'fajrIntentionReminderEnabled' && typeof val !== 'boolean') continue;
                 // Primitive validation
                 if (typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean') {
                     if (val.toString().length < 500) {
@@ -156,6 +158,7 @@ export async function PATCH(req: NextRequest) {
             if (key in currentSettings) {
                 const val = unwrapSetting(currentSettings[key]);
                 if (key === 'locale' && !isLocale(val)) continue;
+                if (key === 'fajrIntentionReminderEnabled' && typeof val !== 'boolean') continue;
                 if ((typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean') && val.toString().length < 500) {
                     sanitizedCurrent[key] = val;
                 } else if (key === 'adhanPreferences' && typeof val === 'object' && val !== null && Object.keys(val).length < 20) {
@@ -176,6 +179,12 @@ export async function PATCH(req: NextRequest) {
             await tx.update(users)
                 .set({ settings: newSettings })
                 .where(eq(users.id, session.user.id));
+
+            if ("fajrIntentionReminderEnabled" in sanitizedIncoming
+                && sanitizedIncoming.fajrIntentionReminderEnabled !== sanitizedCurrent.fajrIntentionReminderEnabled) {
+                await tx.update(pushSubscriptions).set({ nextAlertAt: null })
+                    .where(eq(pushSubscriptions.userId, session.user.id));
+            }
 
             if (lastReadQuran) {
                 let qlr = lastReadQuran;

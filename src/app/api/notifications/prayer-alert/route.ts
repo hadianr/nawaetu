@@ -27,6 +27,7 @@ import { getPrayerTimings } from "@/lib/notifications/prayer-times";
 import { getPrayerNotificationCopy } from "@/lib/notifications/push-copy";
 import { buildPrayerMessage, deactivate, dueSubscriptions, markSent, sendAlerts, setNextAlerts } from "@/lib/notifications/prayer-send";
 import { ALERT_PRAYERS, nextAlertAt } from "@/lib/notifications/prayer-schedule";
+import { buildFajrReminder, claimFajrReminders, fajrReminderExpiry } from "@/lib/notifications/fajr-intention-reminder";
 import type { Message } from "firebase-admin/messaging";
 
 /**
@@ -143,8 +144,7 @@ export async function POST(req: NextRequest) {
             ? await dueSubscriptions(now, MAX_DUE_PER_RUN)
             : await db.select().from(pushSubscriptions).where(eq(pushSubscriptions.active, 1));
 
-        // Lazy: this cron fires every minute and most runs send nothing, so only
-        // query users once a prayer is actually due (and never in sync mode).
+        // Resolve account settings once per run, after at least one group has usable timings.
         // Account settings give the notification language and the muadzin whose adhan the Android app plays.
         let settingsByUserPromise: Promise<Map<string, Record<string, unknown> | null>> | null = null;
         const getSettingsByUser = () => (settingsByUserPromise ??= (async () => {
@@ -220,7 +220,7 @@ export async function POST(req: NextRequest) {
                 const lat: number | null = sub.latitude ?? null;
                 const lng: number | null = sub.longitude ?? null;
 
-                if (!lat || !lng) {
+                if (lat === null || lng === null) {
                     results.noLocation++;
                     results.skipped++;
                     // Without a location there is nothing to schedule; looking again tomorrow keeps it out of every run. Setting a
@@ -268,10 +268,14 @@ export async function POST(req: NextRequest) {
                     }
 
                     // When to look at a subscriber next depends only on which prayers they switched off, so work it out once per kind.
+                    const settingsByUser = await getSettingsByUser();
+                    const reminderEnabled = (sub: (typeof subs)[number]) =>
+                        settingsByUser.get(sub.userId ?? "")?.fajrIntentionReminderEnabled === true;
                     const nextByKind = new Map<string, Promise<Date | null>>();
                     const nextFor = (sub: (typeof subs)[number]) => {
                         const prefs = sub.prayerPreferences ? parseJsonField<Record<string, boolean>>(sub.prayerPreferences) : null;
-                        const isEnabled = (prayer: string) => !(prefs && prefs[prayer.toLowerCase()] === false);
+                        const isEnabled = (prayer: string) => (prayer === "Fajr" && reminderEnabled(sub))
+                            || prefs?.[prayer.toLowerCase()] !== false;
                         const kind = ALERT_PRAYERS.filter(isEnabled).join(",");
                         let next = nextByKind.get(kind);
                         if (!next) {
@@ -287,6 +291,29 @@ export async function POST(req: NextRequest) {
                             if (at) handled.push({ id: sub.id, at });
                         }
                     };
+
+                    // Journal reminders are independent of the Fajr adhan preference.
+                    const expiry = fajrReminderExpiry(now, todayStr, safeTimezone, timings.Fajr);
+                    const optedIn = expiry ? subs.filter(reminderEnabled) : [];
+                    if (expiry && optedIn.length) {
+                        try {
+                            const claimed = await claimFajrReminders(optedIn.map((sub) => sub.id), todayStr);
+                            const sendTime = new Date();
+                            if (claimed.length && sendTime < expiry) {
+                                const outcome = await sendAlerts(messagingAdmin, claimed.map((sub) => ({
+                                    id: sub.id,
+                                    message: buildFajrReminder(sub.token, settingsByUser.get(sub.userId ?? "")?.locale ?? sub.locale, req.url, expiry, sendTime),
+                                })));
+                                results.sent += outcome.sent.length;
+                                results.failed += outcome.failed.length;
+                                results.invalidTokens += outcome.invalid.length;
+                                await deactivate(outcome.invalid);
+                            }
+                        } catch (error) {
+                            logger.error("Fajr intention reminder failed", error, { route: "/api/notifications/prayer-alert" });
+                            results.errors.push("Fajr intention reminder failed");
+                        }
+                    }
 
                     // 3. Get current time in that timezone
                     const localTimeStr = now.toLocaleTimeString("en-US", {
@@ -316,7 +343,6 @@ export async function POST(req: NextRequest) {
                     // database write: slow with a few hundred subscribers in one place, since they all fall due in the same minute.
                     const due: Array<{ id: string; message: Message }> = [];
                     const settled = new Set<string>(); // nothing more to do for these this prayer: deduplicated or switched off
-                    const settingsByUser = await getSettingsByUser();
                     for (const sub of subs) {
                         // 5. Deduplication (DB-based for precision)
                         const lastSentMap = parseJsonField<Record<string, string>>(sub.lastNotificationSent) ?? {};

@@ -31,6 +31,13 @@ import { getStorageService } from "@/core/infrastructure/storage";
 import { captureClientException } from "@/instrumentation-client";
 import { getAlertLocation, readPrayerPreferences, savePrayerPreferences } from "@/lib/notifications/prayer-preferences";
 
+const REMINDER_SETTINGS = [
+    { key: "streakReminderEnabled", title: "streakReminderTitle", description: "streakReminderDescription", error: "streakReminderSaveFailed", Icon: Flame },
+    { key: "fajrIntentionReminderEnabled", title: "fajrIntentionReminderTitle", description: "fajrIntentionReminderDescription", error: "fajrIntentionReminderSaveFailed", Icon: Bell },
+] as const;
+
+type ReminderSetting = (typeof REMINDER_SETTINGS)[number];
+
 export default function NotificationSettings() {
     const { locale, t } = useLocale();
     const { status } = useSession();
@@ -42,8 +49,8 @@ export default function NotificationSettings() {
     const [fcmToken, setFcmToken] = useState<string | null>(null);
     const [preferences, setPreferences] = useState<PrayerPreferences>(DEFAULT_PRAYER_PREFERENCES);
     const [permissionStatus, setPermissionStatus] = useState<NotificationPermission>("default");
-    const [streakReminderEnabled, setStreakReminderEnabled] = useState(false);
-    const [isSavingStreakReminder, setIsSavingStreakReminder] = useState(false);
+    const [reminders, setReminders] = useState({ streakReminderEnabled: false, fajrIntentionReminderEnabled: false });
+    const [isSavingReminder, setIsSavingReminder] = useState(false);
     const [subscriptionHealthy, setSubscriptionHealthy] = useState(false);
     const [isTestingPush, setIsTestingPush] = useState(false);
     const isProcessingRef = useRef<boolean>(false);
@@ -68,7 +75,10 @@ export default function NotificationSettings() {
         if (status !== "authenticated") return;
         fetch("/api/user/settings", { cache: "no-store" })
             .then((response) => response.ok ? response.json() : null)
-            .then((data) => setStreakReminderEnabled(data?.data?.settings?.streakReminderEnabled === true))
+            .then((data) => setReminders({
+                streakReminderEnabled: data?.data?.settings?.streakReminderEnabled === true,
+                fajrIntentionReminderEnabled: data?.data?.settings?.fajrIntentionReminderEnabled === true,
+            }))
             .catch(() => undefined);
     }, [status]);
 
@@ -144,22 +154,23 @@ export default function NotificationSettings() {
         }
     }
 
-    async function toggleStreakReminder(enabled: boolean) {
-        const previous = streakReminderEnabled;
-        setStreakReminderEnabled(enabled);
-        setIsSavingStreakReminder(true);
+    async function toggleReminder(reminder: ReminderSetting, enabled: boolean) {
+        const { key, error } = reminder;
+        const previous = reminders[key];
+        setReminders((current) => ({ ...current, [key]: enabled }));
+        setIsSavingReminder(true);
         try {
             const response = await fetch("/api/user/settings", {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ settings: { streakReminderEnabled: enabled } }),
+                body: JSON.stringify({ settings: { [key]: enabled } }),
             });
-            if (!response.ok) throw new Error("Failed to save streak reminder preference");
+            if (!response.ok) throw new Error("Failed to save reminder preference");
         } catch {
-            setStreakReminderEnabled(previous);
-            toast.error(t.streakReminderSaveFailed);
+            setReminders((current) => ({ ...current, [key]: previous }));
+            toast.error(t[error]);
         } finally {
-            setIsSavingStreakReminder(false);
+            setIsSavingReminder(false);
         }
     }
 
@@ -435,26 +446,26 @@ export default function NotificationSettings() {
             )}
         </div>
 
-        {status === "authenticated" && (
-            <div className="flex items-center justify-between gap-3 rounded-2xl border border-[rgb(var(--color-border))]/20 bg-[rgb(var(--color-surface))]/70 p-4 shadow-[var(--shadow-card)]">
+        {status === "authenticated" && REMINDER_SETTINGS.map((reminder) => (
+            <div key={reminder.key} className="flex items-center justify-between gap-3 rounded-2xl border border-[rgb(var(--color-border))]/20 bg-[rgb(var(--color-surface))]/70 p-4 shadow-[var(--shadow-card)]">
                 <div className="flex min-w-0 items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[rgb(var(--color-primary))]/20 bg-[rgb(var(--color-primary))]/10 shadow-[var(--shadow-card)]">
-                        <Flame className="h-5 w-5 text-[rgb(var(--color-primary-strong))]" aria-hidden="true" />
+                        <reminder.Icon className="h-5 w-5 text-[rgb(var(--color-primary-strong))]" aria-hidden="true" />
                     </div>
                     <div>
-                        <h3 className="text-sm font-semibold text-[rgb(var(--color-text-strong))] sm:text-base">{t.streakReminderTitle}</h3>
-                        <p className="text-xs text-[rgb(var(--color-text-muted))]">{t.streakReminderDescription}</p>
+                        <h3 className="text-sm font-semibold text-[rgb(var(--color-text-strong))] sm:text-base">{t[reminder.title]}</h3>
+                        <p className="text-xs text-[rgb(var(--color-text-muted))]">{t[reminder.description]}</p>
                     </div>
                 </div>
                 <Switch
-                    checked={streakReminderEnabled}
-                    disabled={isSavingStreakReminder}
-                    onCheckedChange={toggleStreakReminder}
-                    aria-label={t.streakReminderTitle}
+                    checked={reminders[reminder.key]}
+                    disabled={isSavingReminder}
+                    onCheckedChange={(enabled) => void toggleReminder(reminder, enabled)}
+                    aria-label={t[reminder.title]}
                     className="shrink-0"
                 />
             </div>
-        )}
+        ))}
 
         {status === "authenticated" && fcmToken && (
             <button

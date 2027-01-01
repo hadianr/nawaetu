@@ -48,6 +48,7 @@ vi.mock('@/db/schema', async (importOriginal) => {
 
 const mocks = vi.hoisted(() => ({
     setNextAlerts: vi.fn(),
+    claimFajrReminders: vi.fn(),
     messagingSend: vi.fn().mockResolvedValue('msg-id-123'),
     messagingSendEach: vi.fn(),
     getMessaging: vi.fn().mockResolvedValue(null),
@@ -62,6 +63,11 @@ vi.mock('@/lib/notifications/push-copy', async (importOriginal) => ({
 vi.mock('@/lib/notifications/prayer-send', async (importOriginal) => ({
     ...(await importOriginal<typeof import('@/lib/notifications/prayer-send')>()),
     setNextAlerts: mocks.setNextAlerts,
+}));
+
+vi.mock('@/lib/notifications/fajr-intention-reminder', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('@/lib/notifications/fajr-intention-reminder')>()),
+    claimFajrReminders: mocks.claimFajrReminders,
 }));
 
 vi.mock('@/lib/notifications/firebase-admin', () => ({
@@ -552,4 +558,34 @@ describe('POST /api/notifications/prayer-alert', () => {
         expect(tagOf('account-token')).toBe('prayer-fajr@aaqib_azeez');
         expect(tagOf('plain-token')).toBe('prayer-fajr@aaqib_azeez');
     });
+    it.each([
+        ["2026-11-11T21:34:59Z", true, false],
+        ["2026-11-11T21:35:00Z", true, true],
+        ["2026-11-11T21:39:59Z", true, true],
+        ["2026-11-11T21:40:00Z", true, false],
+        ["2026-11-11T21:35:00Z", false, false],
+    ])("applies the local Fajr window and opt-in at %s (enabled %s)", async (instant, enabled, shouldSend) => {
+        vi.setSystemTime(new Date(instant));
+        const sub = { id: "sub-fajr", token: "token-fajr", userId: "u-fajr", latitude: -6.84, longitude: 107.65,
+            timezone: "Asia/Jakarta", prayerPreferences: { fajr: false }, lastNotificationSent: null };
+        mockDatabase([sub], [{ id: sub.userId, settings: { locale: "en", fajrIntentionReminderEnabled: enabled } }]);
+        mocks.claimFajrReminders.mockResolvedValue([sub]);
+
+        const res = await POST(authorizedRequest("http://localhost/api/notifications/prayer-alert?mode=alert"));
+        expect(res.status).toBe(200);
+        if (shouldSend) {
+            expect(mocks.claimFajrReminders).toHaveBeenCalledExactlyOnceWith([sub.id], "2026-11-12");
+            expect(mocks.messagingSendEach).toHaveBeenCalledExactlyOnceWith([expect.objectContaining({
+                token: sub.token,
+                data: expect.objectContaining({ type: "fajr_intention_reminder" }),
+            })]);
+        } else {
+            expect(mocks.claimFajrReminders).not.toHaveBeenCalled();
+            expect(mocks.messagingSendEach).not.toHaveBeenCalled();
+        }
+        if (enabled && instant === "2026-11-11T21:34:59Z") {
+            expect(mocks.setNextAlerts).toHaveBeenCalledWith([{ id: sub.id, at: new Date("2026-11-11T21:35:00Z") }]);
+        }
+    });
+
 });

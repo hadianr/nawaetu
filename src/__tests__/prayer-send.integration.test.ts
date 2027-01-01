@@ -66,4 +66,36 @@ describe.skipIf(!integrationEnabled)("prayer alert bookkeeping (integration)", (
         await expect(send.markSent([], "Fajr", "2026-11-12")).resolves.toBeUndefined();
         await expect(send.deactivate([])).resolves.toBeUndefined();
     });
+    it("claims only opted-in devices without today's intention, even across concurrent runs", async () => {
+        const { claimFajrReminders } = await import("@/lib/notifications/fajr-intention-reminder");
+        const date = "2026-11-12";
+        const makeUser = (name: string, enabled: boolean) => ({
+            id: token(name), email: `${token(name)}@example.test`,
+            settings: { fajrIntentionReminderEnabled: enabled },
+        });
+        const optedIn = makeUser("opted-in", true);
+        const completed = makeUser("completed", true);
+        const disabled = makeUser("disabled", false);
+        const userIds = [optedIn.id, completed.id, disabled.id];
+        await db.insert(s.users).values([optedIn, completed, disabled]);
+        try {
+            await db.insert(s.intentions).values({ userId: completed.id, intentionText: "Test", intentionDate: new Date(date) });
+            const subs = await db.insert(s.pushSubscriptions).values([
+                { token: token("send"), userId: optedIn.id, lastNotificationSent: { Fajr: date, streak: date } },
+                { token: token("already-set"), userId: completed.id },
+                { token: token("disabled-device"), userId: disabled.id },
+                { token: token("inactive"), userId: optedIn.id, active: 0 },
+                { token: token("guest") },
+            ]).returning({ id: s.pushSubscriptions.id });
+            const ids = subs.map((sub) => sub.id);
+            const claims = await Promise.all([claimFajrReminders(ids, date), claimFajrReminders(ids, date)]);
+            expect(claims.flat().map((sub) => sub.token)).toEqual([token("send")]);
+            expect((await row("send")).lastNotificationSent).toEqual({ Fajr: date, streak: date, fajrIntention: date });
+            await send.markSent([subs[0].id], "streak", "2026-11-13");
+            expect(await claimFajrReminders(ids, date)).toEqual([]);
+        } finally {
+            await db.delete(s.users).where(orm.inArray(s.users.id, userIds));
+        }
+    });
+
 });
