@@ -197,7 +197,6 @@ export default function IntentionJournalWidget({ className = "" }: IntentionJour
 
         setTodayData(optimisticData);
         setShowIntentionPrompt(false);
-        toast.success(locale === 'id' ? 'Niat berhasil disimpan' : 'Intention saved successfully');
 
         try {
             const response = await fetch("/api/intentions/daily", {
@@ -207,7 +206,8 @@ export default function IntentionJournalWidget({ className = "" }: IntentionJour
             });
             const data = await response.json();
 
-            if (data.success) {
+            if (response.ok && data.success === true) {
+                toast.success(locale === 'id' ? 'Niat berhasil disimpan' : 'Intention saved successfully');
                 const finalData = {
                     has_intention: true,
                     intention: { id: data.data.id, intention_text: data.data.intention_text, intention_date: data.data.intention_date },
@@ -234,8 +234,7 @@ export default function IntentionJournalWidget({ className = "" }: IntentionJour
                 toast.error(data.error || (locale === 'id' ? 'Gagal menyimpan niat' : 'Failed to save intention'));
             }
         } catch {
-            // The request did not get through (offline). Keep what the user wrote and send it when the
-            // connection returns, instead of throwing it away after having said it was saved.
+            // Keep the draft on this device for retry when the connection returns.
             savePendingIntention({ userToken, text: intentionText, date: selectedDate });
             toast.info(locale === 'id'
                 ? 'Niat tersimpan di perangkat dan akan dikirim saat online'
