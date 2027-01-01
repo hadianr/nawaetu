@@ -28,21 +28,22 @@ describe.each(["en", "id"] as const)("IntentionStreak (%s)", (locale) => {
         const text = container.textContent ?? "";
         expect(text).toContain(t.intention_streak);
         expect(text).toContain(t.intention_start_journey);
-        expect(text).toContain(`0/7`);
+        expect(text).toContain("0/7");
+        expect(text).toContain(`${t.intention_best_streak}: 0 ${t.intention_days}`);
         expect(text).not.toMatch(/intention_|undefined|NaN/);
     });
 
-    it("shows the current streak and the next milestone", () => {
+    it("shows both streaks and the next milestone when the streaks match", () => {
         const t = labelsOf(locale);
         const { container } = render(<IntentionStreak currentStreak={5} longestStreak={5} />);
         const text = container.textContent ?? "";
         expect(text).toContain(t.intention_building_momentum);
         expect(text).toContain(`${t.intention_next_milestone}: ${t.intention_milestone_week}`);
         expect(text).toContain("5/7");
-        expect(text).not.toContain(t.intention_best_streak);
+        expect(text).toContain(`${t.intention_best_streak}: 5 ${t.intention_days}`);
     });
 
-    it("shows the best streak only when it is longer than the current one", () => {
+    it("shows the best streak when it exceeds the current streak", () => {
         const t = labelsOf(locale);
         const { container } = render(<IntentionStreak currentStreak={3} longestStreak={12} />);
         expect(container.textContent).toContain(`${t.intention_best_streak}: 12 ${t.intention_days}`);

@@ -99,12 +99,10 @@ export default function IntentionStreak({
                 )}
 
                 {/* Longest Streak */}
-                {longestStreak > currentStreak && (
-                    <div className="flex items-center gap-2 text-xs text-[rgb(var(--color-text-muted))] bg-[rgb(var(--color-surface))] border border-[rgb(var(--color-border))] rounded-full px-3 py-1.5 w-fit">
-                        <AppIcon name="trophy" size="xs" tone="primary" />
-                        <span>{t.intention_best_streak}: {longestStreak} {t.intention_days}</span>
-                    </div>
-                )}
+                <div className="flex items-center gap-2 text-xs text-[rgb(var(--color-text-muted))] bg-[rgb(var(--color-surface))] border border-[rgb(var(--color-border))] rounded-full px-3 py-1.5 w-fit">
+                    <AppIcon name="trophy" size="xs" tone="primary" />
+                    <span>{t.intention_best_streak}: {longestStreak} {t.intention_days}</span>
+                </div>
 
                 {/* Milestones */}
                 <div className="flex gap-2">

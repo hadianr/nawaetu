@@ -17,7 +17,7 @@ Run these checks in order. Both forms are on the home page (`/`). You can reflec
 ## 3. Journal streak at 375 px (NWT-11)
 
 - [ ] Set the viewport width to **375 CSS pixels**. Check `/journal` in English and Bahasa Indonesia, switching languages in `/settings`. Reload the journal after each switch.
-- [ ] Compare **Intention Streak / Streak Niat** with `data.stats.current_streak` from `GET /api/intentions/history?limit=20&offset=0`. Today’s saved intention should give at least one day. **Best / Terbaik** appears only when `longest_streak` exceeds `current_streak`.
+- [ ] Compare **Intention Streak / Streak Niat** with `data.stats.current_streak` from `GET /api/intentions/history?limit=20&offset=0`. Today’s saved intention should give at least one day. **Best / Terbaik** should show `longest_streak` even when it equals `current_streak`.
 - [ ] In both languages, verify the count, encouragement and milestone labels fit without clipping, overlap, horizontal scrolling or untranslated keys. If checking a fresh profile before step 1, zero should show **Start your journey today! / Mulai perjalanan Anda hari ini!**
 
 ## Record results in the PR
