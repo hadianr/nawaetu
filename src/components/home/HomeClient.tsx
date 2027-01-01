@@ -89,7 +89,7 @@ export default function HomeClient() {
                 {!showSeasonalCard && <JourneyCard />}
 
                 {/* 4. Nawaetu Journal - The core uniqueness */}
-                <section className="w-full">
+                <section id="intention-journal" className="w-full">
                     <IntentionJournalWidget />
                 </section>
 

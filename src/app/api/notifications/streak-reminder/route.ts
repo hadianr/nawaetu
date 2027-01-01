@@ -3,6 +3,7 @@ import { db } from "@/db";
 import { pushSubscriptions, userExcusedDays, userStreakState, users } from "@/db/schema";
 import { and, eq, gte, isNotNull } from "drizzle-orm";
 import { getMessaging } from "@/lib/notifications/firebase-admin";
+import { markSent } from "@/lib/notifications/prayer-send";
 import { getStreakNotificationCopy } from "@/lib/notifications/push-copy";
 
 // Tagged so Analytics counts notification opens as push, not direct visits.
@@ -82,10 +83,7 @@ export async function POST(request: Request) {
           fcmOptions: { link: STREAK_REMINDER_PATH },
         },
       });
-      await db.update(pushSubscriptions).set({
-        lastUsedAt: new Date(),
-        lastNotificationSent: { ...lastSent, streak: localDate },
-      }).where(eq(pushSubscriptions.id, subscription.id));
+      await markSent([subscription.id], "streak", localDate);
       results.sent++;
     } catch (error: unknown) {
       results.failed++;
